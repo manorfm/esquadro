@@ -219,8 +219,9 @@ Copiar a **função**, nunca o caso Orbital:
 
 Bloqueio de domínio restante: aceite do termo que trava convites.
 Senioridade/tempo (`Stack2`) persistem na participação sem sinal nem
-exposição individual; SSR do fieldset Contexto já está na entrevista
-(após perspectiva). Política de dados publicada (`/dados` + link na
+exposição individual; SSR do Contexto (kicker CapsBold + fieldsets
+lado a lado em `.interview-stack2`) já está na entrevista após
+perspectiva. Política de dados publicada (`/dados` + link na
 boas-vindas) já está no produto; motivo, porte, regulação e estágio já
 persistem. Visual dos radios e fieldsets já especificado no Graph.
 
@@ -228,7 +229,8 @@ persistem. Visual dos radios e fieldsets já especificado no Graph.
 
 1. ~~Casca laudo~~ · ~~Gauge/barra/prognóstico~~ · ~~Mapa 6a~~ feitos.
 2. Lacunas de prova (banda 50 pts, fixture e2e) — inalteradas.
-3. ~~Contexto do projeto + senioridade (domínio)~~; ~~SSR Stack2 na entrevista~~.
+3. ~~Contexto do projeto + senioridade (domínio)~~; ~~SSR Stack2 na entrevista~~;
+   ~~polimento layout Stack2 (kicker + lado a lado)~~.
 4. ~~Escada da fronteira vs listas~~: escada quando há mark; listas só
    como fallback sem posição F0–F5.
 5. Matriz do plano: reusar `authority` + `horizon` já no

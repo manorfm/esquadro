@@ -321,8 +321,10 @@ limiar de 5 e que o percurso não reabre. No celular a entrevista empilha.
 Senioridade na profissão e tempo na empresa persistem no domínio
 (`ProfessionalSeniority` / `CompanyTenure`, colunas da participação, schema 30),
 sem sinal e sem listagem individual no admin. Na entrevista, o passo Contexto
-(SSR Stack2) aparece depois da perspectiva: `renderInterviewStack2` publica os
-dois fieldsets canônicos; `POST /respond/:token/context` grava via
+(SSR Stack2) aparece depois da perspectiva: `renderInterviewStack2` publica
+kicker CapsBold `Sobre você · 2 de 2` e os dois fieldsets canônicos em
+`.interview-stack2` (`display:flex; flex-wrap:wrap; gap:24px`, cada fieldset
+`flex: 1 1 260px`); `POST /respond/:token/context` grava via
 `recordSeniorityTenure`. A
 administração SSR (`admin-view`) usa os quatro passos — projeto, estrutura,
 convites e termo — na criação e no painel. A estrutura lista unidades em

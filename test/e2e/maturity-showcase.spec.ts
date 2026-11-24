@@ -206,9 +206,19 @@ async function walkApplicationLoop(page: Page): Promise<void> {
       await page.getByRole('button', { name: 'Continuar' }).click();
       continue;
     }
-    const choice = page.locator('.interview-choice').first();
-    await expect(choice).toBeVisible();
-    await choice.click();
+    const fieldsets = page.locator('form.interview-form fieldset');
+    const fieldsetCount = await fieldsets.count();
+    if (fieldsetCount > 0) {
+      for (let i = 0; i < fieldsetCount; i += 1) {
+        const choice = fieldsets.nth(i).locator('.interview-choice').first();
+        await expect(choice).toBeVisible();
+        await choice.click();
+      }
+    } else {
+      const choice = page.locator('.interview-choice').first();
+      await expect(choice).toBeVisible();
+      await choice.click();
+    }
     await page.getByRole('button', { name: 'Continuar' }).click();
   }
   await expect(page.getByRole('heading', { name: 'Obrigado.' })).toBeVisible();

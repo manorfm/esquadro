@@ -1,5 +1,12 @@
 # Histórico de evoluções concluídas
 
+## 2026-11-24 — Stack2: kicker CapsBold + layout lado a lado
+
+- Contexto SSR: kicker `Sobre você · 2 de 2`; fieldsets em
+  `.interview-stack2` (flex/wrap, base 260px). Domínio e POST intactos. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md) e
+  [`visual-parity-plan.md`](../backlog/visual-parity-plan.md).
+
 ## 2026-11-24 — Ficha relatos em grade tipada (7c)
 
 - `renderReported` compõe `.ficha-reported-grid` / `.ficha-reported-row`

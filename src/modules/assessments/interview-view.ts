@@ -76,20 +76,22 @@ export function renderInterviewStack2(input: {
     .map((option) => renderNamedChoice('companyTenure', option.id, option.label))
     .join('');
   const body = `<div class="interview-copy">
-    <p class="interview-kicker">Contexto</p>
+    <p class="interview-kicker">Sobre você · 2 de 2</p>
     <h1>Um pouco de contexto</h1>
     <p class="interview-lead">Essas faixas situam a leitura agregada. Não geram pontuação e não identificam você.</p>
   </div>
   <div class="interview-panel">
     <form class="interview-form" method="post" action="${escapeHtml(input.action)}">
-      <fieldset>
-        <legend>Senioridade na profissão</legend>
-        <div class="interview-choices">${seniorityChoices}</div>
-      </fieldset>
-      <fieldset>
-        <legend>Tempo na empresa</legend>
-        <div class="interview-choices">${tenureChoices}</div>
-      </fieldset>
+      <div class="interview-stack2">
+        <fieldset>
+          <legend>Senioridade na profissão</legend>
+          ${seniorityChoices}
+        </fieldset>
+        <fieldset>
+          <legend>Tempo na empresa</legend>
+          ${tenureChoices}
+        </fieldset>
+      </div>
       <div class="interview-actions">
         <button type="submit">Continuar</button>
       </div>

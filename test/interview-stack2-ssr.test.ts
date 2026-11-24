@@ -10,6 +10,9 @@ import {
 import { CatalogService } from '../src/modules/catalog/catalog-service.js';
 import { ProjectService } from '../src/modules/projects/project-service.js';
 import { createDatabase } from '../src/shared/database.js';
+import { layout } from '../src/shared/html.js';
+
+const CONTEXT_KICKER = 'Sobre você · 2 de 2';
 
 const professionalSeniorityCases = [
   ['up-to-2-years', 'Até 2 anos de experiência'],
@@ -70,6 +73,38 @@ function assertStack2Html(html: string): void {
   assert.doesNotMatch(html, /\bvalue="s1"|\bvalue="t1"|\bvalue="junior"|\bOrbital\b/);
 }
 
+function assertStack2Layout(html: string): void {
+  const kicker = html.match(/class="interview-kicker">\s*([^<]+?)\s*</)?.[1] ?? '';
+  assert.equal(kicker, CONTEXT_KICKER, `kicker atual="${kicker}"`);
+  assert.notEqual(kicker, 'Contexto');
+  assert.doesNotMatch(html, /\bOrbital\b/);
+
+  const wrapper = html.match(
+    /<div[^>]*class="[^"]*\binterview-stack2\b[^"]*"[^>]*>([\s\S]*?)<\/div>/i,
+  );
+  assert.ok(wrapper, 'wrapper .interview-stack2 ausente');
+  const inner = wrapper![1]!;
+  assert.match(inner, /<fieldset[\s\S]*?<legend[^>]*>\s*Senioridade na profissão\s*<\/legend>/i);
+  assert.match(inner, /<fieldset[\s\S]*?<legend[^>]*>\s*Tempo na empresa\s*<\/legend>/i);
+
+  const served = layout('Contexto', '');
+  const stackRule = [...served.matchAll(/\.interview-stack2\s*\{([^}]+)\}/g)]
+    .map((match) => match[1]!.replace(/\s+/g, ' '))
+    .join(' ');
+  assert.ok(stackRule.length > 0, 'regra CSS .interview-stack2 ausente');
+  assert.match(stackRule, /display:\s*flex/);
+  assert.match(stackRule, /flex-wrap:\s*wrap/);
+  assert.match(stackRule, /gap:\s*24px/);
+
+  const fieldsetRule = [
+    ...served.matchAll(/\.interview-stack2(?:\s*>\s*fieldset|\s+fieldset)\s*\{([^}]+)\}/g),
+  ]
+    .map((match) => match[1]!.replace(/\s+/g, ' '))
+    .join(' ');
+  assert.ok(fieldsetRule.length > 0, 'regra CSS fieldset dentro de .interview-stack2 ausente');
+  assert.match(fieldsetRule, /flex:\s*1\s+1\s+260px/);
+}
+
 function resumeTokenFrom(resumePath: string): string {
   return resumePath.split('/').at(-1)!;
 }
@@ -115,6 +150,13 @@ test('render do passo Contexto publica Stack2 canônico com 4+3 opções do dom�
   assert.match(html, /action="\/respond\/token\/context"/);
 });
 
+test('layout Contexto: kicker CapsBold e wrapper Stack2 flex lado a lado ~260px', async () => {
+  const { renderInterviewStack2 } = await import('../src/modules/assessments/interview-view.js');
+  const html = renderInterviewStack2({ action: '/respond/token/context' });
+  assertStack2Html(html);
+  assertStack2Layout(html);
+});
+
 test('GET Contexto após perspectiva serve Stack2; POST válido grava via recordSeniorityTenure', async () => {
   const { db, app, participations, resume } = await openInterview();
   const token = resumeTokenFrom(resume);
@@ -123,6 +165,7 @@ test('GET Contexto após perspectiva serve Stack2; POST válido grava via record
   assert.equal(contextPage.body.includes('Senioridade na profissão'), true, 'SSR Stack2 ausente no Contexto');
   assert.equal(contextPage.body.includes('Tempo na empresa'), true);
   assertStack2Html(contextPage.body);
+  assertStack2Layout(contextPage.body);
 
   const before = participations.find(token)!;
   assert.equal(before.professionalSeniority, undefined);

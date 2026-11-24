@@ -245,6 +245,8 @@ export const layout = (title: string, content: string): string => `<!doctype htm
     .interview-panel { flex:1.25 1 320px; min-width:0; display:flex; flex-direction:column; gap:14px }
     .interview-form fieldset { border:0; margin:0; padding:0; min-width:0; display:flex; flex-direction:column; gap:10px }
     .interview-form legend { padding:0; margin:0 0 12px; font-size:clamp(17px,1.6vw,20px); font-weight:600; line-height:1.4 }
+    .interview-stack2 { display:flex; flex-wrap:wrap; gap:24px }
+    .interview-stack2 > fieldset { flex:1 1 260px }
     .interview-choices { display:flex; flex-direction:column; gap:8px }
     .interview-choices-secondary { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:8px }
     .interview-or { display:flex; align-items:center; gap:10px; margin-top:4px; font-size:12px; color:var(--ink3) }

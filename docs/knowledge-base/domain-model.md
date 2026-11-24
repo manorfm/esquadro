@@ -42,7 +42,8 @@
   na participação, sem sinal em `assessment_signals`, sem efeito em índice,
   prontidão ou alvo, e sem exposição individual em superfícies admin/gestor.
   A entrevista SSR coleta o par no passo Contexto (após a perspectiva) via
-  `recordSeniorityTenure`. Recortes no relatório por faixa ficam fora.
+  `recordSeniorityTenure`, com kicker `Sobre você · 2 de 2` e fieldsets lado a
+  lado em `.interview-stack2`. Recortes no relatório por faixa ficam fora.
 - **RespondentContext:** perspectiva, responsabilidades exercidas, autoridade,
   alcance, eventos observáveis e trilha de entrevista, com minimização de PII. O contexto seleciona
   arestas e não produz sinal de capacidade.
