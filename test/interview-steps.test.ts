@@ -80,7 +80,17 @@ test('o convite abre na boas-vindas e só depois na pergunta', async () => {
   const question = await app.inject({ method: 'GET', url: resume });
   assert.equal(question.body.includes('class="interview-choice"'), true);
   assert.equal(question.body.includes('não gera pontuação'), true);
-  assert.equal(question.body.includes('Senioridade'), false);
+  assert.doesNotMatch(question.body, /Senioridade na profissão|Tempo na empresa/);
   assert.equal(opening.body.includes('.interview-main{flex-direction:column'), true);
+
+  const answeredPerspective = await app.inject({
+    method: 'POST',
+    url: resume,
+    payload: { optionId: 'engineering' },
+  });
+  assert.equal(answeredPerspective.statusCode, 302);
+  const contextStep = await app.inject({ method: 'GET', url: resume });
+  assert.equal(contextStep.body.includes('Senioridade na profissão'), true);
+  assert.equal(contextStep.body.includes('Tempo na empresa'), true);
   await app.close();
 });

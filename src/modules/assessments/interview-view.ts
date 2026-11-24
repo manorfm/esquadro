@@ -1,5 +1,6 @@
 import { escapeHtml } from '../../shared/html.js';
 import type { ObservationKind } from '../catalog/assessment-graph.js';
+import { CompanyTenure, ProfessionalSeniority } from './domain/respondent-seniority-tenure.js';
 
 const BRAND = 'Anamnese de Tecnologia';
 const TOKEN_STYLE = '--bg:#F6F2EA;--surface:#FFFDF8;--sunk:#EFE9DE;--ink:#1E1C19;--ink2:#46413A;--ink3:#625B51;--rule:#DCD4C6;--accent:#0D5C63;--accent-ink:#0A4B51;--accent-soft:#DCEAE8;--on-accent:#FFFFFF;--red:#A2372A;--red-soft:#F6E3DE;--ochre:#94560F;--ochre-soft:#F5E6D0;--na:#B9B2A7;--na-ink:#5E584E;--focus:#0D5C63';
@@ -62,6 +63,46 @@ export type ReadingFigure = {
   stages: readonly string[];
   values: Readonly<Record<string, readonly number[]>>;
 };
+
+export function renderInterviewStack2(input: {
+  action: string;
+  progressLabel?: string;
+  progressPercent?: number;
+}): string {
+  const seniorityChoices = ProfessionalSeniority.options()
+    .map((option) => renderNamedChoice('professionalSeniority', option.id, option.label))
+    .join('');
+  const tenureChoices = CompanyTenure.options()
+    .map((option) => renderNamedChoice('companyTenure', option.id, option.label))
+    .join('');
+  const body = `<div class="interview-copy">
+    <p class="interview-kicker">Contexto</p>
+    <h1>Um pouco de contexto</h1>
+    <p class="interview-lead">Essas faixas situam a leitura agregada. Não geram pontuação e não identificam você.</p>
+  </div>
+  <div class="interview-panel">
+    <form class="interview-form" method="post" action="${escapeHtml(input.action)}">
+      <fieldset>
+        <legend>Senioridade na profissão</legend>
+        <div class="interview-choices">${seniorityChoices}</div>
+      </fieldset>
+      <fieldset>
+        <legend>Tempo na empresa</legend>
+        <div class="interview-choices">${tenureChoices}</div>
+      </fieldset>
+      <div class="interview-actions">
+        <button type="submit">Continuar</button>
+      </div>
+    </form>
+    <p class="interview-notice">Guarde este endereço para retomar se precisar pausar. O convite original não reabre a entrevista.</p>
+  </div>`;
+  return renderInterviewShell({
+    title: 'Um pouco de contexto',
+    body,
+    ...(input.progressLabel !== undefined ? { progressLabel: input.progressLabel } : {}),
+    ...(input.progressPercent !== undefined ? { progressPercent: input.progressPercent } : {}),
+  });
+}
 
 export function renderInterviewQuestion(input: {
   brand?: string;
@@ -210,10 +251,14 @@ export function interviewProgressPercent(remainingMinutes: number, budgetMinutes
 }
 
 function renderChoice(option: InterviewOption): string {
+  return renderNamedChoice('optionId', option.id, option.label);
+}
+
+function renderNamedChoice(name: string, id: string, label: string): string {
   return `<label class="interview-choice">
-    <input type="radio" name="optionId" value="${escapeHtml(option.id)}" required>
+    <input type="radio" name="${escapeHtml(name)}" value="${escapeHtml(id)}" required>
     <span class="interview-choice-dot" aria-hidden="true"><span></span></span>
-    <span>${escapeHtml(option.label)}</span>
+    <span>${escapeHtml(label)}</span>
   </label>`;
 }
 

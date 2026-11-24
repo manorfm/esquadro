@@ -314,10 +314,12 @@ para não citar nomes, aprofundamento só quando o nó é probe, leitura
 figcaption e bordas `--rule`; `aria-label` no SVG = stimulus). A série não
 aparece no laudo nem em `LiteracyPublication`. A conclusão lembra o
 limiar de 5 e que o percurso não reabre. No celular a entrevista empilha.
-Senioridade na profissão e tempo na empresa já persistem no domínio
+Senioridade na profissão e tempo na empresa persistem no domínio
 (`ProfessionalSeniority` / `CompanyTenure`, colunas da participação, schema 30),
-sem sinal e sem listagem individual no admin; o SSR do fieldset Stack2 na
-entrevista permanece fora. A
+sem sinal e sem listagem individual no admin. Na entrevista, o passo Contexto
+(SSR Stack2) aparece depois da perspectiva: `renderInterviewStack2` publica os
+dois fieldsets canônicos; `POST /respond/:token/context` grava via
+`recordSeniorityTenure`. A
 administração SSR (`admin-view`) usa os quatro passos — projeto, estrutura,
 convites e termo — na criação e no painel. A estrutura lista unidades em
 cartão, com adicionar abaixo e remover enquanto não há convite nem

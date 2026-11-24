@@ -17,6 +17,13 @@ export class ProfessionalSeniority {
     const id = raw as ProfessionalSeniorityId;
     return new ProfessionalSeniority(id, professionalSeniorityLabels[id]);
   }
+
+  static options(): ReadonlyArray<{ id: ProfessionalSeniorityId; label: string }> {
+    return (Object.keys(professionalSeniorityLabels) as ProfessionalSeniorityId[]).map((id) => ({
+      id,
+      label: professionalSeniorityLabels[id],
+    }));
+  }
 }
 
 const companyTenureLabels = {
@@ -34,5 +41,12 @@ export class CompanyTenure {
     if (!Object.hasOwn(companyTenureLabels, raw)) throw new DomainValidationError();
     const id = raw as CompanyTenureId;
     return new CompanyTenure(id, companyTenureLabels[id]);
+  }
+
+  static options(): ReadonlyArray<{ id: CompanyTenureId; label: string }> {
+    return (Object.keys(companyTenureLabels) as CompanyTenureId[]).map((id) => ({
+      id,
+      label: companyTenureLabels[id],
+    }));
   }
 }

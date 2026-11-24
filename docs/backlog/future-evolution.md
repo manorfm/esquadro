@@ -37,10 +37,10 @@ permanecem como hipóteses não sequenciadas ou de plataforma e pesquisa.
 - o aceite formal do termo de uso antes de liberar convites; motivo, porte,
   regulação e estágio já persistem; hipótese, ainda não compromisso — a tela
   informa o pacto, não grava aceite e não trava os convites;
-- fechar os restos visuais do protótipo: gráfico semanal de exemplo,
-  SSR de senioridade/tempo na entrevista e aceite formal; hipótese, ainda
-  não compromisso — o domínio das faixas Stack2 já persiste; o que já
-  entrou está no [`plano de paridade visual`](visual-parity-plan.md).
+- fechar os restos visuais do protótipo: gráfico semanal de exemplo e
+  aceite formal; hipótese, ainda não compromisso — SSR Stack2 na
+  entrevista e o domínio das faixas já estão no produto; o que já entrou
+  está no [`plano de paridade visual`](visual-parity-plan.md).
 
 ## Modelo de inferência
 

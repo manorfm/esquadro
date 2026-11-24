@@ -11,6 +11,7 @@ import {
   interviewProgressPercent,
   renderInterviewComplete,
   renderInterviewQuestion,
+  renderInterviewStack2,
   renderInterviewStatus,
   renderInterviewWelcome,
 } from './interview-view.js';
@@ -18,6 +19,7 @@ import { renderDataHandlingPolicy } from './data-handling-view.js';
 import { publishedDataHandlingPolicy } from './domain/data-handling-policy.js';
 import { projectInterviewStep, projectInterviewWelcome } from './domain/interview-step.js';
 import { itemCatalog } from '../catalog/item-catalog.js';
+import { DomainValidationError } from '../../shared/errors.js';
 
 export function registerAssessmentRoutes(app: FastifyInstance, db: Database): void {
   const invitations = new InvitationService(db);
@@ -66,6 +68,22 @@ export function registerAssessmentRoutes(app: FastifyInstance, db: Database): vo
         policyUrl: policy.publicPath,
       })));
     }
+    if (participations.seniorityTenurePending(participation)) {
+      const remainingMinutes = estimateRemainingMinutes(
+        participation.current_node,
+        participation.profile,
+        participation.workContext?.interviewTrack,
+      );
+      const budgetMinutes = estimateRemainingMinutes('respondent-context', participation.profile);
+      return reply.type('text/html').send(layout(
+        'Um pouco de contexto',
+        renderInterviewStack2({
+          action: `/respond/${resumeToken}/context`,
+          progressLabel: `cerca de ${remainingMinutes} minuto${remainingMinutes === 1 ? '' : 's'} restante${remainingMinutes === 1 ? '' : 's'}`,
+          progressPercent: interviewProgressPercent(remainingMinutes, budgetMinutes),
+        }),
+      ));
+    }
     const node = catalog.getNode(participation.graph_version, participation.current_node, participation.profile);
     if (!node) throw new Error('Published assessment node was not found');
     const remainingMinutes = estimateRemainingMinutes(node.id, participation.profile, participation.workContext?.interviewTrack);
@@ -105,6 +123,24 @@ export function registerAssessmentRoutes(app: FastifyInstance, db: Database): vo
   app.post('/respond/:resumeToken/intro', async (request, reply) => {
     const { resumeToken } = request.params as { resumeToken: string };
     participations.acknowledgeIntro(resumeToken);
+    return reply.redirect(`/respond/${resumeToken}`);
+  });
+
+  app.post('/respond/:resumeToken/context', async (request, reply) => {
+    const { resumeToken } = request.params as { resumeToken: string };
+    const body = (request.body ?? {}) as { professionalSeniority?: string; companyTenure?: string };
+    try {
+      participations.recordSeniorityTenure(
+        resumeToken,
+        body.professionalSeniority ?? '',
+        body.companyTenure ?? '',
+      );
+    } catch (error) {
+      if (error instanceof DomainValidationError) {
+        return reply.code(400).send('Escolha as faixas de contexto');
+      }
+      throw error;
+    }
     return reply.redirect(`/respond/${resumeToken}`);
   });
 

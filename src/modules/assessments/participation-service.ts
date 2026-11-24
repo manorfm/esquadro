@@ -87,6 +87,13 @@ export class ParticipationService {
       .run(id(), participation.id, 'interview-welcome', 'start', new Date().toISOString());
   }
 
+  seniorityTenurePending(participation: Participation): boolean {
+    if (participation.status !== 'in_progress') return false;
+    if (participation.professionalSeniority && participation.companyTenure) return false;
+    if (participation.current_node !== 'work-context') return false;
+    return this.hasAnswered(participation.id, 'respondent-context');
+  }
+
   answer(resumeToken: string, optionId: string, extras?: { freeText?: string }): 'next' | 'complete' | 'invalid' {
     const participation = this.find(resumeToken);
     if (!participation || participation.status !== 'in_progress') return 'invalid';

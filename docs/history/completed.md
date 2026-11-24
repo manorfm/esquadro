@@ -1,5 +1,13 @@
 # Histórico de evoluções concluídas
 
+## 2026-11-24 — Stack2: SSR Contexto na entrevista
+
+- Passo Contexto após a perspectiva: `renderInterviewStack2` (fieldsets
+  canônicos) e `POST /respond/:token/context` via `recordSeniorityTenure`;
+  admin sem listagem individual. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md) e
+  [`visual-parity-plan.md`](../backlog/visual-parity-plan.md).
+
 ## 2026-11-24 — Stack2: senioridade + tempo na empresa (domínio)
 
 - `ProfessionalSeniority` e `CompanyTenure` com labels do Design Graph;

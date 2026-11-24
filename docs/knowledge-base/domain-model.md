@@ -41,7 +41,8 @@
   (4 labels de senioridade na profissão e 3 de tempo na empresa). Persistidas
   na participação, sem sinal em `assessment_signals`, sem efeito em índice,
   prontidão ou alvo, e sem exposição individual em superfícies admin/gestor.
-  SSR da entrevista e recortes no relatório por faixa ficam fora deste domínio.
+  A entrevista SSR coleta o par no passo Contexto (após a perspectiva) via
+  `recordSeniorityTenure`. Recortes no relatório por faixa ficam fora.
 - **RespondentContext:** perspectiva, responsabilidades exercidas, autoridade,
   alcance, eventos observáveis e trilha de entrevista, com minimização de PII. O contexto seleciona
   arestas e não produz sinal de capacidade.
