@@ -125,6 +125,9 @@ mantém condições declarativas e `participations.work_context_json` preserva o
 contexto da retomada sem gerar sinal.
 O mesmo JSON preserva a trilha derivada da opção de contexto. A estimativa exibida
 percorre as arestas dessa trilha, em vez de usar o primeiro sucessor do grafo amplo.
+Faixas `professional_seniority` e `company_tenure` (schema 30) ficam em colunas
+próprias da participação: contexto demográfico anônimo, sem sinal e sem
+aparecer em painéis admin/gestor como valor individual.
 
 O cálculo ordinal agrega primeiro por pessoa, aplica partial pooling fraco em
 recortes pequenos e publica intervalo beta-binomial de 90%. Sinais contraditórios
@@ -311,7 +314,10 @@ para não citar nomes, aprofundamento só quando o nó é probe, leitura
 figcaption e bordas `--rule`; `aria-label` no SVG = stimulus). A série não
 aparece no laudo nem em `LiteracyPublication`. A conclusão lembra o
 limiar de 5 e que o percurso não reabre. No celular a entrevista empilha.
-Senioridade e tempo de empresa continuam fora do domínio. A
+Senioridade na profissão e tempo na empresa já persistem no domínio
+(`ProfessionalSeniority` / `CompanyTenure`, colunas da participação, schema 30),
+sem sinal e sem listagem individual no admin; o SSR do fieldset Stack2 na
+entrevista permanece fora. A
 administração SSR (`admin-view`) usa os quatro passos — projeto, estrutura,
 convites e termo — na criação e no painel. A estrutura lista unidades em
 cartão, com adicionar abaixo e remover enquanto não há convite nem

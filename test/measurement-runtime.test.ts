@@ -37,7 +37,7 @@ test('projeto novo nasce em m2 e a coluna measurement_model existe', () => {
   assert.ok(columns.some((column) => column.name === 'measurement_model'));
   assert.deepEqual(
     [...db.prepare('SELECT version FROM schema_migrations').all()].map((row) => Number((row as { version: number }).version)),
-    [26, 27, 28, 29],
+    [26, 27, 28, 29, 30],
   );
 });
 

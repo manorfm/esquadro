@@ -159,7 +159,7 @@ test('laudoContextFromOrgProfile com os três gera prosa sem mock; null não emp
 test('schema 29 inclui as três colunas anuláveis com CHECK', () => {
   const db = createDatabase(':memory:');
   const version = (db.prepare('SELECT MAX(version) version FROM schema_migrations').get() as { version: number }).version;
-  assert.equal(version, 29);
+  assert.equal(version, 30);
 
   const columns = [...db.prepare('PRAGMA table_info(projects)').all()] as Array<{ name: string; notnull: number }>;
   for (const name of ['technology_size', 'regulated_sector', 'organization_stage'] as const) {

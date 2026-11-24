@@ -28,12 +28,20 @@
 - **InvitationBatch:** agregado administrativo de convites de uma unidade, sem perfil
   imposto pelo criador;
   permite estados coletivos, revogação e uma reemissão sem identificar pessoas.
-- **Participation:** sessão anônima associada a um convite, separada das respostas.
+- **Participation:** sessão anônima associada a um convite, separada das respostas;
+  pode guardar faixas `ProfessionalSeniority` e `CompanyTenure` (colunas
+  `professional_seniority`, `company_tenure`) sem misturá-las ao
+  `work_context_json`.
 - **DataHandlingPolicy:** publicação versionada do que a entrevista promete sobre
   tratamento de dados (`version`, `title`, `sections[{heading,body}]`,
   `publicPath` `/dados`). Conteúdo canônico via `publishedDataHandlingPolicy`;
   a boas-vindas só mostra o link quando a publicação existe. Não grava aceite e
   não modela retenção operacional completa.
+- **ProfessionalSeniority** / **CompanyTenure:** faixas anônimas do Stack2
+  (4 labels de senioridade na profissão e 3 de tempo na empresa). Persistidas
+  na participação, sem sinal em `assessment_signals`, sem efeito em índice,
+  prontidão ou alvo, e sem exposição individual em superfícies admin/gestor.
+  SSR da entrevista e recortes no relatório por faixa ficam fora deste domínio.
 - **RespondentContext:** perspectiva, responsabilidades exercidas, autoridade,
   alcance, eventos observáveis e trilha de entrevista, com minimização de PII. O contexto seleciona
   arestas e não produz sinal de capacidade.

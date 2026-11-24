@@ -1,13 +1,24 @@
 import { inTransaction, type Database } from '../../shared/database.js';
+import { DomainValidationError } from '../../shared/errors.js';
 import { hashSecret, id } from '../../shared/ids.js';
 import { CatalogService } from '../catalog/catalog-service.js';
 import { freeTextStrategy, groupErrorReferent } from '../catalog/item-catalog.js';
 import { AssessmentProfile } from './domain/invitation.js';
 import { AdaptiveJourneyService } from './adaptive-journey-service.js';
+import { CompanyTenure, ProfessionalSeniority } from './domain/respondent-seniority-tenure.js';
 import { RespondentWorkContext } from './domain/respondent-work-context.js';
 import { FreeTextReviewService } from '../inference/domain/free-text-review.js';
 
-type Participation = { id: string; profile: string; status: string; current_node: string; graph_version: string; workContext: RespondentWorkContext | undefined };
+type Participation = {
+  id: string;
+  profile: string;
+  status: string;
+  current_node: string;
+  graph_version: string;
+  workContext: RespondentWorkContext | undefined;
+  professionalSeniority: ProfessionalSeniority | undefined;
+  companyTenure: CompanyTenure | undefined;
+};
 
 export class ParticipationService {
   private readonly catalog: CatalogService;
@@ -20,9 +31,42 @@ export class ParticipationService {
   }
 
   find(resumeToken: string): Participation | undefined {
-    const row = this.db.prepare('SELECT id, profile, status, current_node, graph_version, work_context_json FROM participations WHERE resume_hash = ?')
-      .get(hashSecret(resumeToken)) as unknown as (Omit<Participation, 'workContext'> & { work_context_json: string }) | undefined;
-    return row ? { id: row.id, profile: row.profile, status: row.status, current_node: row.current_node, graph_version: row.graph_version, workContext: RespondentWorkContext.fromJSON(row.work_context_json) } : undefined;
+    const row = this.db.prepare(
+      `SELECT id, profile, status, current_node, graph_version, work_context_json,
+              professional_seniority, company_tenure
+       FROM participations WHERE resume_hash = ?`,
+    ).get(hashSecret(resumeToken)) as unknown as (
+      Omit<Participation, 'workContext' | 'professionalSeniority' | 'companyTenure'> & {
+        work_context_json: string;
+        professional_seniority: string | null;
+        company_tenure: string | null;
+      }
+    ) | undefined;
+    if (!row) return undefined;
+    return {
+      id: row.id,
+      profile: row.profile,
+      status: row.status,
+      current_node: row.current_node,
+      graph_version: row.graph_version,
+      workContext: RespondentWorkContext.fromJSON(row.work_context_json),
+      professionalSeniority: row.professional_seniority
+        ? ProfessionalSeniority.create(row.professional_seniority)
+        : undefined,
+      companyTenure: row.company_tenure ? CompanyTenure.create(row.company_tenure) : undefined,
+    };
+  }
+
+  recordSeniorityTenure(resumeToken: string, seniorityRaw: string, tenureRaw: string): void {
+    const participation = this.find(resumeToken);
+    if (!participation || participation.status !== 'in_progress') {
+      throw new DomainValidationError();
+    }
+    const seniority = ProfessionalSeniority.create(seniorityRaw);
+    const tenure = CompanyTenure.create(tenureRaw);
+    this.db.prepare(
+      'UPDATE participations SET professional_seniority = ?, company_tenure = ? WHERE id = ?',
+    ).run(seniority.id, tenure.id, participation.id);
   }
 
   answeredCount(participationId: string): number {

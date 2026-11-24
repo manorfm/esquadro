@@ -38,9 +38,9 @@ permanecem como hipóteses não sequenciadas ou de plataforma e pesquisa.
   regulação e estágio já persistem; hipótese, ainda não compromisso — a tela
   informa o pacto, não grava aceite e não trava os convites;
 - fechar os restos visuais do protótipo: gráfico semanal de exemplo,
-  senioridade, tempo de empresa e aceite formal; hipótese, ainda não
-  compromisso — o que já entrou está no
-  [`plano de paridade visual`](visual-parity-plan.md).
+  SSR de senioridade/tempo na entrevista e aceite formal; hipótese, ainda
+  não compromisso — o domínio das faixas Stack2 já persiste; o que já
+  entrou está no [`plano de paridade visual`](visual-parity-plan.md).
 
 ## Modelo de inferência
 

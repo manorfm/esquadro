@@ -1,5 +1,14 @@
 # Histórico de evoluções concluídas
 
+## 2026-11-24 — Stack2: senioridade + tempo na empresa (domínio)
+
+- `ProfessionalSeniority` e `CompanyTenure` com labels do Design Graph;
+  persistência anônima em `participations` (schema 30), sem sinal, sem
+  efeito em índice/prontidão/alvo e sem listagem individual no admin.
+  SSR da entrevista e recortes no relatório por faixa ficam fora. Ver
+  [`domain-model.md`](../knowledge-base/domain-model.md) e
+  [`visual-parity-plan.md`](../backlog/visual-parity-plan.md).
+
 ## 2026-11-24 — Ficha: Cynefin · grau · forma na conduta
 
 - `composeFichaClose` na rota da capacidade propaga Cynefin, grau A–D e

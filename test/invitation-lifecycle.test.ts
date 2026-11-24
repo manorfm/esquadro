@@ -42,7 +42,9 @@ test('banco novo nasce somente no esquema vigente', () => {
   assert.equal(invitations.find((column) => column.name === 'batch_id')?.notnull, 1);
   assert.equal(participations.find((column) => column.name === 'work_context_json')?.notnull, 1);
   assert.equal(edges.find((column) => column.name === 'conditions_json')?.notnull, 1);
-  assert.deepEqual([...db.prepare('SELECT version FROM schema_migrations').all()].map((row) => Number((row as { version: number }).version)), [26, 27, 28, 29]);
+  assert.deepEqual([...db.prepare('SELECT version FROM schema_migrations').all()].map((row) => Number((row as { version: number }).version)), [26, 27, 28, 29, 30]);
+  assert.equal(participations.find((column) => column.name === 'professional_seniority')?.notnull, 0);
+  assert.equal(participations.find((column) => column.name === 'company_tenure')?.notnull, 0);
   const projects = [...db.prepare('PRAGMA table_info(projects)').all()] as Array<{ name: string; dflt_value: string | null }>;
   assert.equal(projects.find((column) => column.name === 'measurement_model')?.dflt_value, "'m2'");
   assert.equal(projects.find((column) => column.name === 'free_text_enabled')?.dflt_value, '0');

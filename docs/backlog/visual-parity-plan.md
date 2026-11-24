@@ -59,7 +59,7 @@ responsivo único, não duas artes.
 | Tela | Intenção do protótipo | Produto / gap |
 | --- | --- | --- |
 | Boas-vindas | Anonimato + links (incl. **Como tratamos os dados**) | Link `/dados` quando `DataHandlingPolicy` publicada |
-| Contexto | **Senioridade na profissão** + **Tempo na empresa** (`Stack2`) | Fora do domínio até contrato |
+| Contexto | **Senioridade na profissão** + **Tempo na empresa** (`Stack2`) | Domínio: VOs + persistência anônima; SSR/UI ainda fora |
 | Sua perspectiva | Fieldset de perspectiva | Fluxo existe; polimento CapsBold |
 | Pergunta de evento | Fieldset + Voltar | Fluxo existe |
 | Pedido de exemplo | Field + Link | Fluxo existe |
@@ -217,16 +217,18 @@ Copiar a **função**, nunca o caso Orbital:
 
 ## Administração / entrevista — inalterado em espírito
 
-Bloqueios de domínio restantes: senioridade/tempo e aceite do termo que
-trava convites. Política de dados publicada (`/dados` + link na
-boas-vindas) já está no produto; motivo, porte, regulação e estágio já
-persistem. Visual dos radios e fieldsets já especificado no Graph.
+Bloqueio de domínio restante: aceite do termo que trava convites.
+Senioridade/tempo (`Stack2`) já persistem na participação sem sinal nem
+exposição individual; SSR do fieldset ainda fora. Política de dados
+publicada (`/dados` + link na boas-vindas) já está no produto; motivo,
+porte, regulação e estágio já persistem. Visual dos radios e fieldsets
+já especificado no Graph.
 
 ## Hipóteses abertas
 
 1. ~~Casca laudo~~ · ~~Gauge/barra/prognóstico~~ · ~~Mapa 6a~~ feitos.
 2. Lacunas de prova (banda 50 pts, fixture e2e) — inalteradas.
-3. Contexto do projeto + senioridade — domínio antes do green de UI.
+3. ~~Contexto do projeto + senioridade (domínio)~~; SSR Stack2 na entrevista ainda fora.
 4. ~~Escada da fronteira vs listas~~: escada quando há mark; listas só
    como fallback sem posição F0–F5.
 5. Matriz do plano: reusar `authority` + `horizon` já no
