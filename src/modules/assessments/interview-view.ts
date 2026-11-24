@@ -36,7 +36,11 @@ export function renderInterviewWelcome(welcome: {
   duration: string;
   start: string;
   action: string;
+  policyUrl?: string;
 }): string {
+  const policyLink = welcome.policyUrl
+    ? `<p class="interview-lead"><a href="${escapeHtml(welcome.policyUrl)}">Como tratamos os dados</a></p>`
+    : '';
   const body = `<div class="interview-copy">
     <h1>${escapeHtml(welcome.title)}</h1>
     <p class="interview-lead">${escapeHtml(welcome.cases)}</p>
@@ -45,6 +49,7 @@ export function renderInterviewWelcome(welcome: {
   <div class="interview-panel">
     <p class="interview-notice">${escapeHtml(welcome.anonymity)}</p>
     <p class="interview-lead">${escapeHtml(welcome.pause)}</p>
+    ${policyLink}
     <form method="post" action="${escapeHtml(welcome.action)}">
       <div class="interview-actions"><button type="submit">${escapeHtml(welcome.start)}</button></div>
     </form>

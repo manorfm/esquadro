@@ -58,7 +58,7 @@ responsivo único, não duas artes.
 
 | Tela | Intenção do protótipo | Produto / gap |
 | --- | --- | --- |
-| Boas-vindas | Anonimato + links (incl. **Como tratamos os dados**) | Link/política ainda não publicados pelo domínio |
+| Boas-vindas | Anonimato + links (incl. **Como tratamos os dados**) | Link `/dados` quando `DataHandlingPolicy` publicada |
 | Contexto | **Senioridade na profissão** + **Tempo na empresa** (`Stack2`) | Fora do domínio até contrato |
 | Sua perspectiva | Fieldset de perspectiva | Fluxo existe; polimento CapsBold |
 | Pergunta de evento | Fieldset + Voltar | Fluxo existe |
@@ -215,9 +215,10 @@ Copiar a **função**, nunca o caso Orbital:
 
 ## Administração / entrevista — inalterado em espírito
 
-Bloqueios de domínio (senioridade/tempo, política de dados, aceite do
-termo) antes de UI; motivo, porte, regulação e estágio já persistem.
-Visual dos radios e fieldsets já especificado no Graph.
+Bloqueios de domínio restantes: senioridade/tempo e aceite do termo que
+trava convites. Política de dados publicada (`/dados` + link na
+boas-vindas) já está no produto; motivo, porte, regulação e estágio já
+persistem. Visual dos radios e fieldsets já especificado no Graph.
 
 ## Hipóteses abertas
 

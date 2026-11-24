@@ -12,7 +12,8 @@ carrega nós, opções, sinais e arestas do banco. Alterar o arquivo sem criar u
 versão não modifica campanhas já semeadas.
 
 O convite abre numa tela de boas-vindas, sem sinal: anonimato, duração
-estimada e a pausa pelo mesmo link. Só depois entra o nó de entrada do
+estimada e a pausa pelo mesmo link. Com a política de dados publicada, a
+abertura também liga «Como tratamos os dados» a `/dados`. Só depois entra o nó de entrada do
 grafo. Cada passo publicado diz por que está ali. Perspectiva e contexto
 de trabalho não pontuam. O evento separa a prática de “não observo”. O
 exemplo pede uma frase sem nomes, no limite do item. O aprofundamento

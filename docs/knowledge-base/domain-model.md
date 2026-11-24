@@ -29,6 +29,11 @@
   imposto pelo criador;
   permite estados coletivos, revogação e uma reemissão sem identificar pessoas.
 - **Participation:** sessão anônima associada a um convite, separada das respostas.
+- **DataHandlingPolicy:** publicação versionada do que a entrevista promete sobre
+  tratamento de dados (`version`, `title`, `sections[{heading,body}]`,
+  `publicPath` `/dados`). Conteúdo canônico via `publishedDataHandlingPolicy`;
+  a boas-vindas só mostra o link quando a publicação existe. Não grava aceite e
+  não modela retenção operacional completa.
 - **RespondentContext:** perspectiva, responsabilidades exercidas, autoridade,
   alcance, eventos observáveis e trilha de entrevista, com minimização de PII. O contexto seleciona
   arestas e não produz sinal de capacidade.

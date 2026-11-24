@@ -1,5 +1,15 @@
 # Histórico de evoluções concluídas
 
+## 2026-11-24 — Política de dados na entrevista
+
+- `DataHandlingPolicy` versionada com `publicPath` `/dados`; boas-vindas
+  ligam «Como tratamos os dados» só com publicação; GET escapado afirma
+  anonimato, limiar 5 e sem uso individual, sem aceite nem retenção
+  inventada. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md),
+  [`domain-model.md`](../knowledge-base/domain-model.md) e
+  [`visual-parity-plan.md`](../backlog/visual-parity-plan.md).
+
 ## 2026-11-24 — Porte, regulação e estágio no projeto
 
 - `TechnologySize`, `RegulatedSector` e `OrganizationStage` + colunas

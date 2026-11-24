@@ -17,6 +17,8 @@ export type InterviewWelcome = {
   pause: string;
   duration: string;
   start: string;
+  /** Present only when a data-handling policy publication exists. */
+  policyUrl?: string;
 };
 
 const whyByKind: Record<InterviewStepKind, string> = {

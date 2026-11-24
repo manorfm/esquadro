@@ -14,6 +14,8 @@ import {
   renderInterviewStatus,
   renderInterviewWelcome,
 } from './interview-view.js';
+import { renderDataHandlingPolicy } from './data-handling-view.js';
+import { publishedDataHandlingPolicy } from './domain/data-handling-policy.js';
 import { projectInterviewStep, projectInterviewWelcome } from './domain/interview-step.js';
 import { itemCatalog } from '../catalog/item-catalog.js';
 
@@ -21,6 +23,11 @@ export function registerAssessmentRoutes(app: FastifyInstance, db: Database): vo
   const invitations = new InvitationService(db);
   const participations = new ParticipationService(db);
   const catalog = new CatalogService(db);
+
+  app.get('/dados', async (_request, reply) => {
+    const policy = publishedDataHandlingPolicy();
+    return reply.type('text/html').send(layout(policy.title, renderDataHandlingPolicy(policy)));
+  });
 
   app.get('/invite/:token', async (request, reply) => {
     const { token } = request.params as { token: string };
@@ -52,9 +59,11 @@ export function registerAssessmentRoutes(app: FastifyInstance, db: Database): vo
     if (participations.introPending(participation.id)) {
       const minutes = estimateRemainingMinutes(participation.current_node, participation.profile, participation.workContext?.interviewTrack);
       const welcome = projectInterviewWelcome(minutes);
+      const policy = publishedDataHandlingPolicy();
       return reply.type('text/html').send(layout(welcome.title, renderInterviewWelcome({
         ...welcome,
         action: `/respond/${resumeToken}/intro`,
+        policyUrl: policy.publicPath,
       })));
     }
     const node = catalog.getNode(participation.graph_version, participation.current_node, participation.profile);

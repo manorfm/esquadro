@@ -289,7 +289,12 @@ protótipo, Newsreader e IBM Plex Sans. A página manage (`manage-workspace`)
 empilha o laudo no chrome do relatório e, abaixo, a operação do piloto no
 shell administrativo embutido (`admin--embedded`), sem segunda barra de
 marca nem cabeçalho solto fora do chrome. A entrevista SSR
-(`interview-view`) abre com anonimato, minutos estimados e pausa. Começar não
+(`interview-view`) abre com anonimato, minutos estimados e pausa. Quando a
+política de dados está publicada (`DataHandlingPolicy` / `publishedDataHandlingPolicy`),
+as boas-vindas expõem o link «Como tratamos os dados» para `publicPath` `/dados`;
+sem publicação o link some. A página `GET /dados` renderiza o conteúdo versionado
+escapado (anonimato, limiar de 5, sem uso individual), sem aceite, sem retenção
+inventada em dias/LGPD e sem alterar participações. Começar não
 gera sinal e não muda o nó de entrada do grafo; o reconhecimento fica
 gravado só para o link de retomada não repetir a abertura. Cada nó
 publicado traz o motivo do passo: perspectiva e contexto não pontuam,
