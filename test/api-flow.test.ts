@@ -8,7 +8,7 @@ test('API cria projeto e administra lote sem expor tokens no resumo', async () =
   const app = await createApp(db);
   const created = await app.inject({
     method: 'POST', url: '/api/projects',
-    payload: { name: 'Tribo Digital', hierarchy: ['Empresa/Time A'], reason: 'Motivo de fixture para o diagnóstico.' },
+    payload: { name: 'Tribo Digital', hierarchy: ['Empresa/Time A'], reason: 'Motivo de fixture para o diagnóstico.' , technologySize: '51-200', regulatedSector: 'yes', organizationStage: 'digital'},
   });
   assert.equal(created.statusCode, 201);
   const project = created.json<{ publicId: string; adminToken: string }>();

@@ -5,7 +5,7 @@ import { createDatabase } from '../src/shared/database.js';
 import { projectBatchReading } from '../src/modules/projects/domain/admin-board.js';
 import { renderTermsPanel } from '../src/modules/projects/admin-view.js';
 
-test('criar projeto liga os quatro passos e não desenha contexto que o domínio não tem', async () => {
+test('criar projeto liga os quatro passos e exige fieldsets de contexto canônicos', async () => {
   const app = await createApp(createDatabase(':memory:'));
   const page = await app.inject({ method: 'GET', url: '/projects/new' });
   assert.equal(page.statusCode, 200);
@@ -19,7 +19,15 @@ test('criar projeto liga os quatro passos e não desenha contexto que o domínio
   assert.equal(page.body.includes('hierarchy-row'), true);
   assert.equal(page.body.includes('Adicionar unidade abaixo'), true);
   assert.equal(page.body.includes('Remover'), true);
-  assert.equal(/Porte da área|Setor regulado|Estágio da organização|Aceitar e liberar|Li e aceito|Orbital Pagamentos/.test(page.body), false);
+  assert.match(page.body, /Porte da área de tecnologia/);
+  assert.match(page.body, /Setor regulado/);
+  assert.match(page.body, /Estágio da organização/);
+  assert.match(page.body, /Até 50 pessoas/);
+  assert.match(page.body, /51 a 200/);
+  assert.match(page.body, /201 a 1\.000/);
+  assert.match(page.body, /Mais de 1\.000/);
+  assert.match(page.body, /Orientada por IA/);
+  assert.doesNotMatch(page.body, /Aceitar e liberar|Li e aceito|Orbital Pagamentos|Salvar rascunho|A quem tecnologia se reporta/);
   await app.close();
 });
 
@@ -29,7 +37,7 @@ test('o painel liga os quatro passos, a amostra do lote e o termo sem aceite gra
   const created = await app.inject({
     method: 'POST',
     url: '/projects',
-    payload: { name: 'Cooperativa Norte', hierarchy: 'Cooperativa/Conta', reason: 'Motivo de fixture para o diagnóstico.' },
+    payload: { name: 'Cooperativa Norte', hierarchy: 'Cooperativa/Conta', reason: 'Motivo de fixture para o diagnóstico.' , technologySize: '51-200', regulatedSector: 'yes', organizationStage: 'digital'},
   });
   const manageUrl = created.headers.location!;
   const added = await app.inject({
@@ -53,7 +61,7 @@ test('o painel liga os quatro passos, a amostra do lote e o termo sem aceite gra
   assert.match(manage.body, /Sem ranking/);
   assert.match(manage.body, /Divulgação aos respondentes/);
   assert.match(manage.body, /aceite formal ainda não é gravado/);
-  assert.doesNotMatch(manage.body, /Aceitar e liberar|Li e aceito|Porte da área|Setor regulado|Estágio da organização/);
+  assert.doesNotMatch(manage.body, /Aceitar e liberar|Li e aceito|Orbital Pagamentos/);
   const removed = await app.inject({
     method: 'POST',
     url: `${manageUrl}/units/remove`,

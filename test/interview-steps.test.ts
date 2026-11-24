@@ -64,7 +64,7 @@ test('o convite abre na boas-vindas e só depois na pergunta', async () => {
   new CatalogService(db);
   const app = await createApp(db);
   const projects = new ProjectService(db);
-  const created = projects.create('Entrevista', 'Org/Time', 'Motivo de fixture para o diagnóstico.');
+  const created = projects.create('Entrevista', 'Org/Time', 'Motivo de fixture para o diagnóstico.', '51-200', 'yes', 'digital');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const unitId = projects.listUnits(String(project.id)).find((unit) => unit.isLeaf)!.id;
   const batch = new InvitationService(db).createBatch(String(project.id), unitId, 1);

@@ -37,9 +37,12 @@ TypeScript estrito também rejeita símbolos e parâmetros não usados. Mudança
 comportamento seguem ciclos red/green/blue com testes de domínio, integração e HTTP.
 
 O estágio atual não preserva bancos anteriores. Um banco vazio recebe diretamente
-o único schema vigente, registrado como versão 28; mudanças incompatíveis exigem
+o único schema vigente, registrado como versão 29; mudanças incompatíveis exigem
 recriação explícita da base. Projetos carregam `assessment_reason` anulável (texto
-do motivo na abertura; null ou vazio alimenta a lacuna do laudo), `measurement_model` (`m1` ou
+do motivo na abertura; null ou vazio alimenta a lacuna do laudo),
+`technology_size`, `regulated_sector` e `organization_stage` anuláveis com CHECK
+(criação exige os três; null no legado mantém a prosa genérica do contexto),
+`measurement_model` (`m1` ou
 `m2`, padrão `m2`) e `free_text_enabled` (padrão desligado). Opções carregam
 `observation_kind` (`practice`,
 `visibility` ou `not_applicable`). Capturas agregadas de diagnóstico, experimentos
@@ -307,7 +310,11 @@ O termo traz as cinco cláusulas no nome da organização e diz que o aceite
 formal ainda não é gravado. O motivo da avaliação é obrigatório na criação do
 projeto (`AssessmentReason` / coluna `assessment_reason`) e alimenta a citação
 do laudo com autor genérico «Na abertura do projeto»; null ou vazio na coluna
-mantém a lacuna. Porte, regulação e estágio continuam fora do domínio. Acesso,
+mantém a lacuna. Porte, regulação e estágio da organização
+(`TechnologySize` / `RegulatedSector` / `OrganizationStage`) são obrigatórios na
+criação, persistem nas colunas com CHECK e alimentam o `context` do laudo via
+`laudoContextFromOrgProfile` (nome + labels); não alteram prontidão, alvo nem
+índice. Acesso,
 showcase e erros usam o mesmo sistema visual. Radar não é a leitura principal.
 A página da disciplina começa por uma linha do recorte (o que não
 é); depois vêm a dor daquele nível, o efeito que ela gera acima,

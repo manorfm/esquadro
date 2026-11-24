@@ -35,10 +35,10 @@ test('AssessmentReason rejeita vazio e acima de 1000 caracteres', () => {
 });
 
 test('ProjectDraft.create exige motivo válido', () => {
-  assert.throws(() => ProjectDraft.create('Piloto', 'Empresa/Time', ''), DomainValidationError);
-  assert.throws(() => ProjectDraft.create('Piloto', 'Empresa/Time', '   '), DomainValidationError);
-  assert.throws(() => ProjectDraft.create('Piloto', 'Empresa/Time', 'z'.repeat(1001)), DomainValidationError);
-  const draft = ProjectDraft.create('  Piloto  ', 'Empresa/Time', '  Entregamos sem saber por quê.  ');
+  assert.throws(() => ProjectDraft.create('Piloto', 'Empresa/Time', '', '51-200', 'yes', 'digital'), DomainValidationError);
+  assert.throws(() => ProjectDraft.create('Piloto', 'Empresa/Time', '   ', '51-200', 'yes', 'digital'), DomainValidationError);
+  assert.throws(() => ProjectDraft.create('Piloto', 'Empresa/Time', 'z'.repeat(1001), '51-200', 'yes', 'digital'), DomainValidationError);
+  const draft = ProjectDraft.create('  Piloto  ', 'Empresa/Time', '  Entregamos sem saber por quê.  ', '51-200', 'yes', 'digital');
   assert.equal(draft.name.value, 'Piloto');
   assert.equal(draft.assessmentReason.value, 'Entregamos sem saber por quê.');
 });
@@ -47,7 +47,7 @@ test('ProjectService.create persiste e devolve o motivo', () => {
   const db = createDatabase(':memory:');
   const projects = new ProjectService(db);
   const reason = 'Queremos entender por que o ciclo de entrega alongou.';
-  const created = projects.create('Motivo persistido', 'Empresa/Time A', reason);
+  const created = projects.create('Motivo persistido', 'Empresa/Time A', reason, '51-200', 'yes', 'digital');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   assert.equal(projects.assessmentReason(String(project.id)), reason);
   db.close();
@@ -57,7 +57,7 @@ test('projeto com motivo alimenta complaint do laudo sem persona de mock', () =>
   const db = createDatabase(':memory:');
   const projects = new ProjectService(db);
   const reason = 'Entregamos devagar e não sabemos por quê.';
-  const created = projects.create('Laudo com motivo', 'Empresa/Time A', reason);
+  const created = projects.create('Laudo com motivo', 'Empresa/Time A', reason, '51-200', 'yes', 'digital');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const stored = projects.assessmentReason(String(project.id));
   const complaint = laudoComplaintFromAssessmentReason(stored);
@@ -102,7 +102,7 @@ test('POST /projects aceita reason e rejeita ausência', async () => {
   const accepted = await app.inject({
     method: 'POST',
     url: '/projects',
-    payload: { name: 'HTTP motivo', hierarchy: 'Empresa/Time A', reason },
+    payload: { name: 'HTTP motivo', hierarchy: 'Empresa/Time A', reason, technologySize: '51-200', regulatedSector: 'yes', organizationStage: 'digital'},
   });
   assert.equal(accepted.statusCode, 302);
   const manageUrl = String(accepted.headers.location);
@@ -114,7 +114,7 @@ test('POST /projects aceita reason e rejeita ausência', async () => {
   const missing = await app.inject({
     method: 'POST',
     url: '/projects',
-    payload: { name: 'Sem motivo', hierarchy: 'Empresa/Time B' },
+    payload: { name: 'Sem motivo', hierarchy: 'Empresa/Time B' , technologySize: '51-200', regulatedSector: 'yes', organizationStage: 'digital'},
   });
   assert.equal(missing.statusCode, 422);
   assert.match(missing.body, /Não foi possível validar os dados/);
@@ -124,7 +124,7 @@ test('POST /projects aceita reason e rejeita ausência', async () => {
   const invalid = await app.inject({
     method: 'POST',
     url: '/projects',
-    payload: { name: 'Motivo inválido', hierarchy: 'Empresa/Time C', reason: '   ' },
+    payload: { name: 'Motivo inválido', hierarchy: 'Empresa/Time C', reason: '   ' , technologySize: '51-200', regulatedSector: 'yes', organizationStage: 'digital'},
   });
   assert.equal(invalid.statusCode, 422);
   assert.notEqual(invalid.statusCode, 500);

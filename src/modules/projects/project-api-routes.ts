@@ -14,11 +14,25 @@ export function registerProjectApiRoutes(app: FastifyInstance, db: Database): vo
   const inference = new InferenceService(db);
 
   app.post('/api/projects', async (request, reply) => {
-    const body = (request.body ?? {}) as { name?: string; hierarchy?: unknown; reason?: string };
+    const body = (request.body ?? {}) as {
+      name?: string;
+      hierarchy?: unknown;
+      reason?: string;
+      technologySize?: string;
+      regulatedSector?: string;
+      organizationStage?: string;
+    };
     const hierarchy = Array.isArray(body.hierarchy) && body.hierarchy.every((path) => typeof path === 'string')
       ? body.hierarchy.join('\n')
       : '';
-    const created = projects.create(body.name ?? '', hierarchy, body.reason ?? '');
+    const created = projects.create(
+      body.name ?? '',
+      hierarchy,
+      body.reason ?? '',
+      body.technologySize ?? '',
+      body.regulatedSector ?? '',
+      body.organizationStage ?? '',
+    );
     return reply.code(201).send({ publicId: created.publicId, adminToken: created.adminSecret, publicUrl: absoluteUrl(request, `/p/${created.publicId}`) });
   });
 

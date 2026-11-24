@@ -8,15 +8,36 @@ type Unit = { id: string; name: string; unit_type: string; path: string; isLeaf:
 export class ProjectService {
   constructor(private readonly db: Database) {}
 
-  create(name: string, hierarchy: string, reason: string): { publicId: string; adminSecret: string } {
-    const draft = ProjectDraft.create(name, hierarchy, reason);
+  create(
+    name: string,
+    hierarchy: string,
+    reason: string,
+    technologySize: string,
+    regulatedSector: string,
+    organizationStage: string,
+  ): { publicId: string; adminSecret: string } {
+    const draft = ProjectDraft.create(name, hierarchy, reason, technologySize, regulatedSector, organizationStage);
     const projectId = id();
     const publicId = secret().slice(0, 12);
     const adminSecret = secret();
     const now = new Date().toISOString();
     inTransaction(this.db, () => {
-      this.db.prepare('INSERT INTO projects (id, public_id, name, admin_secret_hash, assessment_reason, created_at) VALUES (?, ?, ?, ?, ?, ?)')
-        .run(projectId, publicId, draft.name.value, hashSecret(adminSecret), draft.assessmentReason.value, now);
+      this.db.prepare(
+        `INSERT INTO projects (
+          id, public_id, name, admin_secret_hash, assessment_reason,
+          technology_size, regulated_sector, organization_stage, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      ).run(
+        projectId,
+        publicId,
+        draft.name.value,
+        hashSecret(adminSecret),
+        draft.assessmentReason.value,
+        draft.technologySize.id,
+        draft.regulatedSector.id,
+        draft.organizationStage.id,
+        now,
+      );
 
       const unitByPath = new Map<string, string>();
       for (const organizationPath of draft.organizationPaths) {
@@ -48,6 +69,27 @@ export class ProjectService {
       | { assessment_reason: string | null }
       | undefined;
     return row?.assessment_reason ?? null;
+  }
+
+  technologySize(projectId: string): string | null {
+    const row = this.db.prepare('SELECT technology_size FROM projects WHERE id = ?').get(projectId) as
+      | { technology_size: string | null }
+      | undefined;
+    return row?.technology_size ?? null;
+  }
+
+  regulatedSector(projectId: string): string | null {
+    const row = this.db.prepare('SELECT regulated_sector FROM projects WHERE id = ?').get(projectId) as
+      | { regulated_sector: string | null }
+      | undefined;
+    return row?.regulated_sector ?? null;
+  }
+
+  organizationStage(projectId: string): string | null {
+    const row = this.db.prepare('SELECT organization_stage FROM projects WHERE id = ?').get(projectId) as
+      | { organization_stage: string | null }
+      | undefined;
+    return row?.organization_stage ?? null;
   }
 
   measurementModel(projectId: string): 'm1' | 'm2' {

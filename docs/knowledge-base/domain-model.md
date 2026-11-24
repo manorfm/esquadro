@@ -6,7 +6,10 @@
 - **Project:** espaço criado por um responsável para configurar, compartilhar e
   acompanhar uma aplicação do assessment para um time; na abertura exige
   `AssessmentReason` (motivo persistido em `assessment_reason`), que alimenta a
-  citação do laudo ou a lacuna se a coluna estiver null/vazia.
+  citação do laudo ou a lacuna se a coluna estiver null/vazia, e os enums
+  `TechnologySize`, `RegulatedSector` e `OrganizationStage` (colunas
+  `technology_size`, `regulated_sector`, `organization_stage`), que alimentam o
+  contexto do laudo via `laudoContextFromOrgProfile` sem ligar a prontidão ou alvo.
 - **OrganizationUnit:** nó configurável de uma hierarquia, com tipo e nome locais;
   pode representar organização, tribo, cluster, time, squad ou outra estrutura.
 - **Capability:** comportamento ou resultado que queremos compreender.

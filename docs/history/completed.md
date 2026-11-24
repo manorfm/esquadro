@@ -1,5 +1,16 @@
 # Histórico de evoluções concluídas
 
+## 2026-11-24 — Porte, regulação e estágio no projeto
+
+- `TechnologySize`, `RegulatedSector` e `OrganizationStage` + colunas
+  anuláveis (schema 29); criação exige os três; laudo usa
+  `laudoContextFromOrgProfile` (nome + labels) sem gaps inventados nem
+  ligação a prontidão/alvo. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md),
+  [`domain-model.md`](../knowledge-base/domain-model.md),
+  [`assessment-model.md`](../knowledge-base/assessment-model.md) e
+  [`visual-parity-plan.md`](../backlog/visual-parity-plan.md).
+
 ## 2026-11-24 — Motivo da avaliação no projeto
 
 - `AssessmentReason` + coluna `assessment_reason` (schema 28); criação exige

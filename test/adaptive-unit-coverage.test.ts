@@ -38,7 +38,7 @@ test('AdaptiveJourneyService prioriza folha escassa da unidade ao escolher probe
   const db = createDatabase(':memory:');
   new CatalogService(db);
   const projects = new ProjectService(db);
-  const created = projects.create('Cobertura unidade', 'Org/Time', 'Motivo de fixture para o diagnóstico.');
+  const created = projects.create('Cobertura unidade', 'Org/Time', 'Motivo de fixture para o diagnóstico.', '51-200', 'yes', 'digital');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const projectId = String(project.id);
   const unitId = projects.listUnits(projectId).find((unit) => unit.isLeaf)!.id;
@@ -95,7 +95,7 @@ test('catálogo semeia vinhetas e selectVignette respeita rodízio e teto de 2',
   }
 
   const projects = new ProjectService(db);
-  const created = projects.create('Vinheta rodizio', 'Org/Time', 'Motivo de fixture para o diagnóstico.');
+  const created = projects.create('Vinheta rodizio', 'Org/Time', 'Motivo de fixture para o diagnóstico.', '51-200', 'yes', 'digital');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const projectId = String(project.id);
   const unitId = projects.listUnits(projectId).find((unit) => unit.isLeaf)!.id;

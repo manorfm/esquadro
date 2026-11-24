@@ -23,7 +23,7 @@ test('criação de projeto usa editor visual para uma hierarquia livre', async (
 test('fluxo HTTP cria projeto e protege convite reutilizado', async () => {
   const db = createDatabase(':memory:');
   const app = await createApp(db);
-  const created = await app.inject({ method: 'POST', url: '/projects', payload: { name: 'Tribo', hierarchy: 'Empresa/Time A', reason: 'Motivo de fixture para o diagnóstico.' } });
+  const created = await app.inject({ method: 'POST', url: '/projects', payload: { name: 'Tribo', hierarchy: 'Empresa/Time A', reason: 'Motivo de fixture para o diagnóstico.', technologySize: '51-200', regulatedSector: 'yes', organizationStage: 'digital' } });
   assert.equal(created.statusCode, 302);
   const managementUrl = created.headers.location!;
   const [, , publicId, , adminSecret] = managementUrl.split('/');
@@ -136,7 +136,7 @@ test('fluxo HTTP cria projeto e protege convite reutilizado', async () => {
 test('piloto inicial conclui oito jornadas em uma unidade sem alegar calibração', async () => {
   const db = createDatabase(':memory:');
   const app = await createApp(db);
-  const created = await app.inject({ method: 'POST', url: '/projects', payload: { name: 'Piloto oito', hierarchy: 'Empresa/Squad Piloto', reason: 'Motivo de fixture para o diagnóstico.' } });
+  const created = await app.inject({ method: 'POST', url: '/projects', payload: { name: 'Piloto oito', hierarchy: 'Empresa/Squad Piloto', reason: 'Motivo de fixture para o diagnóstico.', technologySize: '51-200', regulatedSector: 'yes', organizationStage: 'digital' } });
   const managementUrl = created.headers.location!;
   const unit = db.prepare("SELECT id FROM organization_units WHERE path = 'Empresa/Squad Piloto'").get() as { id: string };
   const invitationPage = await app.inject({ method: 'POST', url: `${managementUrl}/invitations`, payload: { unitId: unit.id, count: '8' } });

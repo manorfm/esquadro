@@ -49,7 +49,7 @@ responsivo único, não duas artes.
 
 | Tela | Notas |
 | --- | --- |
-| Criar projeto | `Projeto`: nome + motivo persistido (`assessment_reason`); input mínimo no form — **sem** «Salvar rascunho»; fieldsets de porte / setor / estágio no protótipo — **domínio ainda não persiste** esses três |
+| Criar projeto | `Projeto`: nome + motivo + porte / setor / estágio persistidos; input mínimo no form — **sem** «Salvar rascunho» / reporta-a / CTO |
 | Estrutura organizacional | Tribo/Squad/`AdicionarSquad` — produto tem cartões; polimento + rótulos |
 | Convites e participação | Amostra, lote, células de participação — produto tem lote; polimento |
 | Termo de uso | `TermoUsoItem` × cláusulas — aceite formal que trava convites = hipótese de domínio |
@@ -175,8 +175,8 @@ CTO/CFO/Orbital como copy fixa (o mock usa; o produto usa “quem autoriza”).
 - Contexto: labels **Senioridade na profissão** e **Tempo na empresa**
   confirmados no Graph (`Stack2`).
 - Boas-vindas: **Como tratamos os dados** confirmado.
-- Criar projeto: motivo persistido no domínio; **Salvar rascunho** e
-  porte/setor/estágio no desenho — domínio ainda bloqueia esses.
+- Criar projeto: motivo, porte, regulação e estágio persistidos; **sem**
+  «Salvar rascunho» / reporta-a / CTO.
 - Conclusão: **não** exige compromisso de devolução no protótipo atual.
 
 ## Mensagem do protótipo (gramática transversal)
@@ -215,9 +215,9 @@ Copiar a **função**, nunca o caso Orbital:
 
 ## Administração / entrevista — inalterado em espírito
 
-Bloqueios de domínio (porte/setor/estágio, senioridade/tempo,
-política de dados, aceite do termo) antes de UI; motivo da avaliação já
-persiste. Visual dos radios e fieldsets já especificado no Graph.
+Bloqueios de domínio (senioridade/tempo, política de dados, aceite do
+termo) antes de UI; motivo, porte, regulação e estágio já persistem.
+Visual dos radios e fieldsets já especificado no Graph.
 
 ## Hipóteses abertas
 

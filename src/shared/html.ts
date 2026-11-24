@@ -55,7 +55,12 @@ export const layout = (title: string, content: string): string => `<!doctype htm
     .admin-aside p { margin:0 }
     .admin-form { display:flex; flex-direction:column; gap:22px }
     .admin-form label { margin:0; font-size:14px; font-weight:600 }
-    .admin-form input, .admin-form select, .admin-form textarea { border:1.5px solid var(--rule,#DCD4C6); border-radius:8px; background:var(--surface); padding:11px 14px }
+    .admin-form input:not([type=radio]), .admin-form select, .admin-form textarea { border:1.5px solid var(--rule,#DCD4C6); border-radius:8px; background:var(--surface); padding:11px 14px }
+    .admin-form fieldset:not(.hierarchy-editor) { border:0; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:8px; align-items:center }
+    .admin-form fieldset:not(.hierarchy-editor) legend { flex:0 0 100%; font-size:14px; font-weight:600; padding:0; margin:0 0 4px }
+    .admin-form .choice { display:inline-flex; align-items:center; gap:10px; min-height:44px; width:auto; margin:0; padding:0 14px; border:1.5px solid var(--rule,#DCD4C6); border-radius:8px; background:var(--surface); font-weight:400; cursor:pointer }
+    .admin-form input[type=radio] { width:auto; margin:0; padding:0; border:0; background:transparent; accent-color:var(--accent,#0D5C63) }
+    .admin-form .choice input { width:auto; margin:0 }
     .admin-form button, .admin-actions .button, .admin-actions button { min-height:46px; padding:0 26px; border-radius:8px; border:0; background:var(--accent); color:var(--on-accent,#fff); font-weight:600; margin-top:0 }
     .admin-form .button.secondary, .admin-actions .button.secondary { background:transparent; color:var(--ink); border:1px solid var(--rule,#DCD4C6); font-weight:500 }
     .admin-batches { display:grid; gap:12px }

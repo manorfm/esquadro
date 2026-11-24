@@ -81,7 +81,7 @@ test('texto livre remove PII e fica desligado por padrão no projeto', () => {
   const db = createDatabase(':memory:');
   new CatalogService(db);
   const projects = new ProjectService(db);
-  const created = projects.create('Free text off', 'Org/Time', 'Motivo de fixture para o diagnóstico.');
+  const created = projects.create('Free text off', 'Org/Time', 'Motivo de fixture para o diagnóstico.', '51-200', 'yes', 'digital');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   assert.equal(Number(project.free_text_enabled), 0);
 });

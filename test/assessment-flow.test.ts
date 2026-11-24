@@ -31,7 +31,7 @@ test('convite é consumido uma vez e não mantém vínculo com a participação'
   const db = createDatabase(':memory:');
   const projects = new ProjectService(db);
   const invitations = new InvitationService(db);
-  const created = projects.create('Piloto', 'Empresa/Tribo/Time A', 'Motivo de fixture para o diagnóstico.');
+  const created = projects.create('Piloto', 'Empresa/Tribo/Time A', 'Motivo de fixture para o diagnóstico.', '51-200', 'yes', 'digital');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const unit = projects.listUnits(String(project.id)).at(-1)!;
   const [token] = invitations.createBatch(String(project.id), unit.id, 1).tokens;
@@ -130,7 +130,7 @@ test('convites pertencem somente às folhas de uma hierarquia livre', () => {
   const db = createDatabase(':memory:');
   const projects = new ProjectService(db);
   const invitations = new InvitationService(db);
-  const created = projects.create('Estrutura livre', 'Empresa/Área/Célula A\nEmpresa/Área/Célula B', 'Motivo de fixture para o diagnóstico.');
+  const created = projects.create('Estrutura livre', 'Empresa/Área/Célula A\nEmpresa/Área/Célula B', 'Motivo de fixture para o diagnóstico.', '51-200', 'yes', 'digital');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const units = projects.listUnits(String(project.id));
   const area = units.find((unit) => unit.path === 'Empresa/Área')!;
@@ -146,7 +146,7 @@ test('relatório respeita limiar e encontra padrão agregado', () => {
   const invitations = new InvitationService(db);
   const participations = new ParticipationService(db);
   const inference = new InferenceService(db);
-  const created = projects.create('Piloto', 'Empresa/Time A', 'Motivo de fixture para o diagnóstico.');
+  const created = projects.create('Piloto', 'Empresa/Time A', 'Motivo de fixture para o diagnóstico.', '51-200', 'yes', 'digital');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const unit = projects.listUnits(String(project.id)).at(-1)!;
   const tokens = invitations.createBatch(String(project.id), unit.id, 5).tokens;
@@ -215,7 +215,7 @@ test('grafo publicado é persistido e ramifica conforme a resposta', () => {
   assert.equal(graph[0]!.options.every((option) => option.signals.length === 0), true);
   assert.ok((db.prepare('SELECT COUNT(*) total FROM assessment_edges WHERE option_key IS NOT NULL').get() as { total: number }).total >= 4);
 
-  const created = projects.create('Piloto', 'Empresa/Time A', 'Motivo de fixture para o diagnóstico.');
+  const created = projects.create('Piloto', 'Empresa/Time A', 'Motivo de fixture para o diagnóstico.', '51-200', 'yes', 'digital');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const unit = projects.listUnits(String(project.id)).at(-1)!;
   const [token] = invitations.createBatch(String(project.id), unit.id, 1).tokens;
@@ -246,7 +246,7 @@ test('responsabilidade operacional abre recuperação mesmo sem perfil SRE', () 
   const invitations = new InvitationService(db);
   const participations = new ParticipationService(db);
   const catalog = new CatalogService(db);
-  const created = projects.create('Full cycle', 'Empresa/Time A', 'Motivo de fixture para o diagnóstico.');
+  const created = projects.create('Full cycle', 'Empresa/Time A', 'Motivo de fixture para o diagnóstico.', '51-200', 'yes', 'digital');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const unit = projects.listUnits(String(project.id)).at(-1)!;
   const [token] = invitations.createBatch(String(project.id), unit.id, 1).tokens;
@@ -303,7 +303,7 @@ test('seletor adaptativo não duplica o aprofundamento já escolhido pelo grafo 
   const invitations = new InvitationService(db);
   const participations = new ParticipationService(db);
   const catalog = new CatalogService(db);
-  const created = projects.create('Adaptativo', 'Empresa/Time A', 'Motivo de fixture para o diagnóstico.');
+  const created = projects.create('Adaptativo', 'Empresa/Time A', 'Motivo de fixture para o diagnóstico.', '51-200', 'yes', 'digital');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const unit = projects.listUnits(String(project.id)).at(-1)!;
   const [token] = invitations.createBatch(String(project.id), unit.id, 1).tokens;
@@ -535,7 +535,7 @@ test('triangulação só compara perfis elegíveis e detecta perspectivas diverg
   const invitations = new InvitationService(db);
   const participations = new ParticipationService(db);
   const inference = new InferenceService(db);
-  const created = projects.create('Perspectivas', 'Empresa/Time A', 'Motivo de fixture para o diagnóstico.');
+  const created = projects.create('Perspectivas', 'Empresa/Time A', 'Motivo de fixture para o diagnóstico.', '51-200', 'yes', 'digital');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const unit = projects.listUnits(String(project.id)).at(-1)!;
   const complete = (token: string, firstOption: string, profile: 'management' | 'engineering') => {
@@ -574,7 +574,7 @@ test('suprime toda a cadeia quando uma partição irmã é pequena', () => {
   const invitations = new InvitationService(db);
   const participations = new ParticipationService(db);
   const inference = new InferenceService(db);
-  const created = projects.create('Estrutura', 'Empresa/Time A\nEmpresa/Time B', 'Motivo de fixture para o diagnóstico.');
+  const created = projects.create('Estrutura', 'Empresa/Time A\nEmpresa/Time B', 'Motivo de fixture para o diagnóstico.', '51-200', 'yes', 'digital');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const units = projects.listUnits(String(project.id));
   const timeA = units.find((unit) => unit.path === 'Empresa/Time A')!;

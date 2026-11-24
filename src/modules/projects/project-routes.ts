@@ -5,7 +5,7 @@ import { InferenceService } from '../inference/inference-service.js';
 import { PilotService } from '../inference/pilot-service.js';
 import { INITIAL_COGNITIVE_PILOT_SIZE, PILOT_THRESHOLDS } from '../inference/domain/pilot-policy.js';
 import { InvitationService } from '../assessments/invitation-service.js';
-import { laudoComplaintFromAssessmentReason } from './domain/project.js';
+import { laudoComplaintFromAssessmentReason, laudoContextFromOrgProfile } from './domain/project.js';
 import { ProjectService } from './project-service.js';
 import type { Database } from '../../shared/database.js';
 import type { DiagnosticPosterior } from '../inference/domain/bayesian-inference-engine.js';
@@ -120,6 +120,24 @@ const projectForm = () => layout('Novo projeto', renderAdminShell({
     <form class="admin-form" method="post" action="/projects">
       <div><label for="name">Nome do projeto</label><input id="name" name="name" required maxlength="100" placeholder="Nome usado no dia a dia"></div>
       <div><label for="reason">Motivo da avaliação</label><textarea id="reason" name="reason" required maxlength="1000" rows="3" placeholder="O que motivou este diagnóstico?"></textarea></div>
+      <fieldset>
+        <legend>Porte da área de tecnologia</legend>
+        <label class="choice"><input type="radio" name="technologySize" value="up-to-50" required> Até 50 pessoas</label>
+        <label class="choice"><input type="radio" name="technologySize" value="51-200" required> 51 a 200</label>
+        <label class="choice"><input type="radio" name="technologySize" value="201-1000" required> 201 a 1.000</label>
+        <label class="choice"><input type="radio" name="technologySize" value="over-1000" required> Mais de 1.000</label>
+      </fieldset>
+      <fieldset>
+        <legend>Setor regulado</legend>
+        <label class="choice"><input type="radio" name="regulatedSector" value="yes" required> Sim</label>
+        <label class="choice"><input type="radio" name="regulatedSector" value="no" required> Não</label>
+      </fieldset>
+      <fieldset>
+        <legend>Estágio da organização</legend>
+        <label class="choice"><input type="radio" name="organizationStage" value="traditional" required> Tradicional</label>
+        <label class="choice"><input type="radio" name="organizationStage" value="digital" required> Digital</label>
+        <label class="choice"><input type="radio" name="organizationStage" value="ai-oriented" required> Orientada por IA</label>
+      </fieldset>
       <fieldset class="hierarchy-editor" id="estrutura" data-hierarchy-editor>
         <legend>Estrutura organizacional</legend>
         <p class="muted">Monte a árvore com os nomes usados na sua organização. Convites serão gerados somente para as unidades finais.</p>
@@ -175,8 +193,22 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
     return reply.redirect(`/projects/${publicId}/manage/${adminSecret}`);
   });
   app.post('/projects', async (request, reply) => {
-    const body = (request.body ?? {}) as { name?: string; hierarchy?: string; reason?: string };
-    const created = projects.create(body.name ?? '', body.hierarchy ?? '', body.reason ?? '');
+    const body = (request.body ?? {}) as {
+      name?: string;
+      hierarchy?: string;
+      reason?: string;
+      technologySize?: string;
+      regulatedSector?: string;
+      organizationStage?: string;
+    };
+    const created = projects.create(
+      body.name ?? '',
+      body.hierarchy ?? '',
+      body.reason ?? '',
+      body.technologySize ?? '',
+      body.regulatedSector ?? '',
+      body.organizationStage ?? '',
+    );
     return reply.redirect(`/projects/${created.publicId}/manage/${created.adminSecret}`);
   });
 
@@ -230,6 +262,12 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
       practicePhases: inference.projectAdvancedPracticePhases(projectId),
     });
     const complaint = laudoComplaintFromAssessmentReason(projects.assessmentReason(projectId));
+    const context = laudoContextFromOrgProfile({
+      projectName: String(auth.project.name),
+      technologySize: projects.technologySize(projectId),
+      regulatedSector: projects.regulatedSector(projectId),
+      organizationStage: projects.organizationStage(projectId),
+    });
     const firstScreen = renderFirstScreen({
       outcome: report.outcome,
       organizationalAreas: report.organizationalAreas,
@@ -248,6 +286,7 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
       ...(competingFinding ? { competingFinding } : {}),
       capabilityGroups: report.capabilityGroups,
       projectName: String(auth.project.name),
+      context,
       perspectiveGaps: report.perspectiveGaps,
       ...(report.index ? { index: report.index } : {}),
       instrument: `Instrumento vigente · modelo ${report.measurementModel}`,
@@ -829,6 +868,7 @@ export function renderFirstScreen(input: {
   sample?: { completed: number; units: Array<{ path: string; completed: number }> };
   capabilityGroups?: CapabilityRadarNode[];
   projectName?: string;
+  context?: string;
   complaint?: { quote: string; author: string };
   perspectiveGaps?: Array<{ title: string; capability?: string }>;
   index?: IndexPublication;
@@ -845,7 +885,11 @@ export function renderFirstScreen(input: {
     ...(input.index ? { index: input.index } : {}),
     ...(input.instrument ? { instrument: input.instrument } : {}),
     ...(input.leaves ? { leaves: input.leaves } : {}),
-    ...(input.projectName ? { context: input.projectName } : {}),
+    ...(input.context
+      ? { context: input.context }
+      : input.projectName
+        ? { context: input.projectName }
+        : {}),
     ...(input.complaint ? { complaint: input.complaint } : {}),
   });
   const ficha = reportMenuFicha(input.findings, input.capabilityBase);
