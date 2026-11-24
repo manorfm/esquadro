@@ -416,14 +416,10 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
       }),
       detail,
       preserve: projectPreserve(report.outcome.kind, report.outcome.kind === 'preserve' ? primary?.intervention : undefined),
-      close: projectFichaClose({
+      close: composeFichaClose({
         nodeId: selected.id,
-        ...(primary?.cause ? { cause: primary.cause } : {}),
-        ...(primary?.containment && primary.containment !== 'undetermined' ? { place: containmentLabel(primary.containment) } : {}),
-        ...((primary?.experiment?.action || primary?.intervention) ? { action: primary.experiment?.action || primary.intervention } : {}),
-        ...(primary?.experiment?.successCriterion ? { check: primary.experiment.successCriterion } : {}),
-        ...(primary?.missingEvidence ? { unknown: primary.missingEvidence } : {}),
-        ...(primary?.foundation?.source ? { references: primary.foundation.source } : {}),
+        findings,
+        ...(primary ? { primary } : {}),
       }),
     });
     return reply.type('text/html').send(layout(selected.label, renderReportShell({
@@ -1156,6 +1152,38 @@ function restrictionLabel(value: string): string {
 
 function containmentLabel(value: string): string {
   return ({ team: 'Time', 'shared-service': 'Serviço compartilhado', 'organizational-policy': 'Política organizacional', 'organizational-structure': 'Estrutura organizacional', external: 'Fornecedor ou regulador externo', undetermined: 'Ainda não determinada' } as Record<string, string>)[value] ?? value;
+}
+
+/** Close da ficha a partir do finding: metas Cynefin·grau·forma só da conduta do plano. */
+export function composeFichaClose(input: {
+  nodeId: string;
+  primary?: OutcomeFinding;
+  findings?: OutcomeFinding[];
+}): ReturnType<typeof projectFichaClose> {
+  const primary = input.primary;
+  const action = primary?.experiment?.action || primary?.intervention;
+  const planFindings = input.findings ?? (primary ? [primary] : []);
+  const metas = (() => {
+    if (!action?.trim()) return {};
+    const plan = projectTreatmentPlan(planFindings);
+    const conduct = [...plan.active, ...plan.waiting, ...plan.deferred].find((item) => item.action === action);
+    if (!conduct) return {};
+    return {
+      ...(conduct.cynefin ? { cynefin: conduct.cynefin } : {}),
+      ...(conduct.evidenceGrade ? { evidenceGrade: conduct.evidenceGrade } : {}),
+      ...(conduct.learningMode ? { learningMode: conduct.learningMode } : {}),
+    };
+  })();
+  return projectFichaClose({
+    nodeId: input.nodeId,
+    ...(primary?.cause ? { cause: primary.cause } : {}),
+    ...(primary?.containment && primary.containment !== 'undetermined' ? { place: containmentLabel(primary.containment) } : {}),
+    ...(action ? { action } : {}),
+    ...metas,
+    ...(primary?.experiment?.successCriterion ? { check: primary.experiment.successCriterion } : {}),
+    ...(primary?.missingEvidence ? { unknown: primary.missingEvidence } : {}),
+    ...(primary?.foundation?.source ? { references: primary.foundation.source } : {}),
+  });
 }
 
 function authorityLabel(value: string): string {

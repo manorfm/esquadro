@@ -261,12 +261,13 @@ só entra quando a leitura do laudo é de preservação. O relato da ficha
 (`projectReportedReadings`) publica perspectiva e time com cobertura
 acima do limiar, sem índice percentual. Quem ficou abaixo do limiar
 não ganha linha própria: as respostas entram só no total. Causa, lugar,
-ação, critério, lacuna e referência saem de `projectFichaClose`:
-texto publicado vira cartão; campo vazio vira a lacuna, sem o caso de
-exemplo do protótipo. A ação publicada vira `ficha-experiment` com
-kicker “Menor experimento”; Cynefin, grau A–D e forma de aprendizado só
-entram quando o projector recebe essas metas tipadas
-(`treatment-contract`) junto com a action — sem inventar meta nem
+ação, critério, lacuna e referência saem de `projectFichaClose`
+via `composeFichaClose` na rota da capacidade: texto publicado vira
+cartão; campo vazio vira a lacuna, sem o caso de exemplo do protótipo.
+A ação publicada vira `ficha-experiment` com kicker “Menor experimento”;
+Cynefin, grau A–D e forma de aprendizado vêm da conduta correspondente
+em `projectTreatmentPlan` (mesmas labels do plano/walkthrough) e só
+entram quando essa conduta as publica — sem inventar meta nem
 legenda A–D sem grau. Relações são as arestas publicadas do nó
 (evidencia, amplifica, bloqueia, depende-de); o cartão mostra o outro
 lado e o tipo. Tipo sem aresta naquele nó fica de fora. Nó sem aresta

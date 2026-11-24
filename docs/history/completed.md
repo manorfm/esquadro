@@ -1,5 +1,13 @@
 # Histórico de evoluções concluídas
 
+## 2026-11-24 — Ficha: Cynefin · grau · forma na conduta
+
+- `composeFichaClose` na rota da capacidade propaga Cynefin, grau A–D e
+  forma de aprendizado a partir de `projectTreatmentPlan`; sem conduta,
+  report-gap sem inventar meta. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md) e
+  [`visual-parity-plan.md`](../backlog/visual-parity-plan.md).
+
 ## 2026-11-24 — Walkthrough trilho numerado 1–8
 
 - `renderWalkthrough` numera as oito seções com `report-section-num`
