@@ -367,6 +367,11 @@ export const layout = (title: string, content: string): string => `<!doctype htm
     .caminho-stack > p { margin:0 }
     .walk-horizon { font-size:13px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--ink3); margin:0 0 4px }
     .walk-state { font-family:Newsreader, Georgia, serif; font-size:21px; font-weight:500; line-height:1.35 }
+    .walk-alvo { background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:16px 20px; margin:12px 0; max-width:28rem }
+    .walk-alvo-area { margin:0 0 4px; font-size:12px; letter-spacing:.04em; text-transform:uppercase; color:var(--ink3); font-weight:600 }
+    .walk-alvo-index { margin:0; font-family:Newsreader, Georgia, serif; font-size:40px; line-height:1.1; font-weight:500 }
+    .walk-alvo-meta { margin:8px 0 0; font-size:13px; color:var(--ink2) }
+    .walk-alvo .report-gauge { margin:12px 0 0 }
     .walk-chip { display:inline-block; font-size:13px; color:var(--ink2); border:1px solid var(--rule); border-radius:999px; padding:4px 10px }
     .walk-milestones { width:100%; border-collapse:collapse; table-layout:fixed; margin:0 }
     .walk-milestones th { text-align:left; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink3); font-weight:600; padding:0 20px 10px 0; border-bottom:1px solid var(--rule) }

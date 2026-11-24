@@ -170,16 +170,19 @@ por público. Produto,
 Engenharia e Organização permanecem no mapa e nas rotas de walkthrough,
 fora desse menu. O walkthrough usa
 `projectAreaWalkthrough` (`area-walkthrough-v1`) com as oito seções. A
-abertura traz a frase do estado e o chip da leitura publicada, ou a
-lacuna. A próxima fase é um degrau e não sobe quando a fronteira bloqueia.
-O caminho 30, 90 e 180 publica três `article.caminho-stack` (kicker de
-horizonte, `.caminho-stack-action` quando há ação, `.report-gap` quando
-falta conduta ou expect); Alvo e trilho numerado ficam fora deste
+abertura traz a frase do estado e, com índice publicado,
+`opening.reading` (`index`, `band`, `coverage`, `target?`) desenhado no
+hero como `.walk-alvo` (índice grande, meta faixa/cobertura, gauge
+`.report-gauge*` reutilizado, rótulo `alvo N%` só com target); sem
+publicação, permanece a lacuna (`chipGap` / `.report-gap`). A próxima
+fase é um degrau e não sobe quando a fronteira bloqueia. O caminho 30,
+90 e 180 publica três `article.caminho-stack` (kicker de horizonte,
+`.caminho-stack-action` quando há ação, `.report-gap` quando falta
+conduta ou expect); o trilho numerado das seções fica fora deste
 desenho. Os marcos saem tipados (`WalkthroughMilestone`) e a view
 desenha a tabela `.walk-milestones` (Prazo \| Marco \| Critério) com
-`.walk-milestone-row`; sem conduta/pulso, `.report-gap`. O percentual só
-aparece quando a publicação do índice inclui alvo. Riscos e premissas
-fecham o percurso.
+`.walk-milestone-row`; sem conduta/pulso, `.report-gap`. Riscos e
+premissas fecham o percurso.
 O histórico compara a leitura mais recente com uma anterior. O seletor
 só entra quando há mais de uma anterior. Com o par, a página publica
 `previousReading`/`currentReading` (label, índice, faixa e alvo opcional)

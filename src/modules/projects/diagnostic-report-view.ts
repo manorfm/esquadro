@@ -692,13 +692,34 @@ function renderWalkMilestones(rows: WalkthroughMilestone[]): string {
   return `<section class="report-block"><h2>Marcos</h2><table class="walk-milestones">${head}<tbody>${body}</tbody></table></section>`;
 }
 
+function renderWalkAlvo(
+  areaLabel: string,
+  reading: { index: number; band: [number, number]; coverage: number; target?: number },
+): string {
+  const target = reading.target !== undefined ? ` · alvo ${reading.target}%` : '';
+  const meta = `faixa ${reading.band[0]}–${reading.band[1]}% · cobertura ${reading.coverage}%${target}`;
+  return `<div class="walk-alvo"><p class="walk-alvo-area">${escapeHtml(areaLabel)}</p><p class="walk-alvo-index">${reading.index}%</p><p class="walk-alvo-meta">${escapeHtml(meta)}</p>${renderGauge(reading.index, reading.band)}</div>`;
+}
+
+function renderWalkOpening(input: AreaWalkthrough): string {
+  if ('gap' in input.opening) {
+    return `<p class="report-gap">${escapeHtml(input.opening.gap)}</p>`;
+  }
+  const state = `<p class="walk-state">${escapeHtml(input.opening.state)}</p>`;
+  if (input.opening.reading) {
+    return `${state}${renderWalkAlvo(input.areaLabel, input.opening.reading)}`;
+  }
+  if (input.opening.chip) {
+    return `${state}<p class="walk-chip">${escapeHtml(input.opening.chip)}</p>`;
+  }
+  return `${state}<p class="report-gap">${escapeHtml(input.opening.chipGap ?? '')}</p>`;
+}
+
 export function renderWalkthrough(input: AreaWalkthrough): string {
   const list = (heading: string, lines: string[]) =>
     `<section class="report-block"><h2>${heading}</h2><ul>${lines.map((line) => `<li>${escapeHtml(line)}</li>`).join('')}</ul></section>`;
   const block = (heading: string, body: string) => `<section class="report-block"><h2>${heading}</h2><p>${escapeHtml(body)}</p></section>`;
-  const opening = 'gap' in input.opening
-    ? `<p class="report-gap">${escapeHtml(input.opening.gap)}</p>`
-    : `<p class="walk-state">${escapeHtml(input.opening.state)}</p>${input.opening.chip ? `<p class="walk-chip">${escapeHtml(input.opening.chip)}</p>` : `<p class="report-gap">${escapeHtml(input.opening.chipGap ?? '')}</p>`}`;
+  const opening = renderWalkOpening(input);
   const step = 'gap' in input.step
     ? `<p class="report-gap">${escapeHtml(input.step.gap)}</p>`
     : `<article class="readiness-card"><p class="report-conduct-action">${escapeHtml(input.step.label)}</p><p>Quando chegarmos lá, veremos…</p><p>${escapeHtml(input.step.expect)}</p></article>`;

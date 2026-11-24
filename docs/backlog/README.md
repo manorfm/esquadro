@@ -62,7 +62,7 @@ A paridade das telas com o protótipo está no
 [`plano de paridade visual`](visual-parity-plan.md) (auditoria completa
 2026-11-22: mapa 6a–6d, ficha 7a–7b, prontidão, fronteira escada e
 plano matriz, Histórico comparador e Walkthrough Marcos tabela feitos;
-próximo: Admin + entrevista / Alvo·trilho do walkthrough). A publicação do motor para o desenho (fases 1–10) fechou em
+próximo: Admin + entrevista / trilho do walkthrough). A publicação do motor para o desenho (fases 1–10) fechou em
 `sdd-docs/maturity-model-publication`, fora deste repositório. Isso não
 é calibração nem piloto humano.
 

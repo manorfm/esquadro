@@ -51,8 +51,15 @@ export type AreaWalkthroughSections = {
   assumptions: string[];
 };
 
+export type WalkthroughOpeningReading = {
+  index: number;
+  band: [number, number];
+  coverage: number;
+  target?: number;
+};
+
 export type WalkthroughOpening =
-  | { state: string; chip?: string; chipGap?: string }
+  | { state: string; chip?: string; chipGap?: string; reading?: WalkthroughOpeningReading }
   | { gap: string };
 
 export type WalkthroughStep =
@@ -162,8 +169,16 @@ function projectOpening(
     ? (lead.cause || lead.title)
     : `${cap?.label ?? CapabilityTaxonomy.labelFor(cap?.id ?? '')} está em ${STAGE_LABELS[clampStage(cap?.level ?? 0)]}.`;
   if (index?.published) {
-    const target = index.target !== undefined ? ` · alvo ${index.target}%` : '';
-    return { state, chip: `faixa ${index.band[0]}–${index.band[1]}% · cobertura ${index.coverage}%${target}` };
+    const coverage = index.coverage <= 1
+      ? Math.round(index.coverage * 100)
+      : Math.round(index.coverage);
+    const reading: WalkthroughOpeningReading = {
+      index: index.index,
+      band: index.band,
+      coverage,
+      ...(index.target !== undefined ? { target: index.target } : {}),
+    };
+    return { state, reading };
   }
   return { state, chipGap: 'Estimativa, faixa e alvo só entram quando o modelo publicar a leitura.' };
 }
