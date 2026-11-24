@@ -105,7 +105,7 @@ perspectiva permanece fora.
 | --- | --- | --- |
 | Trilho numerado 1–N (serif 15) + Grid2 200px\|1fr | **feito (7a):** `report-section-num` 1–11 | Casca HTML |
 | Como está: legenda estágio 0–4; nuvem de **20 pontos** (cenários); 3 colunas por perspectiva com %·faixa·Alvo | **feito (7b):** `projectStageReading` + colunas/nuvem; sem `stage-distribution` | Alvo só com `target`; séries abaixo do limiar viram `report-gap` |
-| Relatos em grade tipada | Listas “Por perspectiva / Por time” | Conteúdo existe; falta grade |
+| Relatos em grade tipada | **feito (7c):** `.ficha-reported-grid` / `.ficha-reported-row` com `data-kind`, label/body; kickers `report-kicker` | Só accounts de `projectReportedReadings`; limiar → `report-gap`; sem N/M, %, marks |
 | O que fazer: cartão accent “Menor experimento” + Cynefin · grau A–D · forma de aprendizado + legenda A–D | **feito (7a+wire):** `ficha-experiment` + `composeFichaClose` propaga Cynefin·grau·forma da conduta do plano | Projector + rota; sem plano/action → report-gap |
 | ChartMark5/6/7, Alvo, CapsBold path | Ausentes ou texto | Só publicar marcas com posterior |
 

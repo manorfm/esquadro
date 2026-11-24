@@ -1,5 +1,13 @@
 # Histórico de evoluções concluídas
 
+## 2026-11-24 — Ficha relatos em grade tipada (7c)
+
+- `renderReported` compõe `.ficha-reported-grid` / `.ficha-reported-row`
+  (`data-kind`, label/body) com kickers; limiar e gap inalterados; sem
+  N/M, % ou marks. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md) e
+  [`visual-parity-plan.md`](../backlog/visual-parity-plan.md).
+
 ## 2026-11-24 — Stack2: SSR Contexto na entrevista
 
 - Passo Contexto após a perspectiva: `renderInterviewStack2` (fieldsets

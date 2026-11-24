@@ -523,11 +523,18 @@ function renderRelations(relations: FichaRelations): string {
 
 function renderReported(readings: ReportedReadings): string {
   if (readings.gap) return `<p class="report-gap">${escapeHtml(readings.gap)}</p>`;
-  const list = (title: string, accounts: ReportedReadings['perspectives']) => accounts.length === 0
-    ? ''
-    : `<h3>${escapeHtml(title)}</h3>${accounts.map((account) => `<p><strong>${escapeHtml(account.label)}</strong> ${escapeHtml(account.body)}</p>`).join('')}`;
+  const grid = (title: string, kind: 'perspective' | 'unit', accounts: ReportedReadings['perspectives']) => {
+    if (accounts.length === 0) return '';
+    const rows = accounts.map((account) => (
+      `<div class="ficha-reported-row" data-kind="${kind}">`
+      + `<span class="ficha-reported-label"><strong>${escapeHtml(account.label)}</strong></span>`
+      + `<span class="ficha-reported-body">${escapeHtml(account.body)}</span>`
+      + `</div>`
+    )).join('');
+    return `<p class="report-kicker">${escapeHtml(title)}</p><div class="ficha-reported-grid">${rows}</div>`;
+  };
   const withheld = readings.withheld.map((line) => `<p class="report-gap">${escapeHtml(line)}</p>`).join('');
-  return `${list('Por perspectiva', readings.perspectives)}${list('Por time', readings.units)}${withheld}`;
+  return `${grid('Por perspectiva', 'perspective', readings.perspectives)}${grid('Por time', 'unit', readings.units)}${withheld}`;
 }
 
 const howItIsLegend =

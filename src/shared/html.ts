@@ -324,6 +324,10 @@ export const layout = (title: string, content: string): string => `<!doctype htm
     .ficha-stage-cloud { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:end; gap:4px; width:min(100%,260px); min-height:82px }
     .ficha-stage-bin { display:flex; flex-direction:column-reverse; align-items:center; gap:2px }
     .ficha-stage-dot { width:10px; height:10px; border-radius:50%; background:var(--ochre); flex:none }
+    .ficha-reported-grid { display:grid; gap:12px; margin:0 0 16px }
+    .ficha-reported-row { display:grid; grid-template-columns:minmax(7rem,120px) minmax(0,1fr); gap:12px 24px; align-items:start; font-size:14px; color:var(--ink2) }
+    .ficha-reported-label { margin:0; color:var(--ink); font-weight:600 }
+    .ficha-reported-body { margin:0; font-family:Newsreader, Georgia, serif; font-size:18px; font-weight:500; line-height:1.35; color:var(--ink) }
     .stage-distribution { list-style:none; margin:12px 0 0; padding:0; display:grid; gap:8px }
     .stage-distribution li { display:grid; grid-template-columns:5.5rem 1fr 3rem; align-items:center; gap:10px; font-size:13px; color:var(--ink2) }
     .stage-track { display:block; height:8px; background:var(--rule); border-radius:99px; overflow:hidden }
