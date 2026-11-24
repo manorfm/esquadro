@@ -36,7 +36,7 @@ test('com flag ligada o tronco passa pelo texto livre após a técnica de lista'
   const projects = new ProjectService(db);
   const invitations = new InvitationService(db);
   const participations = new ParticipationService(db);
-  const created = projects.create('Texto no tronco', 'Org/Time');
+  const created = projects.create('Texto no tronco', 'Org/Time', 'Motivo de fixture para o diagnóstico.');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   projects.setFreeTextEnabled(String(project.id), true);
   const unit = projects.listUnits(String(project.id)).at(-1)!;
@@ -80,7 +80,7 @@ test('com flag desligada o tronco não passa pelo texto livre', () => {
   const projects = new ProjectService(db);
   const invitations = new InvitationService(db);
   const participations = new ParticipationService(db);
-  const created = projects.create('Sem texto', 'Org/Time');
+  const created = projects.create('Sem texto', 'Org/Time', 'Motivo de fixture para o diagnóstico.');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const unit = projects.listUnits(String(project.id)).at(-1)!;
   const [token] = invitations.createBatch(String(project.id), unit.id, 1).tokens;
@@ -108,7 +108,7 @@ test('página de entrevista renderiza textarea no nó de texto livre', async () 
   const projects = new ProjectService(db);
   const invitations = new InvitationService(db);
   const participations = new ParticipationService(db);
-  const created = projects.create('UI texto', 'Org/Time');
+  const created = projects.create('UI texto', 'Org/Time', 'Motivo de fixture para o diagnóstico.');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   projects.setFreeTextEnabled(String(project.id), true);
   const unit = projects.listUnits(String(project.id)).at(-1)!;

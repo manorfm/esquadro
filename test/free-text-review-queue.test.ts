@@ -41,7 +41,7 @@ test('enfileira texto sanitizado sem PII e só publica códigos com κ ≥ 0,7',
   const db = createDatabase(':memory:');
   new CatalogService(db);
   const projects = new ProjectService(db);
-  const created = projects.create('Texto livre', 'Org/Time');
+  const created = projects.create('Texto livre', 'Org/Time', 'Motivo de fixture para o diagnóstico.');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const unit = projects.listUnits(String(project.id)).at(-1)!;
   projects.setFreeTextEnabled(String(project.id), true);
@@ -91,7 +91,7 @@ test('painel administrativo lista a fila de revisão de texto livre', async () =
   const db = createDatabase(':memory:');
   new CatalogService(db);
   const projects = new ProjectService(db);
-  const created = projects.create('Fila painel', 'Org/Time');
+  const created = projects.create('Fila painel', 'Org/Time', 'Motivo de fixture para o diagnóstico.');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const unit = projects.listUnits(String(project.id)).at(-1)!;
   projects.setFreeTextEnabled(String(project.id), true);

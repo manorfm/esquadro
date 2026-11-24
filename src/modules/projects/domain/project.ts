@@ -24,17 +24,35 @@ export class OrganizationPath {
   get value(): string { return this.segments.join('/'); }
 }
 
+export class AssessmentReason {
+  private constructor(public readonly value: string) {}
+
+  static create(raw: string): AssessmentReason {
+    const value = raw.trim();
+    if (!value || value.length > 1000) throw new DomainValidationError();
+    return new AssessmentReason(value);
+  }
+}
+
+export function laudoComplaintFromAssessmentReason(
+  reason: string | null | undefined,
+): { quote: string; author: string } | undefined {
+  const quote = reason?.trim() ?? '';
+  if (!quote) return undefined;
+  return { quote, author: 'Na abertura do projeto' };
+}
+
 export class ProjectDraft {
   private constructor(
     public readonly name: ProjectName,
     public readonly organizationPaths: readonly OrganizationPath[],
+    public readonly assessmentReason: AssessmentReason,
   ) {}
 
-  static create(rawName: string, rawHierarchy: string): ProjectDraft {
+  static create(rawName: string, rawHierarchy: string, rawReason: string): ProjectDraft {
     const paths = rawHierarchy.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).map(OrganizationPath.create);
     if (!paths.length || paths.length > 200) throw new DomainValidationError();
     const unique = new Map(paths.map((path) => [path.value, path]));
-    return new ProjectDraft(ProjectName.create(rawName), [...unique.values()]);
+    return new ProjectDraft(ProjectName.create(rawName), [...unique.values()], AssessmentReason.create(rawReason));
   }
 }
-

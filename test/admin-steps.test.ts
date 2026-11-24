@@ -29,7 +29,7 @@ test('o painel liga os quatro passos, a amostra do lote e o termo sem aceite gra
   const created = await app.inject({
     method: 'POST',
     url: '/projects',
-    payload: { name: 'Cooperativa Norte', hierarchy: 'Cooperativa/Conta' },
+    payload: { name: 'Cooperativa Norte', hierarchy: 'Cooperativa/Conta', reason: 'Motivo de fixture para o diagnóstico.' },
   });
   const manageUrl = created.headers.location!;
   const added = await app.inject({

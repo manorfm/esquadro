@@ -8,15 +8,15 @@ type Unit = { id: string; name: string; unit_type: string; path: string; isLeaf:
 export class ProjectService {
   constructor(private readonly db: Database) {}
 
-  create(name: string, hierarchy: string): { publicId: string; adminSecret: string } {
-    const draft = ProjectDraft.create(name, hierarchy);
+  create(name: string, hierarchy: string, reason: string): { publicId: string; adminSecret: string } {
+    const draft = ProjectDraft.create(name, hierarchy, reason);
     const projectId = id();
     const publicId = secret().slice(0, 12);
     const adminSecret = secret();
     const now = new Date().toISOString();
     inTransaction(this.db, () => {
-      this.db.prepare('INSERT INTO projects (id, public_id, name, admin_secret_hash, created_at) VALUES (?, ?, ?, ?, ?)')
-        .run(projectId, publicId, draft.name.value, hashSecret(adminSecret), now);
+      this.db.prepare('INSERT INTO projects (id, public_id, name, admin_secret_hash, assessment_reason, created_at) VALUES (?, ?, ?, ?, ?, ?)')
+        .run(projectId, publicId, draft.name.value, hashSecret(adminSecret), draft.assessmentReason.value, now);
 
       const unitByPath = new Map<string, string>();
       for (const organizationPath of draft.organizationPaths) {
@@ -41,6 +41,13 @@ export class ProjectService {
   authorize(publicId: string, adminSecret: string) {
     return this.db.prepare('SELECT * FROM projects WHERE public_id = ? AND admin_secret_hash = ?')
       .get(publicId, hashSecret(adminSecret)) as Record<string, unknown> | undefined;
+  }
+
+  assessmentReason(projectId: string): string | null {
+    const row = this.db.prepare('SELECT assessment_reason FROM projects WHERE id = ?').get(projectId) as
+      | { assessment_reason: string | null }
+      | undefined;
+    return row?.assessment_reason ?? null;
   }
 
   measurementModel(projectId: string): 'm1' | 'm2' {

@@ -5,6 +5,7 @@ import { InferenceService } from '../inference/inference-service.js';
 import { PilotService } from '../inference/pilot-service.js';
 import { INITIAL_COGNITIVE_PILOT_SIZE, PILOT_THRESHOLDS } from '../inference/domain/pilot-policy.js';
 import { InvitationService } from '../assessments/invitation-service.js';
+import { laudoComplaintFromAssessmentReason } from './domain/project.js';
 import { ProjectService } from './project-service.js';
 import type { Database } from '../../shared/database.js';
 import type { DiagnosticPosterior } from '../inference/domain/bayesian-inference-engine.js';
@@ -118,6 +119,7 @@ const projectForm = () => layout('Novo projeto', renderAdminShell({
   body: `<div class="admin-panel" id="projeto">
     <form class="admin-form" method="post" action="/projects">
       <div><label for="name">Nome do projeto</label><input id="name" name="name" required maxlength="100" placeholder="Nome usado no dia a dia"></div>
+      <div><label for="reason">Motivo da avaliação</label><textarea id="reason" name="reason" required maxlength="1000" rows="3" placeholder="O que motivou este diagnóstico?"></textarea></div>
       <fieldset class="hierarchy-editor" id="estrutura" data-hierarchy-editor>
         <legend>Estrutura organizacional</legend>
         <p class="muted">Monte a árvore com os nomes usados na sua organização. Convites serão gerados somente para as unidades finais.</p>
@@ -173,8 +175,8 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
     return reply.redirect(`/projects/${publicId}/manage/${adminSecret}`);
   });
   app.post('/projects', async (request, reply) => {
-    const body = (request.body ?? {}) as { name?: string; hierarchy?: string };
-    const created = projects.create(body.name ?? '', body.hierarchy ?? '');
+    const body = (request.body ?? {}) as { name?: string; hierarchy?: string; reason?: string };
+    const created = projects.create(body.name ?? '', body.hierarchy ?? '', body.reason ?? '');
     return reply.redirect(`/projects/${created.publicId}/manage/${created.adminSecret}`);
   });
 
@@ -227,6 +229,7 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
       phases: inference.projectSophisticationByLeaf(projectId),
       practicePhases: inference.projectAdvancedPracticePhases(projectId),
     });
+    const complaint = laudoComplaintFromAssessmentReason(projects.assessmentReason(projectId));
     const firstScreen = renderFirstScreen({
       outcome: report.outcome,
       organizationalAreas: report.organizationalAreas,
@@ -249,6 +252,7 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
       ...(report.index ? { index: report.index } : {}),
       instrument: `Instrumento vigente · modelo ${report.measurementModel}`,
       leaves: readinessLeaves,
+      ...(complaint ? { complaint } : {}),
     });
     const probabilisticSummary = renderProbabilisticSummary(report.hypotheses, report.modelVersion, 'Causas deste limitador', report.outcome.limiterId);
     const issued = batches.reduce((sum, item) => sum + item.quantity, 0);
@@ -825,6 +829,7 @@ export function renderFirstScreen(input: {
   sample?: { completed: number; units: Array<{ path: string; completed: number }> };
   capabilityGroups?: CapabilityRadarNode[];
   projectName?: string;
+  complaint?: { quote: string; author: string };
   perspectiveGaps?: Array<{ title: string; capability?: string }>;
   index?: IndexPublication;
   instrument?: string;
@@ -841,6 +846,7 @@ export function renderFirstScreen(input: {
     ...(input.instrument ? { instrument: input.instrument } : {}),
     ...(input.leaves ? { leaves: input.leaves } : {}),
     ...(input.projectName ? { context: input.projectName } : {}),
+    ...(input.complaint ? { complaint: input.complaint } : {}),
   });
   const ficha = reportMenuFicha(input.findings, input.capabilityBase);
   return renderReportShell({

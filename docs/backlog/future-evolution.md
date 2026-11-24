@@ -34,10 +34,10 @@ permanecem como hipóteses não sequenciadas ou de plataforma e pesquisa.
 - versões multilíngues revisadas semanticamente, não apenas traduzidas;
 - acessibilidade validada com usuários e tecnologias assistivas;
 - feedback ao respondente sem revelar alternativas supostamente “certas”;
-- persistir contexto do protótipo (motivo, porte, regulação, estágio) e
-  aceite formal do termo de uso antes de liberar convites; hipótese, ainda
-  não compromisso — a tela informa o pacto, não grava aceite e não trava
-  os convites;
+- persistir porte, regulação e estágio do protótipo e o aceite formal do
+  termo de uso antes de liberar convites; motivo da avaliação já persiste;
+  hipótese, ainda não compromisso — a tela informa o pacto, não grava
+  aceite e não trava os convites;
 - fechar os restos visuais do protótipo: gráfico semanal de exemplo,
   senioridade, tempo de empresa e aceite formal; hipótese, ainda não
   compromisso — o que já entrou está no

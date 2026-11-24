@@ -59,7 +59,7 @@ test('rota /respond serve o chrome de entrevista do design-graph', async () => {
   new CatalogService(db);
   const app = await createApp(db);
   const projects = new ProjectService(db);
-  const created = projects.create('Interview UI', 'Org/Time');
+  const created = projects.create('Interview UI', 'Org/Time', 'Motivo de fixture para o diagnóstico.');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const unitId = projects.listUnits(String(project.id)).find((unit) => unit.isLeaf)!.id;
   const invitations = new InvitationService(db);

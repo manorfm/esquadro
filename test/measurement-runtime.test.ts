@@ -30,14 +30,14 @@ test('projeto novo nasce em m2 e a coluna measurement_model existe', () => {
   const db = createDatabase(':memory:');
   new CatalogService(db);
   const projects = new ProjectService(db);
-  const created = projects.create('Runtime m2', 'Org/Time');
+  const created = projects.create('Runtime m2', 'Org/Time', 'Motivo de fixture para o diagnóstico.');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   assert.equal(project.measurement_model, 'm2');
   const columns = [...db.prepare('PRAGMA table_info(projects)').all()] as Array<{ name: string }>;
   assert.ok(columns.some((column) => column.name === 'measurement_model'));
   assert.deepEqual(
     [...db.prepare('SELECT version FROM schema_migrations').all()].map((row) => Number((row as { version: number }).version)),
-    [26, 27],
+    [26, 27, 28],
   );
 });
 
@@ -60,7 +60,7 @@ test('inference em m2 é o padrão; m1 permanece selecionável sem inventar índ
   const db = createDatabase(':memory:');
   new CatalogService(db);
   const projects = new ProjectService(db);
-  const created = projects.create('Wire', 'Org/Time');
+  const created = projects.create('Wire', 'Org/Time', 'Motivo de fixture para o diagnóstico.');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const projectId = String(project.id);
 

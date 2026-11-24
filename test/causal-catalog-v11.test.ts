@@ -82,7 +82,7 @@ test('inference-service expõe posterior causal v11 quando há sintomas da famí
   const db = createDatabase(':memory:');
   new CatalogService(db);
   const projects = new ProjectService(db);
-  const created = projects.create('Causal v11', 'Org/Time');
+  const created = projects.create('Causal v11', 'Org/Time', 'Motivo de fixture para o diagnóstico.');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const projectId = String(project.id);
   const unitId = projects.listUnits(projectId).find((unit) => unit.isLeaf)!.id;

@@ -13,7 +13,7 @@ test('lote pode ser revogado e reemitido sem recuperar tokens antigos', () => {
   const db = createDatabase(':memory:');
   const projects = new ProjectService(db);
   const invitations = new InvitationService(db);
-  const created = projects.create('Piloto', 'Empresa/Time A');
+  const created = projects.create('Piloto', 'Empresa/Time A', 'Motivo de fixture para o diagnóstico.');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const unit = projects.listUnits(String(project.id)).at(-1)!;
 
@@ -42,7 +42,7 @@ test('banco novo nasce somente no esquema vigente', () => {
   assert.equal(invitations.find((column) => column.name === 'batch_id')?.notnull, 1);
   assert.equal(participations.find((column) => column.name === 'work_context_json')?.notnull, 1);
   assert.equal(edges.find((column) => column.name === 'conditions_json')?.notnull, 1);
-  assert.deepEqual([...db.prepare('SELECT version FROM schema_migrations').all()].map((row) => Number((row as { version: number }).version)), [26, 27]);
+  assert.deepEqual([...db.prepare('SELECT version FROM schema_migrations').all()].map((row) => Number((row as { version: number }).version)), [26, 27, 28]);
   const projects = [...db.prepare('PRAGMA table_info(projects)').all()] as Array<{ name: string; dflt_value: string | null }>;
   assert.equal(projects.find((column) => column.name === 'measurement_model')?.dflt_value, "'m2'");
   assert.equal(projects.find((column) => column.name === 'free_text_enabled')?.dflt_value, '0');

@@ -178,7 +178,6 @@ export function projectDiagnosticLaudo(input: {
     : { gap: 'Ainda não há uma restrição principal publicada.' };
   const divergences = (input.perspectiveGaps ?? []).slice(0, 3).map(divergenceFrom);
   const unknowns = published.map((finding) => finding.missingEvidence).filter((item): item is string => Boolean(item)).slice(0, 4);
-  if (!unknowns.length) unknowns.push('O motivo da avaliação ainda não foi registrado no projeto.');
   const otherFromPublished = published.slice(slots).map((finding) => ({
     title: finding.title,
     pattern: finding.pattern,
@@ -186,12 +185,14 @@ export function projectDiagnosticLaudo(input: {
   const otherFromPremature = premature.slice(2).map((item) => ({ title: item.title }));
   const quote = input.complaint?.quote.trim() ?? '';
   const author = input.complaint?.author.trim() ?? '';
+  const hasComplaint = Boolean(quote && author);
+  if (!unknowns.length && !hasComplaint) unknowns.push('O motivo da avaliação ainda não foi registrado no projeto.');
   const mechanismText = input.outcome.reading.trim();
   const model = measurementModelLabel(input.instrument);
   return {
     version: 'diagnostic-report-v2',
     context: input.context?.trim() || 'O contexto do projeto ainda não foi registrado.',
-    complaint: quote && author
+    complaint: hasComplaint
       ? { quote, author }
       : { gap: 'O projeto ainda não registrou o motivo da avaliação nas palavras de quem contratou.' },
     mechanism: mechanismText || { gap: 'Ainda não há uma frase de mecanismo publicada.' },

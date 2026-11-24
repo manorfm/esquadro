@@ -95,7 +95,8 @@ O header e as URLs são removidos dos logs estruturados.
 
 ## Operações
 
-- `POST /api/projects` — cria projeto e hierarquia;
+- `POST /api/projects` — cria projeto, hierarquia e motivo (`reason` obrigatório,
+  1–1000 caracteres após trim);
 - `GET /api/projects/:publicId` — retorna unidades, lotes e relatório sanitizado;
 - `POST /api/projects/:publicId/invitation-batches` — cria lote exclusivamente para
   uma unidade folha, sem perfil pré-definido, e retorna links uma única vez;

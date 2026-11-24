@@ -36,7 +36,7 @@ export function runRealFlowCohort(
   const participations = new ParticipationService(db);
   const catalog = new CatalogService(db);
 
-  const created = projects.create(spec.name, spec.hierarchy);
+  const created = projects.create(spec.name, spec.hierarchy, 'Motivo de fixture para o diagnóstico.');
   const project = projects.authorize(created.publicId, created.adminSecret)!;
   const projectId = String(project.id);
   const units = projects.listUnits(projectId).filter((unit) => unit.isLeaf);

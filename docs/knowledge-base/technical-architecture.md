@@ -23,9 +23,11 @@ internos podem evoluir por ADR sem alterar o modelo de domínio.
 ## Domínio e fronteiras
 
 Valores recebidos por HTTP não entram diretamente nas regras. `ProjectName`,
-`OrganizationPath`, `ProjectDraft`, `AssessmentProfile` e `InvitationQuantity`
-normalizam e protegem invariantes antes da persistência. Operações que alteram um
-agregado usam a mesma função transacional para commit/rollback atômico.
+`OrganizationPath`, `AssessmentReason`, `ProjectDraft`, `AssessmentProfile` e
+`InvitationQuantity` normalizam e protegem invariantes antes da persistência.
+`AssessmentReason` exige texto após trim, com no máximo 1000 caracteres.
+Operações que alteram um agregado usam a mesma função transacional para
+commit/rollback atômico.
 
 Erros conhecidos derivam de `AppError` e carregam apenas status, código e mensagem
 segura. Um handler HTTP único converte erros em páginas com referência da requisição;
@@ -35,8 +37,9 @@ TypeScript estrito também rejeita símbolos e parâmetros não usados. Mudança
 comportamento seguem ciclos red/green/blue com testes de domínio, integração e HTTP.
 
 O estágio atual não preserva bancos anteriores. Um banco vazio recebe diretamente
-o único schema vigente, registrado como versão 25; mudanças incompatíveis exigem
-recriação explícita da base. Projetos carregam `measurement_model` (`m1` ou
+o único schema vigente, registrado como versão 28; mudanças incompatíveis exigem
+recriação explícita da base. Projetos carregam `assessment_reason` anulável (texto
+do motivo na abertura; null ou vazio alimenta a lacuna do laudo), `measurement_model` (`m1` ou
 `m2`, padrão `m2`) e `free_text_enabled` (padrão desligado). Opções carregam
 `observation_kind` (`practice`,
 `visibility` ou `not_applicable`). Capturas agregadas de diagnóstico, experimentos
@@ -301,8 +304,11 @@ cartão, com adicionar abaixo e remover enquanto não há convite nem
 participação. O lote publica estado, a amostra agregada abaixo do mínimo
 e o texto do lembrete; o produto não envia a mensagem nem grava envio.
 O termo traz as cinco cláusulas no nome da organização e diz que o aceite
-formal ainda não é gravado. Porte, regulação e estágio continuam fora do
-domínio. Acesso, showcase e erros usam o mesmo sistema visual. Radar não é a leitura principal.
+formal ainda não é gravado. O motivo da avaliação é obrigatório na criação do
+projeto (`AssessmentReason` / coluna `assessment_reason`) e alimenta a citação
+do laudo com autor genérico «Na abertura do projeto»; null ou vazio na coluna
+mantém a lacuna. Porte, regulação e estágio continuam fora do domínio. Acesso,
+showcase e erros usam o mesmo sistema visual. Radar não é a leitura principal.
 A página da disciplina começa por uma linha do recorte (o que não
 é); depois vêm a dor daquele nível, o efeito que ela gera acima,
 onde mais isso chega, a ação e o teste. Folha sem finding não lista

@@ -175,6 +175,7 @@ async function walkApplicationLoop(page: Page): Promise<void> {
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Novo diagnóstico' })).toBeVisible();
   await page.getByLabel('Nome do projeto').fill('Demonstração ao vivo');
+  await page.getByLabel('Motivo da avaliação').fill('Queremos entender por que o ciclo de entrega alongou.');
   const names = page.locator('[data-hierarchy-tree] input');
   await names.nth(0).fill('Organização demonstração');
   await names.nth(1).fill('Time Alfa');

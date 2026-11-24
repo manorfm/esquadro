@@ -1,5 +1,15 @@
 # Histórico de evoluções concluídas
 
+## 2026-11-24 — Motivo da avaliação no projeto
+
+- `AssessmentReason` + coluna `assessment_reason` (schema 28); criação exige
+  motivo; laudo cita o texto com autor «Na abertura do projeto» ou mantém a
+  lacuna se null/vazio; lista de lacunas não repete ausência de motivo quando
+  a citação já existe. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md),
+  [`assessment-model.md`](../knowledge-base/assessment-model.md) e
+  [`visual-parity-plan.md`](../backlog/visual-parity-plan.md).
+
 ## 2026-11-23 — Visão por público DecisãoPolíticaStack
 
 - `renderAudiencePage` publica `.audience-decision-grid` com duas
