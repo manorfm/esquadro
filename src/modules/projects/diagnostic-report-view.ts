@@ -682,14 +682,15 @@ export function renderAudiencePage(readings: AudienceReading[]): string {
 }
 
 function renderWalkMilestones(rows: WalkthroughMilestone[]): string {
+  const title = reportSectionTitle(6, 'Marcos');
   if (!rows.length) {
-    return '<section class="report-block"><h2>Marcos</h2><p class="report-gap">O marco é o critério de sucesso da conduta publicada, não uma data inventada.</p></section>';
+    return `<section class="report-block">${title}<p class="report-gap">O marco é o critério de sucesso da conduta publicada, não uma data inventada.</p></section>`;
   }
   const head = '<thead><tr><th>Prazo</th><th>Marco</th><th>Critério</th></tr></thead>';
   const body = rows.map((row) => (
     `<tr class="walk-milestone-row"><td>${escapeHtml(row.prazo)}</td><td>${escapeHtml(row.marco)}</td><td>${escapeHtml(row.criterio)}</td></tr>`
   )).join('');
-  return `<section class="report-block"><h2>Marcos</h2><table class="walk-milestones">${head}<tbody>${body}</tbody></table></section>`;
+  return `<section class="report-block">${title}<table class="walk-milestones">${head}<tbody>${body}</tbody></table></section>`;
 }
 
 function renderWalkAlvo(
@@ -716,9 +717,10 @@ function renderWalkOpening(input: AreaWalkthrough): string {
 }
 
 export function renderWalkthrough(input: AreaWalkthrough): string {
-  const list = (heading: string, lines: string[]) =>
-    `<section class="report-block"><h2>${heading}</h2><ul>${lines.map((line) => `<li>${escapeHtml(line)}</li>`).join('')}</ul></section>`;
-  const block = (heading: string, body: string) => `<section class="report-block"><h2>${heading}</h2><p>${escapeHtml(body)}</p></section>`;
+  const list = (order: number, heading: string, lines: string[]) =>
+    `<section class="report-block">${reportSectionTitle(order, heading)}<ul>${lines.map((line) => `<li>${escapeHtml(line)}</li>`).join('')}</ul></section>`;
+  const block = (order: number, heading: string, body: string) =>
+    `<section class="report-block">${reportSectionTitle(order, heading)}<p>${escapeHtml(body)}</p></section>`;
   const opening = renderWalkOpening(input);
   const step = 'gap' in input.step
     ? `<p class="report-gap">${escapeHtml(input.step.gap)}</p>`
@@ -732,14 +734,14 @@ export function renderWalkthrough(input: AreaWalkthrough): string {
     return `<article class="caminho-stack"><p class="walk-horizon">${escapeHtml(item.horizon)}</p>${action}${expect}${gap}</article>`;
   }).join('')}</div>`;
   return `<header class="report-hero"><p class="report-kicker">Walkthrough da área · ${escapeHtml(input.areaLabel)}</p><h1>${escapeHtml(input.areaLabel)}: do esforço de poucos para um sistema</h1>${opening}<p>${escapeHtml(input.summary)}</p></header>
-    ${list('Onde estamos', input.sections.where)}
-    ${block('Como chegamos aqui', input.sections.arrived)}
-    ${block('O que já funciona', input.sections.working)}
-    <section class="report-block"><h2>Próxima fase</h2>${step}</section>
-    <section class="report-block"><h2>Caminho</h2>${trail}</section>
+    ${list(1, 'Onde estamos', input.sections.where)}
+    ${block(2, 'Como chegamos aqui', input.sections.arrived)}
+    ${block(3, 'O que já funciona', input.sections.working)}
+    <section class="report-block">${reportSectionTitle(4, 'Próxima fase')}${step}</section>
+    <section class="report-block">${reportSectionTitle(5, 'Caminho')}${trail}</section>
     ${renderWalkMilestones(input.sections.milestones)}
-    ${list('Riscos de regressão', input.sections.risks)}
-    ${list('Premissas a revisar', input.sections.assumptions)}`;
+    ${list(7, 'Riscos de regressão', input.sections.risks)}
+    ${list(8, 'Premissas a revisar', input.sections.assumptions)}`;
 }
 
 function readinessBandMeta(band: ReadinessAssessment['band']): { className: 'ready' | 'near' | 'blocked'; label: string } {

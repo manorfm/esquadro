@@ -129,8 +129,10 @@ test('próxima fase pode mirar prática avançada pelo gargalo de prontidão', (
 });
 
 function milestoneSection(html: string): string {
-  const start = html.indexOf('<h2>Marcos</h2>');
-  const end = html.indexOf('<h2>Riscos de regressão</h2>');
+  const titleEnd = html.indexOf(' Marcos</h2>');
+  const start = titleEnd >= 0 ? html.lastIndexOf('<h2', titleEnd) : -1;
+  const risksEnd = html.indexOf(' Riscos de regressão</h2>');
+  const end = risksEnd >= 0 ? html.lastIndexOf('<h2', risksEnd) : -1;
   return html.slice(start, end < 0 ? undefined : end);
 }
 

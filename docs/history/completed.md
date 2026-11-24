@@ -1,10 +1,17 @@
 # Histórico de evoluções concluídas
 
+## 2026-11-24 — Walkthrough trilho numerado 1–8
+
+- `renderWalkthrough` numera as oito seções com `report-section-num`
+  (mesmo padrão do laudo/ficha); hero sem número. Ver
+  [`visual-parity-plan.md`](../backlog/visual-parity-plan.md) e
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-11-24 — Walkthrough Alvo no hero
 
 - Com índice publicado, `opening.reading` alimenta `.walk-alvo` no hero
   (índice, faixa/cobertura, `.report-gauge*`, `alvo N%` só com target);
-  sem publicação, sem cartão. Trilho numerado continua fora. Ver
+  sem publicação, sem cartão. Ver
   [`visual-parity-plan.md`](../backlog/visual-parity-plan.md) e
   [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
 

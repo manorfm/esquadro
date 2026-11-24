@@ -178,11 +178,11 @@ publicação, permanece a lacuna (`chipGap` / `.report-gap`). A próxima
 fase é um degrau e não sobe quando a fronteira bloqueia. O caminho 30,
 90 e 180 publica três `article.caminho-stack` (kicker de horizonte,
 `.caminho-stack-action` quando há ação, `.report-gap` quando falta
-conduta ou expect); o trilho numerado das seções fica fora deste
-desenho. Os marcos saem tipados (`WalkthroughMilestone`) e a view
-desenha a tabela `.walk-milestones` (Prazo \| Marco \| Critério) com
-`.walk-milestone-row`; sem conduta/pulso, `.report-gap`. Riscos e
-premissas fecham o percurso.
+conduta ou expect). As oito seções usam o mesmo trilho
+`report-section-num` do laudo/ficha (1–8). Os marcos saem tipados
+(`WalkthroughMilestone`) e a view desenha a tabela `.walk-milestones`
+(Prazo \| Marco \| Critério) com `.walk-milestone-row`; sem
+conduta/pulso, `.report-gap`. Riscos e premissas fecham o percurso.
 O histórico compara a leitura mais recente com uma anterior. O seletor
 só entra quando há mais de uma anterior. Com o par, a página publica
 `previousReading`/`currentReading` (label, índice, faixa e alvo opcional)

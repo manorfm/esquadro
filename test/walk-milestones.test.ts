@@ -70,9 +70,11 @@ function milestonesOf(walk: AreaWalkthrough): WalkthroughMilestone[] {
 }
 
 function milestoneSection(html: string): string {
-  const start = html.indexOf('<h2>Marcos</h2>');
+  const titleEnd = html.indexOf(' Marcos</h2>');
+  assert.ok(titleEnd >= 0, 'seção Marcos ausente');
+  const start = html.lastIndexOf('<h2', titleEnd);
   assert.ok(start >= 0, 'seção Marcos ausente');
-  const end = html.indexOf('<h2>', start + 1);
+  const end = html.indexOf('<h2', start + 1);
   return html.slice(start, end < 0 ? undefined : end);
 }
 
@@ -260,7 +262,7 @@ test('demais seções intactas neste ciclo', () => {
   assert.match(html, /class="[^"]*\bcaminho-stack\b/);
   assert.match(html, /Riscos de regressão/);
   assert.match(html, /Premissas a revisar/);
-  assert.doesNotMatch(html, /class="[^"]*\bwalk-track\b|trilho 1/);
+  assert.doesNotMatch(html, /class="[^"]*\bwalk-track\b/);
   if (!('gap' in walk.opening)) {
     assert.ok(walk.opening.state.length > 0);
   }

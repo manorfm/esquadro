@@ -58,9 +58,11 @@ function operationsBase(input: {
 }
 
 function caminhoSection(html: string): string {
-  const start = html.indexOf('<h2>Caminho</h2>');
+  const titleEnd = html.indexOf(' Caminho</h2>');
+  assert.ok(titleEnd >= 0, 'seção Caminho ausente');
+  const start = html.lastIndexOf('<h2', titleEnd);
   assert.ok(start >= 0, 'seção Caminho ausente');
-  const end = html.indexOf('<h2>', start + 1);
+  const end = html.indexOf('<h2', start + 1);
   return html.slice(start, end < 0 ? undefined : end);
 }
 

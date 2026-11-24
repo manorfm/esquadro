@@ -41,7 +41,7 @@ responsivo único, não duas artes.
 | 4 | Prontidão para práticas avançadas | 15 | **Déficit estrutural** |
 | 5 | Fronteira de aprendizado | 20 | **Escada F0–F5 feita** (listas = fallback) |
 | 6 | Plano de tratamento | 17 | **Matriz autoridade×horizonte feita** |
-| 7 | Walkthrough: Operação | 25 | Seções + Marcos + CaminhoStack + **Alvo**; trilho fora |
+| 7 | Walkthrough: Operação | 25 | Seções + Marcos + CaminhoStack + Alvo + **trilho 1–8** |
 | 8 | Histórico e reavaliação | 24 | Feito (comparador + bands + Melhorou\|Piorou) |
 | 9 | Visão por público | 17 | **DecisãoPolíticaStack tipado feito** |
 
@@ -252,7 +252,7 @@ de Orbital/`13%`/`24%`.
 4. ~~**Fronteira** escada F0–F5~~.
 5. ~~**Plano** matriz autoridade×horizonte~~.
 6. ~~**Histórico** comparador visual~~.
-7. ~~Walkthrough Marcos~~ · ~~Visão DecisãoPolíticaStack~~ · ~~CaminhoStack~~ · ~~Alvo~~ · trilho.
+7. ~~Walkthrough Marcos~~ · ~~Visão DecisãoPolíticaStack~~ · ~~CaminhoStack~~ · ~~Alvo~~ · ~~trilho 1–8~~.
 8. Admin + entrevista (domínio primeiro).
 9. Prova transversal.
 
@@ -276,6 +276,6 @@ de Orbital/`13%`/`24%`.
 9. ~~Fronteira escada~~.
 10. ~~Plano matriz~~.
 11. ~~Histórico comparador~~.
-12. ~~Walkthrough Marcos tabela~~; Visão stack — **próximo**.
-13. Admin + entrevista.
+12. ~~Walkthrough Marcos tabela~~ · ~~trilho 1–8~~.
+13. Admin + entrevista — **próximo**.
 14. Prova transversal.
