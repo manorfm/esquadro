@@ -1,5 +1,13 @@
 # Histórico de evoluções concluídas
 
+## 2026-11-24 — Walkthrough CaminhoStack
+
+- `renderWalkthrough` publica três `article.caminho-stack` (30/90/180)
+  com action, expect ou `.report-gap`; sem `ol.walk-trail`, Alvo nem
+  trilho. Ver
+  [`visual-parity-plan.md`](../backlog/visual-parity-plan.md) e
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-11-24 — Política de dados na entrevista
 
 - `DataHandlingPolicy` versionada com `publicPath` `/dados`; boas-vindas

@@ -87,11 +87,11 @@ test('próxima fase não sobe quando a fronteira bloqueia o degrau', () => {
   assert.equal('gap' in walk.step, true);
   if ('gap' in walk.step) assert.match(walk.step.gap, /fora da fronteira/);
   const html = renderWalkthrough(walk);
-  assert.match(html, /class="walk-trail"/);
+  assert.match(html, /class="[^"]*\bcaminho-stack\b/);
   assert.match(html, /fora da fronteira/);
   assert.doesNotMatch(html, /1 → 2|1→2/);
-  const trail = html.indexOf('walk-trail');
+  const caminho = html.indexOf('caminho-stack');
   const risks = html.indexOf('Riscos de regressão');
   const assumptions = html.indexOf('Premissas a revisar');
-  assert.ok(trail >= 0 && trail < risks && risks < assumptions);
+  assert.ok(caminho >= 0 && caminho < risks && risks < assumptions);
 });

@@ -257,10 +257,9 @@ test('demais seções intactas neste ciclo', () => {
   assert.match(html, /O que já funciona/);
   assert.match(html, /Próxima fase/);
   assert.match(html, /Caminho/);
-  assert.match(html, /class="walk-trail"/);
+  assert.match(html, /class="[^"]*\bcaminho-stack\b/);
   assert.match(html, /Riscos de regressão/);
   assert.match(html, /Premissas a revisar/);
-  assert.doesNotMatch(html, /CaminhoStack/);
   assert.doesNotMatch(html, /walk-alvo|hero-alvo/i);
   assert.doesNotMatch(html, /class="[^"]*\bwalk-track\b|trilho 1/);
   if (!('gap' in walk.opening)) {

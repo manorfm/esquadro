@@ -172,9 +172,11 @@ fora desse menu. O walkthrough usa
 `projectAreaWalkthrough` (`area-walkthrough-v1`) com as oito seções. A
 abertura traz a frase do estado e o chip da leitura publicada, ou a
 lacuna. A próxima fase é um degrau e não sobe quando a fronteira bloqueia.
-O caminho 30, 90 e 180 é uma trilha: cada etapa diz o que esperar. Os
-marcos saem tipados (`WalkthroughMilestone`) e a view desenha a tabela
-`.walk-milestones` (Prazo \| Marco \| Critério) com
+O caminho 30, 90 e 180 publica três `article.caminho-stack` (kicker de
+horizonte, `.caminho-stack-action` quando há ação, `.report-gap` quando
+falta conduta ou expect); Alvo e trilho numerado ficam fora deste
+desenho. Os marcos saem tipados (`WalkthroughMilestone`) e a view
+desenha a tabela `.walk-milestones` (Prazo \| Marco \| Critério) com
 `.walk-milestone-row`; sem conduta/pulso, `.report-gap`. O percentual só
 aparece quando a publicação do índice inclui alvo. Riscos e premissas
 fecham o percurso.

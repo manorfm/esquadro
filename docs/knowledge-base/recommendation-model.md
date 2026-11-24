@@ -130,7 +130,9 @@ caminho 30/90/180, marcos, riscos, premissas) para Produto, Engenharia,
 Operação e Organização. A abertura usa a frase do estado e o chip só
 quando o índice está publicado. A próxima fase sobe no máximo um degrau,
 `min(alvo, estágio atual + 1)`, e fica no estágio atual quando a fronteira
-bloqueia. Cada etapa do caminho diz o que esperar. Os marcos são
+bloqueia. O caminho renderiza três `article.caminho-stack` (30 / 90 /
+180 dias): action publicada, expect no corpo ou `.report-gap` quando o
+horizonte ainda não tem conduta/expect. Os marcos são
 `WalkthroughMilestone` tipados (`prazo`, `marco`, `criterio`): cada
 conduta publicada vira uma linha com prazo legível (30 dias / 90 dias /
 6 meses), a ação e o critério de sucesso; o percentual só entra quando a

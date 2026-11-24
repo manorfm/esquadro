@@ -702,12 +702,14 @@ export function renderWalkthrough(input: AreaWalkthrough): string {
   const step = 'gap' in input.step
     ? `<p class="report-gap">${escapeHtml(input.step.gap)}</p>`
     : `<article class="readiness-card"><p class="report-conduct-action">${escapeHtml(input.step.label)}</p><p>Quando chegarmos lá, veremos…</p><p>${escapeHtml(input.step.expect)}</p></article>`;
-  const trail = `<ol class="walk-trail">${input.trail.map((item) => {
-    const body = item.gap
-      ? `<p class="report-gap">${escapeHtml(item.gap)}</p>`
-      : `<p>${escapeHtml(item.action ?? '')}</p><p>O que esperar: ${escapeHtml(item.expect ?? '')}</p>`;
-    return `<li><p class="walk-horizon">${escapeHtml(item.horizon)}</p>${body}</li>`;
-  }).join('')}</ol>`;
+  const trail = `<div class="caminho-stack-row">${input.trail.map((item) => {
+    const action = item.action
+      ? `<p class="caminho-stack-action">${escapeHtml(item.action)}</p>`
+      : '';
+    const expect = item.expect ? `<p>${escapeHtml(item.expect)}</p>` : '';
+    const gap = item.gap ? `<p class="report-gap">${escapeHtml(item.gap)}</p>` : '';
+    return `<article class="caminho-stack"><p class="walk-horizon">${escapeHtml(item.horizon)}</p>${action}${expect}${gap}</article>`;
+  }).join('')}</div>`;
   return `<header class="report-hero"><p class="report-kicker">Walkthrough da área · ${escapeHtml(input.areaLabel)}</p><h1>${escapeHtml(input.areaLabel)}: do esforço de poucos para um sistema</h1>${opening}<p>${escapeHtml(input.summary)}</p></header>
     ${list('Onde estamos', input.sections.where)}
     ${block('Como chegamos aqui', input.sections.arrived)}

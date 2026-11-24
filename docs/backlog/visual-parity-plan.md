@@ -41,7 +41,7 @@ responsivo único, não duas artes.
 | 4 | Prontidão para práticas avançadas | 15 | **Déficit estrutural** |
 | 5 | Fronteira de aprendizado | 20 | **Escada F0–F5 feita** (listas = fallback) |
 | 6 | Plano de tratamento | 17 | **Matriz autoridade×horizonte feita** |
-| 7 | Walkthrough: Operação | 25 | Seções ok; **Marcos/Caminho** subcompostos |
+| 7 | Walkthrough: Operação | 25 | Seções + Marcos + **CaminhoStack**; Alvo/trilho fora |
 | 8 | Histórico e reavaliação | 24 | Feito (comparador + bands + Melhorou\|Piorou) |
 | 9 | Visão por público | 17 | **DecisãoPolíticaStack tipado feito** |
 
@@ -146,9 +146,10 @@ ciclo.
 
 Seções batem com o produto (onde / chegamos / funciona / próxima /
 caminho / marcos / riscos / premissas). **Marcos = tabela Prazo \| Marco \|
-Critério** (`.walk-milestones` / `.walk-milestone-row`) fechado. Gaps:
-trilho numerado; Alvo no hero; CaminhoStack/Tag. Não inventar % de índice
-de Operação do mock.
+Critério** (`.walk-milestones` / `.walk-milestone-row`) fechado.
+**CaminhoStack** = três `article.caminho-stack` (horizontes de domínio).
+Gaps: trilho numerado; Alvo no hero. Não inventar % de índice de Operação
+do mock.
 
 ### Histórico — comparador visual
 
@@ -209,7 +210,7 @@ Copiar a **função**, nunca o caso Orbital:
 | Prontidão | Cartão 30px/48px + grade pré-requisitos (barra/%/gargalo) | Polimento visual fino |
 | Fronteira | Escada F0–F5 + stacks + fallback listas | Polimento fino ChartMark6 |
 | Plano | 3 horizontes + pulso + Cynefin lista | Matriz autoridade×horizonte + Ativas N/M + setas |
-| Walkthrough | Seções + trilha + Marcos tabela | CaminhoStack; Alvo; trilho |
+| Walkthrough | Seções + Marcos tabela + CaminhoStack | Alvo; trilho |
 | Histórico | Seletor + P(·) + evolução + comparador (bands+alvo) + Melhorou\|Piorou | Chips de perfil finos |
 | Visão por público | Grade 2 colunas + DecisãoPolíticaStack tipado | Polimento fino (sem CTO/CFO/Orbital) |
 
@@ -250,7 +251,7 @@ de Orbital/`13%`/`24%`.
 4. ~~**Fronteira** escada F0–F5~~.
 5. ~~**Plano** matriz autoridade×horizonte~~.
 6. ~~**Histórico** comparador visual~~.
-7. ~~Walkthrough Marcos~~ · ~~Visão DecisãoPolíticaStack~~ · CaminhoStack/Alvo.
+7. ~~Walkthrough Marcos~~ · ~~Visão DecisãoPolíticaStack~~ · ~~CaminhoStack~~ · Alvo/trilho.
 8. Admin + entrevista (domínio primeiro).
 9. Prova transversal.
 
