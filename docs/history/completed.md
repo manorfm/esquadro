@@ -1,5 +1,12 @@
 # Histórico de evoluções concluídas
 
+## 2026-11-23 — Visão por público DecisãoPolíticaStack
+
+- `renderAudiencePage` publica `.audience-decision-grid` com duas
+  `.audience-column` e campos `.audience-field-stack` (label/body;
+  `report-gap` se unpublished); «A quem recorrer» fora da grade. Ver
+  [`visual-parity-plan.md`](../backlog/visual-parity-plan.md).
+
 ## 2026-11-23 — Walkthrough Marcos tabela
 
 - `WalkthroughMilestone` tipado (`prazo`/`marco`/`criterio`); view

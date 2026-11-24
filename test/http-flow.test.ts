@@ -187,6 +187,7 @@ test('erros de validação usam resposta universal sem detalhes internos', async
   const response = await app.inject({ method: 'POST', url: '/projects', payload: { name: ' ', hierarchy: 'Empresa//Time' } });
   assert.equal(response.statusCode, 422);
   assert.match(response.body, /Não foi possível validar os dados/);
-  assert.doesNotMatch(response.body, /SQL|stack|DomainValidationError/);
+  const visible = response.body.replace(/<style>[\s\S]*?<\/style>/g, '');
+  assert.doesNotMatch(visible, /SQL|stack|DomainValidationError/);
   await app.close();
 });

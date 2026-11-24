@@ -43,7 +43,7 @@ responsivo único, não duas artes.
 | 6 | Plano de tratamento | 17 | **Matriz autoridade×horizonte feita** |
 | 7 | Walkthrough: Operação | 25 | Seções ok; **Marcos/Caminho** subcompostos |
 | 8 | Histórico e reavaliação | 24 | Feito (comparador + bands + Melhorou\|Piorou) |
-| 9 | Visão por público | 17 | Campos próximos; falta **DecisãoPolíticaStack** tipado |
+| 9 | Visão por público | 17 | **DecisãoPolíticaStack tipado feito** |
 
 ### Administração (wizard 1–4)
 
@@ -164,10 +164,11 @@ produto é 0–100 (não o “0 a 60%” do mock).
 
 Protótipo: path CapsBold + fato; **duas colunas** DecisãoPolíticaStack
 (campos Decisão pedida / Política / Investimento / Risco / Acompanhar
-vs versão do time). Produto: três blocos direção/time/recorrer em
-parágrafos. Estrutura de campos do domínio (`AudienceReading`) é
-próxima; falta o stack tipado. **Proibir** gravar CTO/CFO/Orbital como
-copy fixa (o mock usa; o produto usa “quem autoriza”).
+vs versão do time). Produto: `.audience-decision-grid` com duas
+`.audience-column` (direção + time), campos em `.audience-field-stack`
+(label/body separados; `report-gap` se unpublished); «A quem recorrer»
+fora da grade; labels do domínio (sem «Política»). **Proibir** gravar
+CTO/CFO/Orbital como copy fixa (o mock usa; o produto usa “quem autoriza”).
 
 ### Admin / entrevista — confirmações
 
@@ -210,7 +211,7 @@ Copiar a **função**, nunca o caso Orbital:
 | Plano | 3 horizontes + pulso + Cynefin lista | Matriz autoridade×horizonte + Ativas N/M + setas |
 | Walkthrough | Seções + trilha + Marcos tabela | CaminhoStack; Alvo; trilho |
 | Histórico | Seletor + P(·) + evolução + comparador (bands+alvo) + Melhorou\|Piorou | Chips de perfil finos |
-| Visão por público | Dois lados + recorrer | DecisãoPolíticaStack tipado (sem CTO/CFO/Orbital) |
+| Visão por público | Grade 2 colunas + DecisãoPolíticaStack tipado | Polimento fino (sem CTO/CFO/Orbital) |
 
 ## Administração / entrevista — inalterado em espírito
 
@@ -248,7 +249,7 @@ de Orbital/`13%`/`24%`.
 4. ~~**Fronteira** escada F0–F5~~.
 5. ~~**Plano** matriz autoridade×horizonte~~.
 6. ~~**Histórico** comparador visual~~.
-7. Walkthrough Marcos/Caminho · Visão DecisãoPolíticaStack.
+7. ~~Walkthrough Marcos~~ · ~~Visão DecisãoPolíticaStack~~ · CaminhoStack/Alvo.
 8. Admin + entrevista (domínio primeiro).
 9. Prova transversal.
 

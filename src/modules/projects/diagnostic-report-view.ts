@@ -661,16 +661,18 @@ function renderTreatmentMatrix(matrix: ReturnType<typeof projectTreatmentMatrix>
 }
 
 export function renderAudiencePage(readings: AudienceReading[]): string {
-  const field = (item: AudienceReading['direction'][number]) => item.published
-    ? `<p><strong>${escapeHtml(item.label)}.</strong> ${escapeHtml(item.body)}</p>`
-    : `<p class="report-gap"><strong>${escapeHtml(item.label)}.</strong> ${escapeHtml(item.body)}</p>`;
+  const field = (item: AudienceReading['direction'][number]) => {
+    const gap = item.published ? '' : ' report-gap';
+    return `<article class="audience-field-stack${gap}"><p class="audience-field-label">${escapeHtml(item.label)}</p><p class="audience-field-body">${escapeHtml(item.body)}</p></article>`;
+  };
+  const column = (heading: string, note: string, fields: AudienceReading['direction']) =>
+    `<article class="audience-column"><h3>${escapeHtml(heading)}</h3><p class="report-note">${escapeHtml(note)}</p>${fields.map(field).join('')}</article>`;
   const body = readings.length
     ? readings.map((reading) => `<section class="report-block"><h2>${escapeHtml(reading.title)}</h2><div>
         <p class="${reading.pathPublished ? 'report-kicker' : 'report-gap'}">${escapeHtml(reading.path)}</p>
         <p>${escapeHtml(reading.fact)}</p>
-        <div class="audience-side"><h3>Versão para a direção</h3><p class="report-note">Para quem autoriza.</p>${reading.direction.map(field).join('')}</div>
-        <div class="audience-side"><h3>Versão para o time</h3><p class="report-note">Para quem executa no recorte.</p>${reading.team.map(field).join('')}</div>
-        <div class="audience-side"><h3>A quem recorrer</h3><p class="${reading.rolesPublished ? '' : 'report-gap'}">${escapeHtml(reading.roles)}</p></div>
+        <div class="audience-decision-grid">${column('Versão para a direção', 'Para quem autoriza.', reading.direction)}${column('Versão para o time', 'Para quem executa no recorte.', reading.team)}</div>
+        <div class="audience-roles"><h3>A quem recorrer</h3><p class="${reading.rolesPublished ? '' : 'report-gap'}">${escapeHtml(reading.roles)}</p></div>
       </div></section>`).join('')
     : '<p class="report-gap">Nenhum achado publicado para reescrever por público.</p>';
   const bonus = readings.length
