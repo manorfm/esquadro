@@ -33,7 +33,7 @@ const whyByKind: Record<InterviewStepKind, string> = {
 };
 
 const kickerByKind: Record<InterviewStepKind, string> = {
-  perspective: 'Sobre você',
+  perspective: 'Sobre você · 1 de 2',
   context: 'Sobre você',
   event: 'O que aconteceu',
   example: 'Opcional',

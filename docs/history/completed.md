@@ -1,5 +1,12 @@
 # Histórico de evoluções concluídas
 
+## 2026-11-24 — Perspectiva: kicker CapsBold `Sobre você · 1 de 2`
+
+- `projectInterviewStep` da perspectiva publica CapsBold
+  `Sobre você · 1 de 2`; Contexto mantém `Sobre você · 2 de 2` + Stack2.
+  Ver [`technical-architecture.md`](../knowledge-base/technical-architecture.md) e
+  [`visual-parity-plan.md`](../backlog/visual-parity-plan.md).
+
 ## 2026-11-24 — Stack2: kicker CapsBold + layout lado a lado
 
 - Contexto SSR: kicker `Sobre você · 2 de 2`; fieldsets em

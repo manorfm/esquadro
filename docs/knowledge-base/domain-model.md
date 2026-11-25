@@ -44,6 +44,8 @@
   A entrevista SSR coleta o par no passo Contexto (após a perspectiva) via
   `recordSeniorityTenure`, com kicker `Sobre você · 2 de 2` e fieldsets lado a
   lado em `.interview-stack2`. Recortes no relatório por faixa ficam fora.
+  A perspectiva (`respondent-context`) publica kicker CapsBold
+  `Sobre você · 1 de 2` e não renderiza Stack2.
 - **RespondentContext:** perspectiva, responsabilidades exercidas, autoridade,
   alcance, eventos observáveis e trilha de entrevista, com minimização de PII. O contexto seleciona
   arestas e não produz sinal de capacidade.
