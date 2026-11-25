@@ -1,5 +1,12 @@
 # Histórico de evoluções concluídas
 
+## 2026-11-25 — §14 fixture HTTP de travessia (≥2 leituras)
+
+- Seed de travessia força 2ª `index_reading` com `completed` distinto;
+  GET history publica `.history-compare`; 9 rotas chrome com marcadores
+  tipados + anti-Orbital/`assertNoForbidden`. Ver
+  [`visual-parity-plan.md`](../backlog/visual-parity-plan.md).
+
 ## 2026-11-24 — Perspectiva: kicker CapsBold `Sobre você · 1 de 2`
 
 - `projectInterviewStep` da perspectiva publica CapsBold

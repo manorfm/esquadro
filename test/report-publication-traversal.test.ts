@@ -379,3 +379,141 @@ test('travessia das nove páginas só encontra número emitido pela publicação
   assert.doesNotMatch(levelOnlyWalkHtml, /Adaptativo|estágio 4|Estágio 4/);
   assert.match(levelOnlyWalkHtml, /report-gap|quando o modelo publicar|ainda não/);
 });
+
+/** HTML vivo sem CSS embutido — anti-mock e marcadores tipados olham o conteúdo, não o style. */
+function stripInlineStyle(html: string): string {
+  return html.replace(/<style[\s\S]*?<\/style>/gi, '');
+}
+
+/**
+ * Fixture HTTP da travessia §14.
+ * `report()` grava a 1ª fotografia; a 2ª entra via `captureIndexReading` com
+ * `completed` distinto (mesma amostra continua no-op — honestidade do capture intacta).
+ */
+function seedHttpTraversalFixture() {
+  const db = createDatabase(':memory:');
+  const { created, projectId } = runOrganizationalSynthetic(db, { band: 'medium' });
+  new ProjectService(db).setMeasurementModel(projectId, 'm2');
+  const inference = new InferenceService(db);
+  const live = inference.report(projectId, 5);
+  assert.equal(live.measurementModel, 'm2');
+  assert.ok(live.index?.published, 'fixture medium m2 precisa de índice publicado');
+
+  const first = inference.listIndexReadings(projectId, 1)[0];
+  assert.ok(first, 'report() deveria gravar a primeira index_reading');
+  const prior = db.prepare(`
+    SELECT completed, instrument_version, model_version
+    FROM index_readings WHERE project_id = ? AND unit_id IS NULL
+    ORDER BY captured_at DESC, rowid DESC LIMIT 1
+  `).get(projectId) as { completed: number; instrument_version: string; model_version: string };
+  const nextCompleted = Number(prior.completed) + 6;
+  const nextIndex = Math.min(100, first.index + 15);
+  const halfSpan = Math.max(5, Math.round((first.band[1] - first.band[0]) / 2));
+  inference.captureIndexReading(projectId, {
+    label: `Leitura · ${nextCompleted} pessoas`,
+    index: nextIndex,
+    band: [Math.max(0, nextIndex - halfSpan), Math.min(100, nextIndex + halfSpan)],
+    ...(first.distribution ? { distribution: first.distribution } : {}),
+    ...(first.context ? { context: first.context } : {}),
+    ...(first.target !== undefined ? { target: first.target } : {}),
+    instrumentVersion: prior.instrument_version,
+    modelVersion: prior.model_version,
+    completed: nextCompleted,
+  });
+
+  const capabilityId = live.capabilities.find((capability) => (capability.coverage ?? 0) >= 1)?.id
+    ?? live.findings[0]?.detailCapability
+    ?? 'continuous-integration';
+  const base = `/projects/${created.publicId}/manage/${created.adminSecret}`;
+  return { db, created, projectId, inference, live, capabilityId, base };
+}
+
+test('fixture transversal grava duas leituras de índice', () => {
+  const { db, projectId, inference } = seedHttpTraversalFixture();
+  // Mesma amostra: capture continua no-op; o seed já forçou completed distinto.
+  inference.report(projectId, 5);
+
+  const readings = inference.listIndexReadings(projectId, 12);
+  assert.ok(readings.length >= 2, `esperado ≥2 index_readings, veio ${readings.length}`);
+
+  const completed = (db.prepare(`
+    SELECT completed FROM index_readings WHERE project_id = ? AND unit_id IS NULL
+    ORDER BY captured_at ASC, rowid ASC
+  `).all(projectId) as Array<{ completed: number }>).map((row) => Number(row.completed));
+  assert.ok(completed.length >= 2);
+  assert.notEqual(completed[0], completed[1], 'leituras precisam de completed distintos');
+});
+
+test('GET history com fixture → history-compare', async () => {
+  const { db, projectId, inference, base } = seedHttpTraversalFixture();
+  const readings = inference.listIndexReadings(projectId, 12);
+
+  const app = await createApp(db);
+  const response = await app.inject({ method: 'GET', url: `${base}/report/history` });
+  await app.close();
+
+  assert.equal(response.statusCode, 200);
+  const visible = stripInlineStyle(String(response.body));
+  assert.match(visible, /class="[^"]*\bhistory-compare\b/);
+  assert.doesNotMatch(visible, /\bOrbital\b/);
+  // Dois % publicados pelas fotografias — sem banir 13%/24%/45% do HTML vivo.
+  assert.ok(readings.length >= 2, `histórico HTTP exige ≥2 leituras; veio ${readings.length}`);
+  for (const reading of readings.slice(-2)) {
+    assert.equal(visible.includes(`${reading.index}%`), true, `faltou índice publicado ${reading.index}%`);
+  }
+});
+
+test('travessia HTTP 9 rotas: blocos tipados + anti-Orbital', async () => {
+  const { db, capabilityId, base } = seedHttpTraversalFixture();
+
+  const app = await createApp(db);
+  const routes: Array<{ page: string; url: string; marker?: RegExp }> = [
+    { page: 'laudo', url: base },
+    { page: 'mapa', url: `${base}/report/map` },
+    { page: 'ficha', url: `${base}/capabilities/${capabilityId}` },
+    { page: 'prontidao', url: `${base}/report/readiness`, marker: /class="[^"]*\breadiness-card\b/ },
+    { page: 'fronteira', url: `${base}/report/frontier`, marker: /class="[^"]*\bfrontier-ladder\b/ },
+    { page: 'plano', url: `${base}/report/treatment`, marker: /class="[^"]*\btreatment-matrix\b/ },
+    { page: 'walkthrough', url: `${base}/report/walkthrough/operations`, marker: /class="[^"]*\bcaminho-stack\b/ },
+    { page: 'historico', url: `${base}/report/history`, marker: /class="[^"]*\bhistory-compare\b/ },
+    { page: 'audiencias', url: `${base}/report/audiences`, marker: /class="[^"]*\baudience-decision-grid\b/ },
+  ];
+
+  for (const route of routes) {
+    const response = await app.inject({ method: 'GET', url: route.url });
+    assert.equal(response.statusCode, 200, `${route.page}: status`);
+    const visible = stripInlineStyle(String(response.body));
+    assert.doesNotMatch(visible, /\bOrbital\b/, `${route.page}: anti-Orbital`);
+    if (route.marker) {
+      assert.match(visible, route.marker, `${route.page}: marcador tipado`);
+    }
+    if (route.page === 'walkthrough') {
+      assert.match(visible, /class="[^"]*\breport-section-num\b/, 'walkthrough: report-section-num');
+    }
+  }
+  await app.close();
+});
+
+test('assertNoForbidden na travessia HTTP', async () => {
+  const { db, capabilityId, base } = seedHttpTraversalFixture();
+
+  const app = await createApp(db);
+  const urls = [
+    ['laudo', base],
+    ['mapa', `${base}/report/map`],
+    ['ficha', `${base}/capabilities/${capabilityId}`],
+    ['prontidao', `${base}/report/readiness`],
+    ['fronteira', `${base}/report/frontier`],
+    ['plano', `${base}/report/treatment`],
+    ['walkthrough', `${base}/report/walkthrough/operations`],
+    ['historico', `${base}/report/history`],
+    ['audiencias', `${base}/report/audiences`],
+  ] as const;
+
+  for (const [page, url] of urls) {
+    const response = await app.inject({ method: 'GET', url });
+    assert.equal(response.statusCode, 200, `${page}: status`);
+    assertNoForbidden(stripInlineStyle(String(response.body)), page);
+  }
+  await app.close();
+});

@@ -229,7 +229,9 @@ fieldsets já especificado no Graph.
 ## Hipóteses abertas
 
 1. ~~Casca laudo~~ · ~~Gauge/barra/prognóstico~~ · ~~Mapa 6a~~ feitos.
-2. Lacunas de prova (banda 50 pts, fixture e2e) — inalteradas.
+2. Lacuna de prova **fixture HTTP** fechada (`report-publication-traversal`
+   seed com ≥2 `index_readings`); banda >50 pts permanece DEVOLVE /
+   já coberta. Showcase Playwright do Histórico ainda é opcional.
 3. ~~Contexto do projeto + senioridade (domínio)~~; ~~SSR Stack2 na entrevista~~;
    ~~polimento layout Stack2 (kicker + lado a lado)~~;
    ~~CapsBold perspectiva (`Sobre você · 1 de 2`)~~.
@@ -283,5 +285,6 @@ de Orbital/`13%`/`24%`.
 10. ~~Plano matriz~~.
 11. ~~Histórico comparador~~.
 12. ~~Walkthrough Marcos tabela~~ · ~~trilho 1–8~~.
-13. Admin + entrevista — **próximo**.
-14. Prova transversal.
+13. ~~Admin + entrevista~~ (Stack2 + CapsBold perspectiva; aceite do termo = hipótese).
+14. Prova transversal — **fixture HTTP** (9 rotas + histórico com
+   `.history-compare`); e2e Playwright do Histórico opcional.
