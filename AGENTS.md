@@ -1,5 +1,12 @@
 # Instruções permanentes do projeto
 
+## Vault do Esquadro
+
+O Esquadro é o projeto anteriormente chamado `maturity_assessment`. Antes de
+mudar comportamento, leia `~/Workspace/esquadro/esquadro-vault/`. Não edite
+o vault: escreva `VAULT: <o quê>` no relatório. Confira as fontes na base
+de conhecimento deste repositório.
+
 ## Contexto obrigatório
 
 Antes de planejar ou alterar este projeto, leia integralmente:
