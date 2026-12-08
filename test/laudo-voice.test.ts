@@ -80,7 +80,7 @@ test('laudo sem índice ainda se lê como laudo e o motivo vira citação quando
   assert.ok(lacunas >= 0 && exames > lacunas);
   assert.match(html, /Aviso de uso\. Este diagnóstico descreve o sistema de trabalho/);
   assert.match(html, /Amostra desta leitura/);
-  assert.match(html, /Instrumento vigente/);
+  assert.match(html, /Instrumento v21 · modelo m2/);
 });
 
 test('sem queixa registrada o motivo permanece lacuna e não vira citação vazia', () => {

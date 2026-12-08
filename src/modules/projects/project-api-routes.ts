@@ -21,6 +21,9 @@ export function registerProjectApiRoutes(app: FastifyInstance, db: Database): vo
       technologySize?: string;
       regulatedSector?: string;
       organizationStage?: string;
+      reportingLine?: string;
+      quoteAuthor?: string;
+      regulatedRule?: string;
     };
     const hierarchy = Array.isArray(body.hierarchy) && body.hierarchy.every((path) => typeof path === 'string')
       ? body.hierarchy.join('\n')
@@ -32,6 +35,9 @@ export function registerProjectApiRoutes(app: FastifyInstance, db: Database): vo
       body.technologySize ?? '',
       body.regulatedSector ?? '',
       body.organizationStage ?? '',
+      body.reportingLine,
+      body.quoteAuthor,
+      body.regulatedRule,
     );
     return reply.code(201).send({ publicId: created.publicId, adminToken: created.adminSecret, publicUrl: absoluteUrl(request, `/p/${created.publicId}`) });
   });

@@ -102,7 +102,7 @@ test('POST /projects aceita reason e rejeita ausência', async () => {
   const accepted = await app.inject({
     method: 'POST',
     url: '/projects',
-    payload: { name: 'HTTP motivo', hierarchy: 'Empresa/Time A', reason, technologySize: '51-200', regulatedSector: 'yes', organizationStage: 'digital'},
+    payload: { name: 'HTTP motivo', hierarchy: 'Empresa/Time A', reason, technologySize: '51-200', regulatedSector: 'yes', organizationStage: 'digital', reportingLine: 'cfo', quoteAuthor: 'Direção de engenharia', regulatedRule: 'Regra do setor' },
   });
   assert.equal(accepted.statusCode, 302);
   const manageUrl = String(accepted.headers.location);
@@ -114,7 +114,7 @@ test('POST /projects aceita reason e rejeita ausência', async () => {
   const missing = await app.inject({
     method: 'POST',
     url: '/projects',
-    payload: { name: 'Sem motivo', hierarchy: 'Empresa/Time B' , technologySize: '51-200', regulatedSector: 'yes', organizationStage: 'digital'},
+    payload: { name: 'Sem motivo', hierarchy: 'Empresa/Time B' , technologySize: '51-200', regulatedSector: 'yes', organizationStage: 'digital', reportingLine: 'cfo', quoteAuthor: 'Direção de engenharia', regulatedRule: 'Regra do setor' },
   });
   assert.equal(missing.statusCode, 422);
   assert.match(missing.body, /Não foi possível validar os dados/);
@@ -124,7 +124,7 @@ test('POST /projects aceita reason e rejeita ausência', async () => {
   const invalid = await app.inject({
     method: 'POST',
     url: '/projects',
-    payload: { name: 'Motivo inválido', hierarchy: 'Empresa/Time C', reason: '   ' , technologySize: '51-200', regulatedSector: 'yes', organizationStage: 'digital'},
+    payload: { name: 'Motivo inválido', hierarchy: 'Empresa/Time C', reason: '   ' , technologySize: '51-200', regulatedSector: 'yes', organizationStage: 'digital', reportingLine: 'cfo', quoteAuthor: 'Direção de engenharia', regulatedRule: 'Regra do setor' },
   });
   assert.equal(invalid.statusCode, 422);
   assert.notEqual(invalid.statusCode, 500);

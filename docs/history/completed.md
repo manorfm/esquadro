@@ -1,5 +1,21 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-07 — Abertura grava linha de reporte, autor e regra do setor
+
+- O formulário pede a quem tecnologia se reporta, o autor da citação e a
+  regra quando o setor é regulado. O laudo cita «{autor}, na abertura do
+  projeto» e a linha de contexto inclui a linha de reporte, a regra e os
+  times. Não altera prontidão, alvo nem índice. Schema 31. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
+## 2026-12-05 — Chrome do relatório nomeia o que a leitura já publica
+
+- Abertura cita deploy, incidente e meta, e a pausa no celular ou no computador.
+- Laudo: dono provável, prognóstico em 6 meses, instrumento e modelo no chrome.
+- Plano mostra ativas de 3. Fronteira marca a aresta que bloqueia. Ficha usa
+  sondar, observar, ajustar no domínio complexo. Visão de quem autoriza cabe
+  em 3 minutos. Ver [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-11-25 — §14 fixture HTTP de travessia (≥2 leituras)
 
 - Seed de travessia força 2ª `index_reading` com `completed` distinto;

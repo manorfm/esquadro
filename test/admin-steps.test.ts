@@ -27,7 +27,8 @@ test('criar projeto liga os quatro passos e exige fieldsets de contexto canônic
   assert.match(page.body, /201 a 1\.000/);
   assert.match(page.body, /Mais de 1\.000/);
   assert.match(page.body, /Orientada por IA/);
-  assert.doesNotMatch(page.body, /Aceitar e liberar|Li e aceito|Orbital Pagamentos|Salvar rascunho|A quem tecnologia se reporta/);
+  assert.match(page.body, /A quem tecnologia se reporta/);
+  assert.doesNotMatch(page.body, /Aceitar e liberar|Li e aceito|Orbital Pagamentos|Salvar rascunho/);
   await app.close();
 });
 
@@ -37,7 +38,7 @@ test('o painel liga os quatro passos, a amostra do lote e o termo sem aceite gra
   const created = await app.inject({
     method: 'POST',
     url: '/projects',
-    payload: { name: 'Cooperativa Norte', hierarchy: 'Cooperativa/Conta', reason: 'Motivo de fixture para o diagnóstico.' , technologySize: '51-200', regulatedSector: 'yes', organizationStage: 'digital'},
+    payload: { name: 'Cooperativa Norte', hierarchy: 'Cooperativa/Conta', reason: 'Motivo de fixture para o diagnóstico.' , technologySize: '51-200', regulatedSector: 'yes', organizationStage: 'digital', reportingLine: 'cfo', quoteAuthor: 'Direção de engenharia', regulatedRule: 'Regra do setor' },
   });
   const manageUrl = created.headers.location!;
   const added = await app.inject({

@@ -10,7 +10,7 @@ import { projectHistoryPage } from '../src/modules/inference/domain/diagnostic-r
 test('schema 27 cria index_readings com context_json', () => {
   const db = createDatabase(':memory:');
   const row = db.prepare("SELECT MAX(version) version FROM schema_migrations").get() as { version: number };
-  assert.equal(row.version, 30);
+  assert.equal(row.version, 31);
   const table = db.prepare("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'index_readings'").get();
   assert.ok(table);
   const columns = [...db.prepare('PRAGMA table_info(index_readings)').all()] as Array<{ name: string }>;
@@ -137,5 +137,5 @@ test('a captura grava o alvo só quando a publicação o inclui', () => {
   assert.equal(withTarget.target, 62);
   assert.equal(rows[0]!.context_json.includes('45'), false);
   assert.equal(rows[1]!.context_json.includes('Orbital'), false);
-  assert.equal((db.prepare('SELECT MAX(version) version FROM schema_migrations').get() as { version: number }).version, 30);
+  assert.equal((db.prepare('SELECT MAX(version) version FROM schema_migrations').get() as { version: number }).version, 31);
 });

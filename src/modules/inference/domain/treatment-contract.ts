@@ -1,6 +1,9 @@
 export type CynefinDomain = 'clear' | 'complicated' | 'complex' | 'chaotic';
 export type EvidenceGrade = 'A' | 'B' | 'C' | 'D';
 
+/** Teto de condutas ativas ao mesmo tempo, por autoridade. */
+export const ACTIVE_CONDUCT_CAP = 3;
+
 /** Modalidade de aprendizado da conduta (23 §5). */
 export type LearningMode =
   | 'course'
@@ -86,6 +89,18 @@ const cynefinVerb: Record<CynefinDomain, string> = {
 
 export function cynefinLine(domain: CynefinDomain): string {
   return `${cynefinLabel[domain]} — ${cynefinVerb[domain]}`;
+}
+
+const cynefinPractice: Record<CynefinDomain, string> = {
+  clear: 'aplicar',
+  complicated: 'pedir análise de especialista',
+  complex: 'sondar, observar, ajustar',
+  chaotic: 'agir primeiro para estabilizar',
+};
+
+/** Verbo da ficha. O plano continua com a legenda curta de cynefinLine. */
+export function cynefinPracticeLine(domain: CynefinDomain): string {
+  return `${cynefinLabel[domain]} — ${cynefinPractice[domain]}`;
 }
 
 export const cynefinReading: Record<CynefinDomain, string> = {

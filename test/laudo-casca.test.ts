@@ -243,7 +243,7 @@ test('Footer do laudo tem duas colunas Sobre estimativas | Aviso de uso', () => 
   assert.match(footer, /Sobre estas estimativas/);
   assert.match(footer, /Aviso de uso/);
   assert.match(footer, /12 pessoas em 2 unidades|Amostra desta leitura/);
-  assert.doesNotMatch(footer, /Instrumento v21\s*·\s*modelo m2/);
+  assert.match(footer, /Instrumento v21 · modelo m2/);
   assert.doesNotMatch(footer, /Orbital/);
 });
 

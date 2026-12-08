@@ -48,7 +48,7 @@ test('criar projeto e painel servem o chrome administrativo', async () => {
   const created = await app.inject({
     method: 'POST',
     url: '/projects',
-    payload: { name: 'Orbital', hierarchy: 'Empresa/Time A', reason: 'Motivo de fixture para o diagnóstico.' , technologySize: '51-200', regulatedSector: 'yes', organizationStage: 'digital'},
+    payload: { name: 'Orbital', hierarchy: 'Empresa/Time A', reason: 'Motivo de fixture para o diagnóstico.' , technologySize: '51-200', regulatedSector: 'yes', organizationStage: 'digital', reportingLine: 'cfo', quoteAuthor: 'Direção de engenharia', regulatedRule: 'Regra do setor' },
   });
   const manageUrl = created.headers.location!;
   const manage = await app.inject({ method: 'GET', url: manageUrl });

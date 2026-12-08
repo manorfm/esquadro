@@ -215,6 +215,7 @@ test('assert 9: modo escada renderiza frontier-legend e anti Orbital/13%/24%', (
   assert.match(html, /dominado/i);
   assert.match(html, /na fronteira/i);
   assert.match(html, /bloqueado/i);
+  assert.match(html, /aresta que bloqueia/);
   assert.equal(html.includes('Orbital'), false);
   assert.equal(html.includes('13%'), false);
   assert.equal(html.includes('24%'), false);

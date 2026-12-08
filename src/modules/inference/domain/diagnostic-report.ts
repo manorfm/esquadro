@@ -1,3 +1,4 @@
+import { GRAPH_VERSION } from '../../catalog/assessment-graph.js';
 import { capabilityPillarIds, pillarIdForLeaf } from './capability-taxonomy.js';
 import { findAreaPath, type OrganizationalAreaMap } from './organizational-areas.js';
 import type { OutcomeFinding, ReportOutcome } from './report-outcome.js';
@@ -207,10 +208,15 @@ export function projectDiagnosticLaudo(input: {
     exams: [],
     footer: {
       sample: sampleLine(input.sample),
-      instrument: input.instrument ?? `Instrumento vigente · modelo ${model}`,
+      instrument: input.instrument ?? instrumentChrome(model),
       calibration: input.calibration ?? 'Estimativas provisórias até a calibração com piloto.',
     },
   };
+}
+
+export function instrumentChrome(model: 'm1' | 'm2', graphVersion = GRAPH_VERSION): string {
+  const version = /v\d+/.exec(graphVersion)?.[0] ?? graphVersion;
+  return `Instrumento ${version} · modelo ${model}`;
 }
 
 function measurementModelLabel(instrument?: string): 'm1' | 'm2' {

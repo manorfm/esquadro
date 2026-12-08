@@ -427,13 +427,15 @@ inconclusivo quando qualquer divergência elegível impede uma leitura única do
 
 Na interface gerencial, o relatório global é um laudo. A first screen
 mostra, nesta ordem: motivo da avaliação (citação do `assessment_reason`
-persistido na abertura do projeto, com autor genérico «Na abertura do
-projeto», ou a lacuna se a coluna estiver null ou vazia), leitura geral (frase de
+persistido na abertura do projeto; autor «{quote_author}, na abertura do
+projeto» quando o autor foi gravado, ou «Na abertura do projeto» se a coluna
+estiver null; lacuna se o motivo estiver null ou vazio), leitura geral (frase de
 mecanismo; índice com faixa e cobertura quando há publicação, ou a lacuna
 enquanto o modelo vigente não publica; maturidade técnica, maturidade
 organizacional e alvo de contexto só com a faixa que a publicação incluiu,
-e lacuna no recorte ausente; porte, regulação e estágio da organização
-vêm dos enums persistidos na abertura — prosa via
+e lacuna no recorte ausente; porte, regulação, estágio, linha de reporte,
+regra do setor e quantidade de times
+vêm do que foi persistido na abertura — prosa via
 `laudoContextFromOrgProfile`, sem inventar gaps nem ligar a prontidão/alvo),
 até três achados em cartão (caminho, frase, áreas, sustentação e
 ficha), divergências com os dois lados sem declarar quem está certo,

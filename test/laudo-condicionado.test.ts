@@ -274,6 +274,7 @@ test('Prognóstico sempre renderiza Sem tratamento | Com tratamento; números/ga
   const publishedSection = prognosisSection(published);
   assert.match(publishedSection, /Sem tratamento/);
   assert.match(publishedSection, /Com tratamento/);
+  assert.match(publishedSection, /Tecnologia em 6 meses/);
   assert.match(publishedSection, /41%/);
   assert.match(publishedSection, /58%/);
   assert.match(publishedSection, /class="[^"]*report-gauge[^"]*"/);

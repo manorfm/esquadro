@@ -8,8 +8,12 @@
   `AssessmentReason` (motivo persistido em `assessment_reason`), que alimenta a
   citação do laudo ou a lacuna se a coluna estiver null/vazia, e os enums
   `TechnologySize`, `RegulatedSector` e `OrganizationStage` (colunas
-  `technology_size`, `regulated_sector`, `organization_stage`), que alimentam o
-  contexto do laudo via `laudoContextFromOrgProfile` sem ligar a prontidão ou alvo.
+  `technology_size`, `regulated_sector`, `organization_stage`), mais
+  `ReportingLine`, `QuoteAuthor` e `RegulatedRule` (colunas `reporting_line`,
+  `quote_author`, `regulated_rule`). Alimentam o contexto e a citação do laudo
+  via `laudoContextFromOrgProfile` e `laudoComplaintFromAssessmentReason`, sem
+  ligar a prontidão ou alvo. A regra do setor só é gravada quando o setor é
+  regulado.
 - **OrganizationUnit:** nó configurável de uma hierarquia, com tipo e nome locais;
   pode representar organização, tribo, cluster, time, squad ou outra estrutura.
 - **Capability:** comportamento ou resultado que queremos compreender.

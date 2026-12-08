@@ -49,9 +49,9 @@ export function projectInterviewWelcome(minutes: number): InterviewWelcome {
   return {
     title: 'Como o trabalho acontece de verdade por aqui',
     purpose: 'Este questionário ajuda a entender como a área de tecnologia funciona no dia a dia. O resultado descreve o sistema de trabalho, não pessoas.',
-    cases: 'Em vez de opiniões gerais, vamos pedir que você pense em casos reais e recentes.',
+    cases: 'Em vez de opiniões gerais, vamos pedir que você pense em casos reais e recentes: o último deploy, o último incidente, a última meta não atingida.',
     anonymity: 'Suas respostas são anônimas. Ninguém da sua empresa vê o que você escreveu. Resultados só aparecem com 5 ou mais pessoas.',
-    pause: 'Você pode pausar e voltar pelo mesmo link.',
+    pause: 'Você pode pausar e voltar pelo mesmo link, no celular ou no computador.',
     duration: `Cerca de ${safe} ${unit}.`,
     start: 'Começar',
   };

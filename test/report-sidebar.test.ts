@@ -30,6 +30,7 @@ test('menu do relatório repete só os itens do protótipo, com a ficha na terce
   assert.match(nav, /href="\/projects\/orbital\/manage\/secret\/capabilities\/continuous-integration"/);
   assert.doesNotMatch(nav, /\/nodes\//);
   assert.match(nav, /<a aria-current="page" href="\/projects\/orbital\/manage\/secret">Laudo<\/a>/);
+  assert.match(html, /Instrumento v21 · modelo m2/);
 });
 
 test('ficha aberta marca o item da ficha e o walkthrough de outra área não marca Operação', () => {

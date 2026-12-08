@@ -15,8 +15,21 @@ export class ProjectService {
     technologySize: string,
     regulatedSector: string,
     organizationStage: string,
+    reportingLine?: string,
+    quoteAuthor?: string,
+    regulatedRule?: string,
   ): { publicId: string; adminSecret: string } {
-    const draft = ProjectDraft.create(name, hierarchy, reason, technologySize, regulatedSector, organizationStage);
+    const draft = ProjectDraft.create(
+      name,
+      hierarchy,
+      reason,
+      technologySize,
+      regulatedSector,
+      organizationStage,
+      reportingLine,
+      quoteAuthor,
+      regulatedRule,
+    );
     const projectId = id();
     const publicId = secret().slice(0, 12);
     const adminSecret = secret();
@@ -25,8 +38,9 @@ export class ProjectService {
       this.db.prepare(
         `INSERT INTO projects (
           id, public_id, name, admin_secret_hash, assessment_reason,
-          technology_size, regulated_sector, organization_stage, created_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          technology_size, regulated_sector, organization_stage,
+          reporting_line, quote_author, regulated_rule, created_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       ).run(
         projectId,
         publicId,
@@ -36,6 +50,9 @@ export class ProjectService {
         draft.technologySize.id,
         draft.regulatedSector.id,
         draft.organizationStage.id,
+        draft.reportingLine?.id ?? null,
+        draft.quoteAuthor?.value ?? null,
+        draft.regulatedRule?.value ?? null,
         now,
       );
 
@@ -90,6 +107,27 @@ export class ProjectService {
       | { organization_stage: string | null }
       | undefined;
     return row?.organization_stage ?? null;
+  }
+
+  reportingLine(projectId: string): string | null {
+    const row = this.db.prepare('SELECT reporting_line FROM projects WHERE id = ?').get(projectId) as
+      | { reporting_line: string | null }
+      | undefined;
+    return row?.reporting_line ?? null;
+  }
+
+  quoteAuthor(projectId: string): string | null {
+    const row = this.db.prepare('SELECT quote_author FROM projects WHERE id = ?').get(projectId) as
+      | { quote_author: string | null }
+      | undefined;
+    return row?.quote_author ?? null;
+  }
+
+  regulatedRule(projectId: string): string | null {
+    const row = this.db.prepare('SELECT regulated_rule FROM projects WHERE id = ?').get(projectId) as
+      | { regulated_rule: string | null }
+      | undefined;
+    return row?.regulated_rule ?? null;
   }
 
   measurementModel(projectId: string): 'm1' | 'm2' {

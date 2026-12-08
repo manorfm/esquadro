@@ -14,7 +14,11 @@ test('a abertura publica anonimato, tempo e pausa sem o caso de exemplo', () => 
   const welcome = projectInterviewWelcome(18);
   assert.match(welcome.anonymity, /anônimas/);
   assert.match(welcome.anonymity, /5 ou mais/);
+  assert.match(welcome.cases, /último deploy/);
+  assert.match(welcome.cases, /último incidente/);
+  assert.match(welcome.cases, /última meta não atingida/);
   assert.match(welcome.pause, /pausar e voltar/);
+  assert.match(welcome.pause, /celular ou no computador/);
   assert.equal(welcome.duration, 'Cerca de 18 minutos.');
   assert.equal(welcome.start, 'Começar');
   const html = renderInterviewWelcome({ ...welcome, action: '/respond/token/intro' });

@@ -8,9 +8,9 @@ import {
   projectReportedReadings,
 } from '../src/modules/inference/domain/ficha-node.js';
 import {
-  cynefinLine,
   evidenceGradeReading,
   learningModeReading,
+  cynefinPracticeLine,
   type CynefinDomain,
   type EvidenceGrade,
   type LearningMode,
@@ -141,7 +141,7 @@ test('O que fazer publicado com meta vira ficha-experiment com kicker e três ca
   assert.match(section, /Menor experimento/);
   assert.match(section, /Encurte um lote\./);
   assert.match(section, /Cynefin/);
-  assert.match(section, new RegExp(cynefinLine('complex').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  assert.match(section, new RegExp(cynefinPracticeLine('complex').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   assert.match(section, /Grau de evidência/);
   assert.match(section, /\bB\b/);
   assert.match(section, /Forma de aprendizado/);

@@ -1,9 +1,9 @@
 import { escapeHtml } from '../../shared/html.js';
 import { CapabilityTaxonomy } from '../inference/domain/capability-taxonomy.js';
 import { uniqueFindingsByPattern, type OutcomeFinding } from '../inference/domain/report-outcome.js';
-import type { DiagnosticLaudo, AudienceReading } from '../inference/domain/diagnostic-report.js';
+import { instrumentChrome, type DiagnosticLaudo, type AudienceReading } from '../inference/domain/diagnostic-report.js';
 import type { EvidenceGrade, TreatmentConduct } from '../inference/domain/treatment-contract.js';
-import { cynefinLine, evidenceGradeReading, learningModeReading, projectTreatmentMatrix } from '../inference/domain/treatment-contract.js';
+import { ACTIVE_CONDUCT_CAP, cynefinLine, cynefinPracticeLine, evidenceGradeReading, learningModeReading, projectTreatmentMatrix } from '../inference/domain/treatment-contract.js';
 import type { PulseCatalogItem } from '../catalog/item-catalog.js';
 import type { FichaAction, FichaClose, FichaLine, FichaRelations, HowItIs, NodeDefinition, PreservePublication, ReportedReadings, StageReading } from '../inference/domain/ficha-node.js';
 import { mapCopy, type EngineeringDomains, type MapLegend, type MapOverview, type MapRadarPanel, type MapRadars, type PerspectiveMatrix, type StructureMatrix } from '../inference/domain/map-matrix.js';
@@ -47,6 +47,7 @@ export function renderReportShell(input: {
   base: string;
   projectName: string;
   body: string;
+  instrument?: string;
   ficha?: ReportFicha;
   areaId?: string;
 }): string {
@@ -61,7 +62,7 @@ export function renderReportShell(input: {
     <aside class="report-sidebar">
       <div class="report-brand"><strong>Anamnese de Tecnologia</strong><span>${escapeHtml(input.projectName)}</span></div>
       <nav aria-label="Relatório">${links}</nav>
-      <p class="report-sidebar-note">Instrumento vigente<br>Estimativas provisórias</p>
+      <p class="report-sidebar-note">${escapeHtml(input.instrument ?? instrumentChrome('m2'))}<br>Estimativas provisórias</p>
       <button type="button" class="report-theme" data-report-theme>Tema escuro</button>
     </aside>
     <div class="report-main">${input.body}</div>
@@ -218,7 +219,7 @@ function renderPrognosisSide(label: string, body: string): string {
 
 function renderPublishedPrognosisSide(side: { index: number; band: [number, number]; coverage: number; target?: number }): string {
   const target = side.target !== undefined ? ` · alvo ${side.target}%` : '';
-  return `${renderGauge(side.index, side.band)}<p class="report-prognosis-index">${side.index}%</p><p>faixa ${side.band[0]}–${side.band[1]}% · cobertura ${Math.round(side.coverage * 100)}%${target}</p>`;
+  return `${renderGauge(side.index, side.band)}<p class="report-prognosis-horizon">Tecnologia em 6 meses</p><p class="report-prognosis-index">${side.index}%</p><p>faixa ${side.band[0]}–${side.band[1]}% · cobertura ${Math.round(side.coverage * 100)}%${target}</p>`;
 }
 
 function renderPrognosis(prognosis: DiagnosticLaudo['prognosis']): string {
@@ -258,7 +259,7 @@ function renderConductNotes(item: TreatmentConduct): string {
 }
 
 function renderConductGrid(items: TreatmentConduct[]): string {
-  const header = '<p>Experimento</p><p>Dono</p><p>Critério</p>';
+  const header = '<p>Experimento</p><p>Dono provável</p><p>Critério de sucesso</p>';
   const rows = items.map((item) => (
     `<p class="report-conduct-action">${escapeHtml(item.action)}</p><p>Dono provável: ${escapeHtml(item.owner)}</p><p>Critério de sucesso: ${escapeHtml(item.success)}</p>`
   )).join('');
@@ -504,7 +505,7 @@ function renderFichaLine(line: FichaLine): string {
 function renderFichaAction(action: FichaAction): string {
   if (!action.published) return renderFichaLine(action);
   const meta = [
-    action.cynefin ? `<p><strong>Cynefin.</strong> ${escapeHtml(cynefinLine(action.cynefin))}</p>` : '',
+    action.cynefin ? `<p><strong>Cynefin.</strong> ${escapeHtml(cynefinPracticeLine(action.cynefin))}</p>` : '',
     action.evidenceGrade ? `<p><strong>Grau de evidência.</strong> ${escapeHtml(action.evidenceGrade)}</p>` : '',
     action.learningMode ? `<p><strong>Forma de aprendizado.</strong> ${escapeHtml(learningModeReading[action.learningMode])}</p>` : '',
   ].join('');
@@ -662,7 +663,7 @@ function renderTreatmentMatrix(matrix: ReturnType<typeof projectTreatmentMatrix>
       const nowStyle = now ? ' style="background:var(--accent-soft)"' : '';
       return `<div data-horizon="${horizon}" class="treatment-matrix-cell${nowClass}"${nowStyle}>${body}</div>`;
     }).join('');
-    return `<div class="treatment-matrix-row" data-authority="${row.authority}"><div class="treatment-matrix-authority"><p class="treatment-matrix-label">${escapeHtml(row.label)}</p><p class="treatment-matrix-subtitle">${escapeHtml(row.subtitle)}</p><p class="treatment-matrix-active"><strong>Ativas: ${row.activeCount} de ${row.totalCount}</strong>${renderAuthorityBars(row.activeCount, row.totalCount)}</p></div>${cells}</div>`;
+      return `<div class="treatment-matrix-row" data-authority="${row.authority}"><div class="treatment-matrix-authority"><p class="treatment-matrix-label">${escapeHtml(row.label)}</p><p class="treatment-matrix-subtitle">${escapeHtml(row.subtitle)}</p><p class="treatment-matrix-active"><strong>Ativas: ${row.activeCount} de ${ACTIVE_CONDUCT_CAP}</strong>${renderAuthorityBars(row.activeCount, ACTIVE_CONDUCT_CAP)}</p></div>${cells}</div>`;
   }).join('');
   return `<div class="treatment-matrix"><div class="treatment-matrix-head"><div class="treatment-matrix-corner"></div>${headers}</div>${rows}</div>`;
 }
@@ -678,7 +679,7 @@ export function renderAudiencePage(readings: AudienceReading[]): string {
     ? readings.map((reading) => `<section class="report-block"><h2>${escapeHtml(reading.title)}</h2><div>
         <p class="${reading.pathPublished ? 'report-kicker' : 'report-gap'}">${escapeHtml(reading.path)}</p>
         <p>${escapeHtml(reading.fact)}</p>
-        <div class="audience-decision-grid">${column('Versão para a direção', 'Para quem autoriza.', reading.direction)}${column('Versão para o time', 'Para quem executa no recorte.', reading.team)}</div>
+        <div class="audience-decision-grid">${column('Versão para a direção', 'Para quem autoriza. Leitura de 3 minutos.', reading.direction)}${column('Versão para o time', 'Para quem executa no recorte.', reading.team)}</div>
         <div class="audience-roles"><h3>A quem recorrer</h3><p class="${reading.rolesPublished ? '' : 'report-gap'}">${escapeHtml(reading.roles)}</p></div>
       </div></section>`).join('')
     : '<p class="report-gap">Nenhum achado publicado para reescrever por público.</p>';
@@ -849,7 +850,7 @@ export function renderFrontierPage(input: FrontierBrief & { readinessHref?: stri
   const unplaced = ladder.unplaced.length
     ? `<section class="frontier-unplaced report-block"><h2>Sem marca de sofisticação</h2><ul>${ladder.unplaced.map((item) => `<li>${escapeHtml(item.label)}</li>`).join('')}</ul></section>`
     : '';
-  const legend = `<div class="frontier-legend" aria-label="Legenda"><span class="frontier-legend-item"><span class="frontier-legend-swatch frontier-legend-mastered" aria-hidden="true"></span>dominado</span><span class="frontier-legend-item"><span class="frontier-legend-swatch frontier-legend-learnable" aria-hidden="true"></span>na fronteira: pode aprender agora</span><span class="frontier-legend-item"><span class="frontier-legend-swatch frontier-legend-blocked" aria-hidden="true"></span>bloqueado</span></div>`;
+  const legend = `<div class="frontier-legend" aria-label="Legenda"><span class="frontier-legend-item"><span class="frontier-legend-swatch frontier-legend-mastered" aria-hidden="true"></span>dominado</span><span class="frontier-legend-item"><span class="frontier-legend-swatch frontier-legend-learnable" aria-hidden="true"></span>na fronteira: pode aprender agora</span><span class="frontier-legend-item"><span class="frontier-legend-swatch frontier-legend-blocked" aria-hidden="true"></span>bloqueado</span><span class="frontier-legend-item"><span class="frontier-legend-edge" aria-hidden="true"></span>aresta que bloqueia</span></div>`;
   const parallelCard = parallelLines
     || '<p class="report-gap">Nenhuma condição humana publicada neste grafo.</p>';
   const startGrid = `<section class="frontier-start-grid"><article class="frontier-start-card"><p class="frontier-start-kicker">Comece por</p>${start}</article><article class="frontier-start-card"><p class="frontier-start-kicker">Em paralelo</p>${parallelCard}</article><aside class="frontier-start-card"><p class="frontier-start-kicker">Ainda não</p><p>${escapeHtml(input.advancedAside)}</p><p><a href="${escapeHtml(href)}">Ver prontidão →</a></p></aside></section>`;

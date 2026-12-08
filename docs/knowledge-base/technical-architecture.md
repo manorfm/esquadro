@@ -37,11 +37,14 @@ TypeScript estrito também rejeita símbolos e parâmetros não usados. Mudança
 comportamento seguem ciclos red/green/blue com testes de domínio, integração e HTTP.
 
 O estágio atual não preserva bancos anteriores. Um banco vazio recebe diretamente
-o único schema vigente, registrado como versão 29; mudanças incompatíveis exigem
+o único schema vigente, registrado como versão 31; mudanças incompatíveis exigem
 recriação explícita da base. Projetos carregam `assessment_reason` anulável (texto
 do motivo na abertura; null ou vazio alimenta a lacuna do laudo),
 `technology_size`, `regulated_sector` e `organization_stage` anuláveis com CHECK
 (criação exige os três; null no legado mantém a prosa genérica do contexto),
+`reporting_line` (`ceo`, `cfo`, `coo` ou `other`), `quote_author` e
+`regulated_rule` anuláveis (o formulário exige linha e autor; a regra só quando
+o setor é regulado; omissão no serviço deixa null),
 `measurement_model` (`m1` ou
 `m2`, padrão `m2`) e `free_text_enabled` (padrão desligado). Opções carregam
 `observation_kind` (`practice`,
@@ -144,10 +147,16 @@ O HTML renderizado no servidor segue divulgação progressiva. A first screen
 geral com frase de mecanismo (`.report-mechanism`), até três achados em
 grade de três colunas (`.report-findings`), divergências nos dois lados,
 restrição principal em cartão `.report-constraint` (métrica lateral só se
-o laudo trouxer), conduta 0–30 dias em grade Experimento|Dono|Critério,
-prognóstico em dois cartões (Sem tratamento | Com tratamento) com gap ou
-números/gauge só quando publicados, lacunas e exames em duas colunas, e
-rodapé em duas colunas (estimativas | aviso de uso). Seções 1–8 no trilho;
+o laudo trouxer), conduta 0–30 dias em grade Experimento|Dono provável|Critério de sucesso,
+prognóstico em dois cartões (Sem tratamento | Com tratamento), cada lado publicado
+como tecnologia em 6 meses, com gap ou números/gauge só quando publicados,
+lacunas e exames em duas colunas, e rodapé em duas colunas (estimativas | aviso de uso).
+O chrome do relatório nomeia o instrumento e o modelo da leitura (`Instrumento v21 · modelo m2`
+quando o grafo vigente é o piloto v21 e o modelo é m2). A coluna de quem autoriza
+declara leitura de 3 minutos. A legenda da fronteira inclui a aresta que bloqueia.
+A abertura da entrevista nomeia o último deploy, o último incidente e a última meta
+não atingida, e diz que a pausa vale no celular ou no computador. O contador do plano
+é ativas de 3, o teto por autoridade. Na ficha, o domínio complexo lê sondar, observar, ajustar. Seções 1–8 no trilho;
 note de aviso com borda ink e amostra no hero. Índice/faixa publicados
 desenham `.report-gauge` (trilho, banda accent-soft, marcador); sem
 publicação o mesmo encaixe fica em lacuna. Divergência desenha barra +
@@ -335,12 +344,14 @@ e o texto do lembrete; o produto não envia a mensagem nem grava envio.
 O termo traz as cinco cláusulas no nome da organização e diz que o aceite
 formal ainda não é gravado. O motivo da avaliação é obrigatório na criação do
 projeto (`AssessmentReason` / coluna `assessment_reason`) e alimenta a citação
-do laudo com autor genérico «Na abertura do projeto»; null ou vazio na coluna
-mantém a lacuna. Porte, regulação e estágio da organização
+do laudo. Com `quote_author`, o autor é «{quem}, na abertura do projeto»; sem
+autor, permanece «Na abertura do projeto»; null ou vazio no motivo mantém a
+lacuna. Porte, regulação e estágio da organização
 (`TechnologySize` / `RegulatedSector` / `OrganizationStage`) são obrigatórios na
 criação, persistem nas colunas com CHECK e alimentam o `context` do laudo via
-`laudoContextFromOrgProfile` (nome + labels); não alteram prontidão, alvo nem
-índice. Acesso,
+`laudoContextFromOrgProfile` (nome, porte, contexto do estágio, linha de reporte
+quando houver, setor ou a regra gravada, e a quantidade de times folha). Não
+alteram prontidão, alvo nem índice. Acesso,
 showcase e erros usam o mesmo sistema visual. Radar não é a leitura principal.
 A página da disciplina começa por uma linha do recorte (o que não
 é); depois vêm a dor daquele nível, o efeito que ela gera acima,

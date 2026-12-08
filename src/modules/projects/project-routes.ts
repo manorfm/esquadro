@@ -29,7 +29,7 @@ import { problemsForNode, projectProblemTree, type HierarchicalBranch, type Hier
 import { type InterviewProblem, type InterviewSolution } from '../inference/domain/interview-report.js';
 import { projectAreaChapter } from '../inference/domain/area-chapter.js';
 import { projectAreaWalkthrough } from '../inference/domain/area-walkthrough.js';
-import { evidenceGradeGap, leavesForReadinessPage, projectAudienceReadings, projectCatalogReadiness, projectDiagnosticLaudo, projectReadinessSteps, projectTreatmentPlan } from '../inference/domain/diagnostic-report.js';
+import { evidenceGradeGap, instrumentChrome, leavesForReadinessPage, projectAudienceReadings, projectCatalogReadiness, projectDiagnosticLaudo, projectReadinessSteps, projectTreatmentPlan } from '../inference/domain/diagnostic-report.js';
 import { enablementCatalog, evaluateEnablementEdges, frontierLeaves, projectFrontierBrief } from '../inference/domain/learning-frontier.js';
 import { disciplineColumns, projectEngineeringDomains, projectMapLegend, projectMapOverview, projectMapRadars, projectPerspectiveMatrix, projectStructureMatrix } from '../inference/domain/map-matrix.js';
 import type { LeafEvidence } from '../inference/domain/advanced-readiness.js';
@@ -119,7 +119,8 @@ const projectForm = () => layout('Novo projeto', renderAdminShell({
   body: `<div class="admin-panel" id="projeto">
     <form class="admin-form" method="post" action="/projects">
       <div><label for="name">Nome do projeto</label><input id="name" name="name" required maxlength="100" placeholder="Nome usado no dia a dia"></div>
-      <div><label for="reason">Motivo da avaliação</label><textarea id="reason" name="reason" required maxlength="1000" rows="3" placeholder="O que motivou este diagnóstico?"></textarea></div>
+      <div><label for="reason">Motivo da avaliação</label><textarea id="reason" name="reason" required maxlength="1000" rows="3" placeholder="O que motivou este diagnóstico?"></textarea><p class="muted">Nas palavras de quem contrata. Aparece como citação na primeira página do laudo.</p></div>
+      <div><label for="quoteAuthor">Autor da citação</label><input id="quoteAuthor" name="quoteAuthor" required maxlength="80" placeholder="Cargo ou nome de quem contrata"></div>
       <fieldset>
         <legend>Porte da área de tecnologia</legend>
         <label class="choice"><input type="radio" name="technologySize" value="up-to-50" required> Até 50 pessoas</label>
@@ -127,11 +128,23 @@ const projectForm = () => layout('Novo projeto', renderAdminShell({
         <label class="choice"><input type="radio" name="technologySize" value="201-1000" required> 201 a 1.000</label>
         <label class="choice"><input type="radio" name="technologySize" value="over-1000" required> Mais de 1.000</label>
       </fieldset>
+      <div>
+        <label for="reportingLine">A quem tecnologia se reporta</label>
+        <select id="reportingLine" name="reportingLine" required>
+          <option value="">Escolha</option>
+          <option value="ceo">CEO</option>
+          <option value="cfo">CFO</option>
+          <option value="coo">COO</option>
+          <option value="other">Outro</option>
+        </select>
+        <p class="muted">Ajuda a interpretar achados de direção e investimento.</p>
+      </div>
       <fieldset>
         <legend>Setor regulado</legend>
         <label class="choice"><input type="radio" name="regulatedSector" value="yes" required> Sim</label>
         <label class="choice"><input type="radio" name="regulatedSector" value="no" required> Não</label>
       </fieldset>
+      <div><label for="regulatedRule">Qual regra vale neste setor</label><textarea id="regulatedRule" name="regulatedRule" maxlength="500" rows="2" placeholder="Só quando o setor é regulado"></textarea><p class="muted">Em setor regulado, o laudo separa restrição legal de restrição interna.</p></div>
       <fieldset>
         <legend>Estágio da organização</legend>
         <label class="choice"><input type="radio" name="organizationStage" value="traditional" required> Tradicional</label>
@@ -200,6 +213,9 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
       technologySize?: string;
       regulatedSector?: string;
       organizationStage?: string;
+      reportingLine?: string;
+      quoteAuthor?: string;
+      regulatedRule?: string;
     };
     const created = projects.create(
       body.name ?? '',
@@ -208,6 +224,9 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
       body.technologySize ?? '',
       body.regulatedSector ?? '',
       body.organizationStage ?? '',
+      body.reportingLine ?? '',
+      body.quoteAuthor ?? '',
+      body.regulatedRule ?? '',
     );
     return reply.redirect(`/projects/${created.publicId}/manage/${created.adminSecret}`);
   });
@@ -261,12 +280,19 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
       phases: inference.projectSophisticationByLeaf(projectId),
       practicePhases: inference.projectAdvancedPracticePhases(projectId),
     });
-    const complaint = laudoComplaintFromAssessmentReason(projects.assessmentReason(projectId));
+    const complaint = laudoComplaintFromAssessmentReason(
+      projects.assessmentReason(projectId),
+      projects.quoteAuthor(projectId),
+    );
+    const teamCount = projects.listUnits(projectId).filter((unit) => unit.isLeaf).length;
     const context = laudoContextFromOrgProfile({
       projectName: String(auth.project.name),
       technologySize: projects.technologySize(projectId),
       regulatedSector: projects.regulatedSector(projectId),
       organizationStage: projects.organizationStage(projectId),
+      reportingLine: projects.reportingLine(projectId),
+      regulatedRule: projects.regulatedRule(projectId),
+      teamCount,
     });
     const firstScreen = renderFirstScreen({
       outcome: report.outcome,
@@ -289,7 +315,7 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
       context,
       perspectiveGaps: report.perspectiveGaps,
       ...(report.index ? { index: report.index } : {}),
-      instrument: `Instrumento vigente · modelo ${report.measurementModel}`,
+      instrument: instrumentChrome(report.measurementModel),
       leaves: readinessLeaves,
       ...(complaint ? { complaint } : {}),
     });
@@ -426,6 +452,7 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
       page: 'node',
       base: reportBase,
       projectName: String(auth.project.name),
+      instrument: instrumentChrome(report.measurementModel),
       ficha: { label: selected.label, href: `${base}/${selected.id}${scopeQuery}` },
       body: `<nav class="capability-navigation" aria-label="Navegação da capacidade"><a class="back-link" href="${backUrl}">Voltar</a></nav>${card}`,
     })));
@@ -469,6 +496,7 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
       page,
       base,
       projectName: String(auth.project.name),
+      instrument: instrumentChrome(report.measurementModel),
       body,
       ...(ficha ? { ficha } : {}),
       ...(options?.areaId ? { areaId: options.areaId } : {}),
@@ -893,6 +921,7 @@ export function renderFirstScreen(input: {
     page: 'laudo',
     base: reportBase,
     projectName: input.projectName ?? 'Diagnóstico',
+    ...(input.instrument ? { instrument: input.instrument } : {}),
     body: renderLaudo(laudo, { capabilityBase: input.capabilityBase, reportBase }),
     ...(ficha ? { ficha } : {}),
   });

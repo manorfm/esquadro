@@ -542,6 +542,7 @@ export const layout = (title: string, content: string): string => `<!doctype htm
     .frontier-legend-mastered { background:var(--accent) }
     .frontier-legend-learnable { background:var(--surface); border:2.5px solid var(--accent) }
     .frontier-legend-blocked { background:var(--bg); border:1.5px dashed var(--ink3) }
+    .frontier-legend-edge { width:28px; height:0; border-top:2px dashed var(--ochre); flex:none }
     .frontier-start-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px }
     .frontier-start-card { background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:24px; display:flex; flex-direction:column; gap:14px }
     .frontier-start-kicker { font-size:12px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; color:var(--ink3); margin:0 }

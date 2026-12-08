@@ -146,8 +146,7 @@ test('Ativas N de M conta horizon 0-30 por autoridade, não status do portfolio'
     pulse: [],
   });
   assert.match(html, /Ativas:\s*2 de 3/);
-  assert.match(html, /Ativas:\s*0 de 1/);
-  assert.match(html, /Ativas:\s*0 de 0/);
+  assert.match(html, /Ativas:\s*0 de 3/);
 });
 
 test('matriz inclui active ∪ waiting ∪ deferred sem filtrar de novo', () => {
@@ -240,8 +239,8 @@ test('células reusam cartão de conduta; contador Ativas no rótulo da autorida
   });
   const html = renderTreatmentPage({ active: [active], waiting: [waiting], deferred: [], pulse: [] });
   assert.match(html, /class="[^"]*\btreatment-matrix\b/);
-  assert.match(html, /Ativas:\s*1 de 1/);
-  assert.match(html, /Ativas:\s*0 de 1/);
+  assert.match(html, /Ativas:\s*1 de 3/);
+  assert.match(html, /Ativas:\s*0 de 3/);
   const directionNow = matrixCell(html, 'direction', '0-30');
   assert.equal(directionNow.includes('Nomear quem responde pelo serviço'), true);
   assert.equal(directionNow.includes('Direção'), true);

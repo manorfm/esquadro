@@ -49,7 +49,7 @@ responsivo único, não duas artes.
 
 | Tela | Notas |
 | --- | --- |
-| Criar projeto | `Projeto`: nome + motivo + porte / setor / estágio persistidos; input mínimo no form — **sem** «Salvar rascunho» / reporta-a / CTO |
+| Criar projeto | Nome, motivo, autor da citação, porte, linha de reporte, setor e regra persistidos — **sem** «Salvar rascunho» / CTO de mock |
 | Estrutura organizacional | Tribo/Squad/`AdicionarSquad` — produto tem cartões; polimento + rótulos |
 | Convites e participação | Amostra, lote, células de participação — produto tem lote; polimento |
 | Termo de uso | `TermoUsoItem` × cláusulas — aceite formal que trava convites = hipótese de domínio |
@@ -72,8 +72,8 @@ responsivo único, não duas artes.
 1. Laudo · 2. Mapa · 3. Ficha · 4. Prontidão · 5. Fronteira · 6. Plano ·
 7. Área: Operação · 8. Histórico · 9. Visão por público.
 
-Rodapé do protótipo: `Instrumento v21 · modelo m2` **e** `Estimativas
-provisórias`. No produto o rótulo v21/m2 **não entra**. Rotas
+O chrome nomeia o instrumento e o modelo da leitura (`Instrumento v21 · modelo m2`
+quando o grafo é o piloto v21) e `Estimativas provisórias`. Rotas
 `/walkthrough/product|engineering|organization` acessíveis, fora do menu.
 
 ## Auditoria 2026-11-22 — erros de inventário (além do mapa)
@@ -177,8 +177,8 @@ CTO/CFO/Orbital como copy fixa (o mock usa; o produto usa “quem autoriza”).
 - Contexto: labels **Senioridade na profissão** e **Tempo na empresa**
   confirmados no Graph (`Stack2`).
 - Boas-vindas: **Como tratamos os dados** confirmado.
-- Criar projeto: motivo, porte, regulação e estágio persistidos; **sem**
-  «Salvar rascunho» / reporta-a / CTO.
+- Criar projeto: motivo, autor, porte, linha de reporte, regulação e regra
+  persistidos; **sem** «Salvar rascunho» / CTO de mock.
 - Conclusão: **não** exige compromisso de devolução no protótipo atual.
 
 ## Mensagem do protótipo (gramática transversal)
@@ -246,7 +246,7 @@ fieldsets já especificado no Graph.
 - Quatro áreas de volta no menu.
 - React.
 - Calibração / piloto / folhas candidatas.
-- Rótulo “Instrumento v21 · modelo m2” no chrome.
+- Copiar percentuais do mock para o rótulo do instrumento. O nome v21 · m2 entra porque é o grafo e o modelo vigentes.
 - “Compromisso de devolução” na conclusão (não está no protótipo).
 
 ## Menor experimento e sequência
