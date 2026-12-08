@@ -190,6 +190,27 @@ test('sem posterior: gap canônico sem nuvem, colunas, % nem anti-mock', () => {
   assert.doesNotMatch(section, /Integração contínua/);
 });
 
+test('figura dos quatro cantos marca o quadrante publicado e nomeia os outros', () => {
+  const how = projectHowItIs({ phase: 4, appropriation: 1 });
+  assert.equal(how.quadrant.published, true);
+  if (!how.quadrant.published) return;
+  assert.equal(how.quadrant.quadrant, 'tool-without-culture');
+  const section = sectionHtml(renderNodeCard(minimalCard(how)), 'Como está');
+  assert.match(section, /class="[^"]*\bficha-quadrant\b/);
+  assert.match(section, /Sofisticação da ferramenta/);
+  assert.match(section, /Apropriação pelas pessoas/);
+  for (const name of ['Cultura sem ferramenta', 'Prática madura', 'Ausente', 'Ferramenta sem uso']) {
+    assert.match(section, new RegExp(name));
+  }
+  assert.match(section, /data-quadrant="tool-without-culture"[^>]*data-current="true"|data-current="true"[^>]*data-quadrant="tool-without-culture"/);
+  assert.match(section, /O meio existe; o hábito não/);
+  assert.match(section, /Pelo hábito, não por mais ferramenta/);
+  assert.equal([...section.matchAll(/data-current="true"/g)].length, 1);
+  const hidden = sectionHtml(renderNodeCard(minimalCard(projectHowItIs({}))), 'Como está');
+  assert.doesNotMatch(hidden, /ficha-quadrant|Ferramenta sem uso|Prática madura|Cultura sem ferramenta/);
+  assert.doesNotMatch(section, /Orbital|\b13%\b|\b24%/);
+});
+
 test('phase/appropriation não inventam %; quadrante fica só como conduta', () => {
   const how = projectHowItIs({ phase: 1, appropriation: 3 });
   assert.equal(how.stage.published, false);

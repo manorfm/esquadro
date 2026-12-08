@@ -32,6 +32,25 @@ const quadrantReading: Record<SophisticationQuadrant, string> = {
   'culture-without-tool': 'Cultura sem ferramenta — investir no mecanismo',
 };
 
+export type SophisticationCorner = {
+  id: SophisticationQuadrant;
+  name: string;
+  reading: string;
+  starts: string;
+};
+
+/** Ordem da figura: sofisticação alta em cima, apropriação alta à direita. */
+const sophisticationCorners: readonly SophisticationCorner[] = [
+  { id: 'tool-without-culture', name: 'Ferramenta sem uso', reading: 'O meio existe; o hábito não', starts: 'Pelo hábito, não por mais ferramenta' },
+  { id: 'full-maturity', name: 'Prática madura', reading: 'Querem e conseguem', starts: 'Preservar' },
+  { id: 'beginning', name: 'Ausente', reading: 'Nem hábito, nem meio', starts: 'Hábito e meio juntos' },
+  { id: 'culture-without-tool', name: 'Cultura sem ferramenta', reading: 'As pessoas querem; o meio não ajuda', starts: 'Pelo meio: permissão e ferramenta, não por treinamento' },
+];
+
+export function sophisticationCornerFigure(current: SophisticationQuadrant): Array<SophisticationCorner & { current: boolean }> {
+  return sophisticationCorners.map((corner) => ({ ...corner, current: corner.id === current }));
+}
+
 /** Sofisticação alta = F3–F5; apropriação alta = estágio 3–4 (12 §1). */
 export function classifySophisticationQuadrant(input: {
   phase: number;

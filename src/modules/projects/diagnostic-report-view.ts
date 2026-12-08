@@ -10,6 +10,7 @@ import { mapCopy, type EngineeringDomains, type MapLegend, type MapOverview, typ
 import { projectSystemTiles, type FichaCrumb, type OrganizationalAreaMap, type OrganizationalAreaNode } from '../inference/domain/organizational-areas.js';
 import { bottleneckStatus, type ReadinessAssessment } from '../inference/domain/advanced-readiness.js';
 import { namedKeyBehavior, projectFrontierLadder, type FrontierBrief, type FrontierLadderPlace } from '../inference/domain/learning-frontier.js';
+import { sophisticationCornerFigure } from '../inference/domain/sophistication-matrix.js';
 import type { AreaWalkthrough, WalkthroughMilestone } from '../inference/domain/area-walkthrough.js';
 import type { EvolutionReport } from '../inference/domain/evolution-report.js';
 
@@ -541,8 +542,20 @@ function renderReported(readings: ReportedReadings): string {
 const howItIsLegend =
   'Estágio de 0 a 4 (0 Não existe · 1 Esporádico · 2 Repetível · 3 Consistente · 4 Adaptativo). Cada ponto é 1 de 20 cenários igualmente prováveis: quanto mais espalhados, menos certeza.';
 
+function renderQuadrantFigure(how: HowItIs): string {
+  if (!how.quadrant.published) return '';
+  const corners = sophisticationCornerFigure(how.quadrant.quadrant).map((corner) => (
+    `<article class="ficha-quadrant-corner" data-quadrant="${corner.id}" data-current="${corner.current ? 'true' : 'false'}">`
+    + `<p class="ficha-quadrant-name">${escapeHtml(corner.name)}</p>`
+    + `<p>${escapeHtml(corner.reading)}</p>`
+    + `<p>${escapeHtml(corner.starts)}</p>`
+    + `</article>`
+  )).join('');
+  return `<figure class="ficha-quadrant"><figcaption>Sofisticação × apropriação</figcaption><div class="ficha-quadrant-axes"><span>Sofisticação da ferramenta</span><span>Apropriação pelas pessoas</span></div><div class="ficha-quadrant-grid">${corners}</div></figure>`;
+}
+
 function renderHowItIs(how: HowItIs): string {
-  const quadrant = how.quadrant.published ? `<p>${escapeHtml(how.quadrant.conduct)}</p>` : '';
+  const quadrant = how.quadrant.published ? `${renderQuadrantFigure(how)}<p>${escapeHtml(how.quadrant.conduct)}</p>` : '';
   if (!how.stage.published) {
     return `<p class="report-gap">${escapeHtml(how.stage.gap)}</p>${quadrant}`;
   }

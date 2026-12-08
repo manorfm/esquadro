@@ -317,6 +317,14 @@ export const layout = (title: string, content: string): string => `<!doctype htm
     .ficha-relations { list-style:none; margin:0; padding:0; display:grid; gap:12px }
     .ficha-relations li { margin:0; font-family:Newsreader, Georgia, serif; font-size:21px; font-weight:500; line-height:1.35; color:var(--ink) }
     .ficha-perspective-columns { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; padding:20px 24px; background:var(--surface); border:1px solid var(--rule); border-radius:10px }
+    .ficha-quadrant { margin:16px 0 0 }
+    .ficha-quadrant figcaption { font-size:13px; font-weight:700; margin:0 0 8px }
+    .ficha-quadrant-axes { display:flex; justify-content:space-between; gap:12px; font-size:12px; color:var(--ink3); margin:0 0 8px }
+    .ficha-quadrant-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px }
+    .ficha-quadrant-corner { margin:0; padding:12px; border:1px solid var(--rule); border-radius:8px; background:var(--bg) }
+    .ficha-quadrant-corner[data-current="true"] { border:2px solid var(--accent); background:var(--accent-soft) }
+    .ficha-quadrant-name { margin:0 0 4px; font-weight:700; color:var(--ink) }
+    .ficha-quadrant-corner p { margin:0; font-size:13px; color:var(--ink2) }
     .ficha-perspective-column { display:grid; gap:8px; font-size:14px; color:var(--ink2) }
     .ficha-perspective-column p { margin:0 }
     .ficha-perspective-column strong { color:var(--ink) }

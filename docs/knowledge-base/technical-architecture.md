@@ -271,7 +271,10 @@ input traz `target`; sem barras `stage-distribution`; senão a frase
 “ainda não publicamos”; perspectiva e unidade abaixo do limiar não
 ganham série própria; o quadrante sofisticação × apropriação só com as
 duas leituras, e a conduta do quadrante “as pessoas querem; o meio não
-ajuda” começa pelo meio. “O que já funciona”
+ajuda” começa pelo meio. Com o quadrante publicado, a ficha mostra a
+figura dos quatro cantos (Ferramenta sem uso, Prática madura, Ausente,
+Cultura sem ferramenta), com o canto atual marcado; sem as duas leituras
+a figura não aparece. “O que já funciona”
 só entra quando a leitura do laudo é de preservação. O relato da ficha
 (`projectReportedReadings`) publica perspectiva e time com cobertura
 acima do limiar, sem índice percentual, em grade tipada

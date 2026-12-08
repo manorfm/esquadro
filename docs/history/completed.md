@@ -1,5 +1,10 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-08 — Ficha mostra os quatro cantos de sofisticação × apropriação
+
+- A figura nomeia os quatro cantos e marca o quadrante publicado. Sem fase
+  e apropriação, a figura não aparece. Ver [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-08 — Plano liga a conduta que espera ao resultado da origem
 
 - A seta só aparece quando a ação de origem está no plano. As colunas de
