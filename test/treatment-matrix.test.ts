@@ -294,6 +294,60 @@ test('coluna 0-30 tem destaque accent-soft', () => {
   );
 });
 
+test('seta liga a conduta que espera ao resultado da origem publicada', () => {
+  const origin = conduct({
+    action: 'Nomear quem responde pelo serviço',
+    owner: 'Direção',
+    success: 'Cada serviço tem uma pessoa responsável.',
+    authority: 'direction',
+    horizon: '0-30',
+    dependency: 'sem dependência',
+  });
+  const waiting = conduct({
+    action: 'Integrar o trabalho',
+    owner: 'Time',
+    success: 'A espera cai.',
+    authority: 'team',
+    horizon: '1-3',
+    dependency: 'depende de Nomear quem responde pelo serviço',
+  });
+  const orphan = conduct({
+    action: 'Medir sem origem',
+    authority: 'specialist',
+    horizon: '1-3',
+    dependency: 'depende de conduta que não está no plano',
+  });
+  const arrowOf = (treatmentContract as {
+    conductDependencyArrow?: (
+      item: TreatmentConduct,
+      conducts: TreatmentConduct[],
+    ) => { originAction: string; originId: string } | undefined;
+  }).conductDependencyArrow;
+  assert.equal(typeof arrowOf, 'function');
+  assert.equal(arrowOf!(origin, [origin, waiting, orphan]), undefined);
+  assert.deepEqual(arrowOf!(waiting, [origin, waiting, orphan]), {
+    originAction: 'Nomear quem responde pelo serviço',
+    originId: 'treatment-conduct-nomear-quem-responde-pelo-servico',
+  });
+  assert.equal(arrowOf!(orphan, [origin, waiting, orphan]), undefined);
+
+  const html = renderTreatmentPage({ active: [origin], waiting: [waiting, orphan], deferred: [], pulse: [] });
+  const now = matrixCell(html, 'direction', '0-30');
+  const later = matrixCell(html, 'team', '1-3');
+  const missing = matrixCell(html, 'specialist', '1-3');
+  assert.match(now, /id="treatment-conduct-nomear-quem-responde-pelo-servico"/);
+  assert.doesNotMatch(now, /treatment-matrix-arrow/);
+  assert.match(later, /class="[^"]*\btreatment-matrix-arrow\b/);
+  assert.match(later, /class="[^"]*\btreatment-matrix-arrow-mark\b/);
+  assert.match(later, /href="#treatment-conduct-nomear-quem-responde-pelo-servico"/);
+  assert.match(later, /espera o resultado de Nomear quem responde pelo serviço/);
+  assert.doesNotMatch(missing, /treatment-matrix-arrow/);
+  assert.match(html, /1–3 meses[\s\S]{0,220}Começa quando a dependência mostrar resultado/);
+  assert.match(html, /3–12 meses[\s\S]{0,220}Começa quando a dependência mostrar resultado/);
+  assert.doesNotMatch(html, /0–30 dias[^<]{0,80}Começa quando a dependência mostrar resultado/);
+  assert.doesNotMatch(html, /Orbital|\b13%\b|\b24%\b/);
+});
+
 test('cards da matriz usam classe compacta', () => {
   const html = renderTreatmentPage({
     active: [

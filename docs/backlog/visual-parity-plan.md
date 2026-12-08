@@ -138,10 +138,10 @@ setas de dependência, Cynefin em Grid3. Produto:
 `projectTreatmentMatrix` + `.treatment-matrix` / `.treatment-matrix-row`
 / `.treatment-matrix-cell` com cartões compactos
 `.treatment-matrix-card`; coluna 0–30 com “ativas agora”,
-`.treatment-matrix-cell--now` e `accent-soft`; “Ativas: N de M” conta
+`.treatment-matrix-cell--now` e `accent-soft`; “Ativas: N de 3” conta
 horizonte 0–30; sem conduta, lacuna sem matriz nem
-`.treatment-horizons`. Setas de dependência do mock ficam fora deste
-ciclo.
+`.treatment-horizons`. A seta liga a conduta que espera à origem publicada
+e as colunas futuras dizem que começam quando a dependência mostrar resultado.
 
 ### Walkthrough Operação — semi-estrutural
 

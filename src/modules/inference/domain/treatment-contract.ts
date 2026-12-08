@@ -185,6 +185,34 @@ const MATRIX_HORIZON_HEADERS: Record<TreatmentMatrixCellKey, string> = {
 
 const MATRIX_HORIZONS = ['0-30', '1-3', '3-12'] as const;
 
+const DEPENDS_ON_PREFIX = 'depende de ';
+
+/** Colunas 1–3 e 3–12: a conduta espera a origem mostrar resultado. */
+export const LATER_COLUMN_WAIT = 'Começa quando a dependência mostrar resultado.';
+
+export function conductAnchorId(action: string): string {
+  const slug = action
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  return `treatment-conduct-${slug || 'conduta'}`;
+}
+
+export function conductDependencyArrow(
+  item: TreatmentConduct,
+  conducts: readonly TreatmentConduct[],
+): { originAction: string; originId: string } | undefined {
+  const dependency = item.dependency?.trim() ?? '';
+  if (!dependency.startsWith(DEPENDS_ON_PREFIX)) return undefined;
+  const originAction = dependency.slice(DEPENDS_ON_PREFIX.length).trim();
+  if (!originAction) return undefined;
+  const origin = conducts.find((candidate) => candidate !== item && candidate.action === originAction);
+  if (!origin) return undefined;
+  return { originAction: origin.action, originId: conductAnchorId(origin.action) };
+}
+
 /** Agrupa condutas publicadas em linhas de autoridade × colunas de horizonte. */
 export function projectTreatmentMatrix(conducts: TreatmentConduct[]): TreatmentMatrix {
   const rows = MATRIX_AUTHORITIES.map((authority) => {

@@ -1,5 +1,11 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-08 — Plano liga a conduta que espera ao resultado da origem
+
+- A seta só aparece quando a ação de origem está no plano. As colunas de
+  1–3 e 3–12 meses dizem que começam quando a dependência mostrar
+  resultado. Ver [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-08 — Fronteira marca o comportamento-chave com losango
 
 - A prática da escada mostra o comportamento nomeado ao lado de um losango,

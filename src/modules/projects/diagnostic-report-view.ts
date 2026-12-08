@@ -3,7 +3,7 @@ import { CapabilityTaxonomy } from '../inference/domain/capability-taxonomy.js';
 import { uniqueFindingsByPattern, type OutcomeFinding } from '../inference/domain/report-outcome.js';
 import { instrumentChrome, type DiagnosticLaudo, type AudienceReading } from '../inference/domain/diagnostic-report.js';
 import type { EvidenceGrade, TreatmentConduct } from '../inference/domain/treatment-contract.js';
-import { ACTIVE_CONDUCT_CAP, cynefinLine, cynefinPracticeLine, evidenceGradeReading, learningModeReading, projectTreatmentMatrix } from '../inference/domain/treatment-contract.js';
+import { ACTIVE_CONDUCT_CAP, LATER_COLUMN_WAIT, conductAnchorId, conductDependencyArrow, cynefinLine, cynefinPracticeLine, evidenceGradeReading, learningModeReading, projectTreatmentMatrix } from '../inference/domain/treatment-contract.js';
 import type { PulseCatalogItem } from '../catalog/item-catalog.js';
 import type { FichaAction, FichaClose, FichaLine, FichaRelations, HowItIs, NodeDefinition, PreservePublication, ReportedReadings, StageReading } from '../inference/domain/ficha-node.js';
 import { mapCopy, type EngineeringDomains, type MapLegend, type MapOverview, type MapRadarPanel, type MapRadars, type PerspectiveMatrix, type StructureMatrix } from '../inference/domain/map-matrix.js';
@@ -618,9 +618,17 @@ function renderMatrixCardNotes(item: TreatmentConduct): string {
   return `<details class="treatment-matrix-card-notes"><summary>Notas</summary>${parts.join('')}</details>`;
 }
 
-function renderMatrixCard(item: TreatmentConduct, order: number, now: boolean): string {
+function renderMatrixCard(
+  item: TreatmentConduct,
+  order: number,
+  now: boolean,
+  arrow?: { originAction: string; originId: string },
+): string {
   const dependency = item.dependency
     ? `<p class="treatment-matrix-card-depends">${escapeHtml(item.dependency)}</p>`
+    : '';
+  const wait = arrow
+    ? `<a class="treatment-matrix-arrow" href="#${escapeHtml(arrow.originId)}"><span class="treatment-matrix-arrow-mark" aria-hidden="true"></span>espera o resultado de ${escapeHtml(arrow.originAction)}</a>`
     : '';
   const cynefin = item.cynefin
     ? `<span class="treatment-matrix-pill treatment-matrix-pill--cynefin">${escapeHtml(cynefinLine(item.cynefin).split(' — ')[0]!)}</span>`
@@ -632,7 +640,7 @@ function renderMatrixCard(item: TreatmentConduct, order: number, now: boolean): 
     ? `<div class="treatment-matrix-card-pills">${cynefin}${evidence}</div>`
     : '';
   const nowClass = now ? ' treatment-matrix-card--now' : '';
-  return `<article class="treatment-matrix-card${nowClass}"><p class="treatment-matrix-card-order">${order}</p>${dependency}<p class="treatment-matrix-card-action">${escapeHtml(item.action)}</p><p class="treatment-matrix-card-owner">${escapeHtml(item.owner)}</p><p class="treatment-matrix-card-success">${escapeHtml(item.success)}</p>${pills}${renderMatrixCardNotes(item)}</article>`;
+  return `<article id="${escapeHtml(conductAnchorId(item.action))}" class="treatment-matrix-card${nowClass}"><p class="treatment-matrix-card-order">${order}</p>${dependency}${wait}<p class="treatment-matrix-card-action">${escapeHtml(item.action)}</p><p class="treatment-matrix-card-owner">${escapeHtml(item.owner)}</p><p class="treatment-matrix-card-success">${escapeHtml(item.success)}</p>${pills}${renderMatrixCardNotes(item)}</article>`;
 }
 
 function renderAuthorityBars(activeCount: number, totalCount: number): string {
@@ -646,19 +654,23 @@ function renderAuthorityBars(activeCount: number, totalCount: number): string {
 
 function renderTreatmentMatrix(matrix: ReturnType<typeof projectTreatmentMatrix>): string {
   const horizons = ['0-30', '1-3', '3-12'] as const;
+  const published = matrix.rows.flatMap((row) => horizons.flatMap((horizon) => row.cells[horizon]));
   const headers = horizons
     .map((horizon) => {
       const label = horizon === '0-30'
         ? `${matrix.horizonHeaders[horizon]} · ativas agora`
         : matrix.horizonHeaders[horizon];
-      return `<div class="treatment-matrix-header">${escapeHtml(label)}</div>`;
+      const wait = horizon === '0-30'
+        ? ''
+        : `<p class="treatment-matrix-wait">${escapeHtml(LATER_COLUMN_WAIT)}</p>`;
+      return `<div class="treatment-matrix-header">${escapeHtml(label)}${wait}</div>`;
     })
     .join('');
   const rows = matrix.rows.map((row) => {
     const cells = horizons.map((horizon) => {
       const items = row.cells[horizon];
       const now = horizon === '0-30';
-      const body = items.map((item, index) => renderMatrixCard(item, index + 1, now)).join('');
+      const body = items.map((item, index) => renderMatrixCard(item, index + 1, now, conductDependencyArrow(item, published))).join('');
       const nowClass = now ? ' treatment-matrix-cell--now' : ' treatment-matrix-cell--later';
       const nowStyle = now ? ' style="background:var(--accent-soft)"' : '';
       return `<div data-horizon="${horizon}" class="treatment-matrix-cell${nowClass}"${nowStyle}>${body}</div>`;

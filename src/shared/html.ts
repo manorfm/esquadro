@@ -448,6 +448,10 @@ export const layout = (title: string, content: string): string => `<!doctype htm
     .treatment-matrix { display:grid; gap:12px; width:100%; margin-top:28px; padding-top:28px; border-top:1px solid var(--rule) }
     .treatment-matrix-head, .treatment-matrix-row { display:grid; grid-template-columns:minmax(140px,0.9fr) repeat(3,minmax(0,1fr)); gap:12px; align-items:start }
     .treatment-matrix-header { font-family:"IBM Plex Sans",sans-serif; font-size:13px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink2) }
+    .treatment-matrix-wait { margin:4px 0 0; font-size:11px; font-weight:500; letter-spacing:0; text-transform:none; color:var(--ink3); line-height:1.3 }
+    .treatment-matrix-arrow { display:flex; align-items:center; gap:8px; margin:0; font-size:12px; color:var(--ink2); text-decoration:none }
+    .treatment-matrix-arrow-mark { width:28px; height:0; border-top:2px solid var(--ochre); position:relative; flex:none }
+    .treatment-matrix-arrow-mark::after { content:""; position:absolute; right:-1px; top:-5px; border:4px solid transparent; border-left:6px solid var(--ochre) }
     .treatment-matrix-authority { min-width:0 }
     .treatment-matrix-label { margin:0 0 4px; font-family:Newsreader, Georgia, serif; font-size:22px; font-weight:500; line-height:1.2 }
     .treatment-matrix-subtitle { margin:0 0 4px; color:var(--ink3); font-size:13px }

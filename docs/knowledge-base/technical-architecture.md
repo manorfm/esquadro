@@ -299,9 +299,13 @@ em 3–12 meses. Conduta dependente não é experimento de 30 dias. O laudo
 recebe a mesma dependência do portfólio e a seção de 30 dias só lista
 horizonte 0–30. A tela do plano (`projectTreatmentMatrix` +
 `.treatment-matrix`) agrupa active ∪ waiting ∪ deferred em linhas de
-autoridade × colunas de horizonte, com “Ativas: N de M” contando só
-horizonte 0–30 por autoridade; o header 0–30 lê “ativas agora”, a coluna
-usa `.treatment-matrix-cell--now` com fundo `accent-soft` (demais com
+autoridade × colunas de horizonte, com “Ativas: N de 3” contando só
+horizonte 0–30 por autoridade; o header 0–30 lê “ativas agora”, e os
+headers 1–3 e 3–12 dizem que a coluna começa quando a dependência mostrar
+resultado. Conduta cujo texto é “depende de” uma ação publicada ganha seta
+(`.treatment-matrix-arrow`) até o cartão de origem, com a frase de que
+espera o resultado dessa origem. Origem ausente do plano não ganha seta.
+A coluna usa `.treatment-matrix-cell--now` com fundo `accent-soft` (demais com
 `sunk`) e cartões compactos `.treatment-matrix-card` (borda accent em
 0–30; Cynefin/evidência em pills; notas longas em `<details>`); sem
 conduta publicada, não há matriz nem as três colunas antigas. A autoridade da conduta no plano mapeia
