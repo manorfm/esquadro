@@ -123,6 +123,36 @@ test('prática com mark vira frontier-practice no degrau e status da lista de or
   assert.equal(html.includes('Feedback &lt;b&gt;x&lt;/b&gt;'), true);
 });
 
+test('losango marca o comportamento-chave na prática, distinto do nome', () => {
+  const brief = briefWith({
+    mastered: [place({
+      leafId: 'release-feedback',
+      label: 'Feedback de release',
+      mark: 'F3',
+      unlocks: 'Confiar no pipeline',
+    })],
+    learnable: [place({
+      leafId: 'work-management',
+      label: 'Gestão do trabalho',
+      mark: 'F1',
+      unlocks: 'O comportamento desta aresta ainda não foi nomeado.',
+    })],
+    start: { step: 'Feedback de release', unlocks: 'Confiar no pipeline', leafId: 'release-feedback', mark: 'F3' },
+  });
+  const html = renderFrontierPage({ ...brief, readinessHref: '/report/readiness' });
+  const named = html.match(/frontier-practice-mastered[\s\S]*?<\/article>/)?.[0] ?? '';
+  const unnamed = html.match(/frontier-practice-learnable[\s\S]*?<\/article>/)?.[0] ?? '';
+  assert.match(named, /<p>[^<]*Feedback de release/);
+  assert.match(named, /class="[^"]*\bfrontier-key-behavior\b/);
+  assert.match(named, /class="[^"]*\bfrontier-key-diamond\b[^"]*"[^>]*>[\s\S]*Confiar no pipeline|frontier-key-behavior[\s\S]*Confiar no pipeline/);
+  assert.doesNotMatch(named, /<p>[^<]*Confiar no pipeline/);
+  assert.doesNotMatch(unnamed, /frontier-key-diamond/);
+  assert.match(html, /comportamento-chave/);
+  assert.equal(html.includes('◆'), false);
+  const conditions = html.match(/frontier-human-conditions[\s\S]*?<\/div>/)?.[0] ?? '';
+  assert.doesNotMatch(conditions, /frontier-key-diamond/);
+});
+
 test('sem mark nas places: fallback das três listas e sem frontier-ladder', () => {
   const brief = projectFrontierBrief({
     'observability-practice': { distribution: peaked(1) },

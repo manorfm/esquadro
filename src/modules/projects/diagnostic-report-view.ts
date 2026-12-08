@@ -9,7 +9,7 @@ import type { FichaAction, FichaClose, FichaLine, FichaRelations, HowItIs, NodeD
 import { mapCopy, type EngineeringDomains, type MapLegend, type MapOverview, type MapRadarPanel, type MapRadars, type PerspectiveMatrix, type StructureMatrix } from '../inference/domain/map-matrix.js';
 import { projectSystemTiles, type FichaCrumb, type OrganizationalAreaMap, type OrganizationalAreaNode } from '../inference/domain/organizational-areas.js';
 import { bottleneckStatus, type ReadinessAssessment } from '../inference/domain/advanced-readiness.js';
-import { projectFrontierLadder, type FrontierBrief, type FrontierLadderPlace } from '../inference/domain/learning-frontier.js';
+import { namedKeyBehavior, projectFrontierLadder, type FrontierBrief, type FrontierLadderPlace } from '../inference/domain/learning-frontier.js';
 import type { AreaWalkthrough, WalkthroughMilestone } from '../inference/domain/area-walkthrough.js';
 import type { EvolutionReport } from '../inference/domain/evolution-report.js';
 
@@ -839,8 +839,13 @@ export function renderFrontierPage(input: FrontierBrief & { readinessHref?: stri
       ? `bloqueado por ${escapeHtml(item.blockedBy.join(', '))}`
       : 'bloqueado';
   };
+  const keyBehavior = (item: FrontierLadderPlace): string => {
+    const named = namedKeyBehavior(item.unlocks);
+    if (!named) return '';
+    return `<p class="frontier-key-behavior"><span class="frontier-key-diamond" aria-hidden="true"></span>${escapeHtml(named)}</p>`;
+  };
   const practice = (item: FrontierLadderPlace): string => (
-    `<article class="frontier-practice frontier-practice-${item.status}"><p>${escapeHtml(item.label)}${item.mark ? ` ${escapeHtml(item.mark)}` : ''}</p><p>${practiceStatus(item)}</p></article>`
+    `<article class="frontier-practice frontier-practice-${item.status}"><p>${escapeHtml(item.label)}${item.mark ? ` ${escapeHtml(item.mark)}` : ''}</p>${keyBehavior(item)}<p>${practiceStatus(item)}</p></article>`
   );
   const rungs = ladder.rungs.map((rung) => {
     const extras = rung.phase === 0 ? humanConditions : '';
@@ -850,7 +855,7 @@ export function renderFrontierPage(input: FrontierBrief & { readinessHref?: stri
   const unplaced = ladder.unplaced.length
     ? `<section class="frontier-unplaced report-block"><h2>Sem marca de sofisticação</h2><ul>${ladder.unplaced.map((item) => `<li>${escapeHtml(item.label)}</li>`).join('')}</ul></section>`
     : '';
-  const legend = `<div class="frontier-legend" aria-label="Legenda"><span class="frontier-legend-item"><span class="frontier-legend-swatch frontier-legend-mastered" aria-hidden="true"></span>dominado</span><span class="frontier-legend-item"><span class="frontier-legend-swatch frontier-legend-learnable" aria-hidden="true"></span>na fronteira: pode aprender agora</span><span class="frontier-legend-item"><span class="frontier-legend-swatch frontier-legend-blocked" aria-hidden="true"></span>bloqueado</span><span class="frontier-legend-item"><span class="frontier-legend-edge" aria-hidden="true"></span>aresta que bloqueia</span></div>`;
+  const legend = `<div class="frontier-legend" aria-label="Legenda"><span class="frontier-legend-item"><span class="frontier-legend-swatch frontier-legend-mastered" aria-hidden="true"></span>dominado</span><span class="frontier-legend-item"><span class="frontier-legend-swatch frontier-legend-learnable" aria-hidden="true"></span>na fronteira: pode aprender agora</span><span class="frontier-legend-item"><span class="frontier-legend-swatch frontier-legend-blocked" aria-hidden="true"></span>bloqueado</span><span class="frontier-legend-item"><span class="frontier-legend-edge" aria-hidden="true"></span>aresta que bloqueia</span><span class="frontier-legend-item"><span class="frontier-legend-diamond" aria-hidden="true"></span>comportamento-chave</span></div>`;
   const parallelCard = parallelLines
     || '<p class="report-gap">Nenhuma condição humana publicada neste grafo.</p>';
   const startGrid = `<section class="frontier-start-grid"><article class="frontier-start-card"><p class="frontier-start-kicker">Comece por</p>${start}</article><article class="frontier-start-card"><p class="frontier-start-kicker">Em paralelo</p>${parallelCard}</article><aside class="frontier-start-card"><p class="frontier-start-kicker">Ainda não</p><p>${escapeHtml(input.advancedAside)}</p><p><a href="${escapeHtml(href)}">Ver prontidão →</a></p></aside></section>`;

@@ -127,7 +127,8 @@ com práticas posicionadas e stacks de condições humanas. Produto:
 legenda, fase+título por degrau, grade de práticas e
 `.frontier-start-grid`; três listas Dominado / Pode aprender / Ainda
 bloqueado só como fallback sem mark; place sem mark com irmãos marcados
-em `.frontier-unplaced`.
+em `.frontier-unplaced`. O losango do comportamento-chave fica na prática
+quando a aresta tem nome, separado do nome da prática.
 
 ### Plano — matriz autoridade×horizonte (feita)
 

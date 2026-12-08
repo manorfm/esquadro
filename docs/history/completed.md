@@ -1,5 +1,11 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-08 — Fronteira marca o comportamento-chave com losango
+
+- A prática da escada mostra o comportamento nomeado ao lado de um losango,
+  separado do nome. Aresta sem nome não ganha a marca. A legenda inclui
+  comportamento-chave. Ver [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-07 — Abertura grava linha de reporte, autor e regra do setor
 
 - O formulário pede a quem tecnologia se reporta, o autor da citação e a

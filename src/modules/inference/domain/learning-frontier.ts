@@ -227,7 +227,14 @@ export function frontierLeaves(input: {
   return leaves;
 }
 
+const UNNAMED_KEY_BEHAVIOR = 'O comportamento desta aresta ainda não foi nomeado.';
 const advancedAside = 'Práticas avançadas a dois passos não são o próximo passo.';
+
+export function namedKeyBehavior(unlocks: string | undefined): string | undefined {
+  const value = unlocks?.trim() ?? '';
+  if (!value || value === UNNAMED_KEY_BEHAVIOR) return undefined;
+  return value;
+}
 
 /** Três faixas e um único começo. Degrau bloqueado não entra em “comece por”. */
 export function projectFrontierBrief(
@@ -246,7 +253,7 @@ export function projectFrontierBrief(
       leafId: parsed?.leafId ?? node.id,
       label: parsed ? CapabilityTaxonomy.labelFor(parsed.leafId) : (node.label ?? node.id),
       blockedBy: node.blockedBy,
-      unlocks: edge?.keyBehavior ?? 'O comportamento desta aresta ainda não foi nomeado.',
+      unlocks: edge?.keyBehavior ?? UNNAMED_KEY_BEHAVIOR,
       probability: node.probability ?? 0,
       ...(mark ? { mark } : {}),
     };

@@ -153,7 +153,10 @@ como tecnologia em 6 meses, com gap ou números/gauge só quando publicados,
 lacunas e exames em duas colunas, e rodapé em duas colunas (estimativas | aviso de uso).
 O chrome do relatório nomeia o instrumento e o modelo da leitura (`Instrumento v21 · modelo m2`
 quando o grafo vigente é o piloto v21 e o modelo é m2). A coluna de quem autoriza
-declara leitura de 3 minutos. A legenda da fronteira inclui a aresta que bloqueia.
+declara leitura de 3 minutos. A legenda da fronteira inclui a aresta que bloqueia
+e o losango do comportamento-chave. Na prática, o losango acompanha o
+comportamento nomeado e fica separado do nome da prática; aresta sem nome
+não ganha losango.
 A abertura da entrevista nomeia o último deploy, o último incidente e a última meta
 não atingida, e diz que a pausa vale no celular ou no computador. O contador do plano
 é ativas de 3, o teto por autoridade. Na ficha, o domínio complexo lê sondar, observar, ajustar. Seções 1–8 no trilho;
