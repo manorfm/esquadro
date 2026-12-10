@@ -513,6 +513,11 @@ export const layout = (title: string, content: string): string => `<!doctype htm
     .report-matrix th[scope="row"] { text-align:left; width:170px; font-size:14px }
     .coverage-gap { background:repeating-linear-gradient(45deg, var(--na) 0 2px, transparent 2px 6px); color:var(--na-ink); border:1px solid var(--na); border-radius:4px }
     .coverage-cell { background:var(--accent-soft); border:1px solid var(--accent); border-radius:4px; color:var(--ink3); font-weight:500 }
+    .structure-heat-swatch { display:inline-block; width:22px; height:12px; margin-right:6px; border-radius:4px; border:1px solid var(--accent); vertical-align:-1px }
+    td.coverage-cell.structure-heat--0-20, .structure-heat-swatch.structure-heat--0-20 { background:color-mix(in srgb, var(--accent) 22%, var(--surface)) }
+    td.coverage-cell.structure-heat--20-40, .structure-heat-swatch.structure-heat--20-40 { background:color-mix(in srgb, var(--accent) 45%, var(--surface)) }
+    td.coverage-cell.structure-heat--40-60, .structure-heat-swatch.structure-heat--40-60 { background:color-mix(in srgb, var(--accent) 70%, var(--surface)) }
+    td.coverage-cell.structure-heat--60-plus, .structure-heat-swatch.structure-heat--60-plus { background:var(--accent); color:var(--on-accent) }
     .index-gap { color:var(--ink3); font-weight:500 }
     .report-matrix td.divergence-cell { text-align:left; font-weight:500; color:var(--ink2); border:1px solid var(--accent); background:var(--accent-soft); outline:3px solid var(--ink) }
     .divergence-cell p { margin:0 }

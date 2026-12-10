@@ -43,7 +43,8 @@ test('matriz de estrutura pinta a célula que o domínio publicou e não um zero
   });
   assert.match(html, /Times × capacidades, na ordem da estrutura, não por resultado/);
   assert.match(html, /Entrega/);
-  assert.doesNotMatch(html, /0%/);
+  assert.match(html, /0% a 60% ou mais/);
+  assert.doesNotMatch(html, />0%</);
   assert.doesNotMatch(html, />0</);
   const gama = html.slice(html.indexOf('Gama'), html.indexOf('Delta'));
   assert.match(gama, /coverage-gap/);

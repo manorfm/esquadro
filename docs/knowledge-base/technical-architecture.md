@@ -464,8 +464,10 @@ publicada ou finding, mesmo quando o pilar correspondente não fecha duas crian�
 O drill-down de área usa `/areas/:id`; folhas continuam em `/capabilities/:id`.
 Radares de recorte de unidade ainda consomem `capabilityGroups`. A UI não
 recalcula níveis. No mapa, células `unpublished` usam `.coverage-cell`
-(accent + radius 4px), `uncovered` permanece hatch `--na`, `estimate`
-mostra o percentual publicado, divergência marca `◆` com outline ink
+(accent + radius 4px), `uncovered` permanece hachura `--na` com o texto
+“sem cobertura”, `estimate` mostra o percentual publicado e o calor
+`.structure-heat--*` na escala 0–20, 20–40, 40–60 e 60% ou mais
+(a legenda diz “0% a 60% ou mais”), divergência marca `◆` com outline ink
 (`.report-matrix td.divergence-cell` alinha à esquerda sobre a tabela;
 pts em `.divergence-distance` ≤12px; interpretação em title/aria ou
 `.divergence-interpretation`, sem `<p>` empilhado), e a legenda

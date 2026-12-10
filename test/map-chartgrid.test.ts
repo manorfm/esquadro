@@ -73,7 +73,8 @@ test('célula coberta (unpublished) ganha marca accent ChartMark, sem %', () => 
   assert.match(cell, /var\(--accent(?:-soft)?\)/);
   assert.match(cell, /border-radius:4px/);
 
-  assert.doesNotMatch(html, /0%/);
+  assert.match(html, /0% a 60% ou mais/);
+  assert.doesNotMatch(html, />0%</);
   assert.doesNotMatch(html, /13%/);
   assert.doesNotMatch(html, /24%/);
   assert.doesNotMatch(html, /45%/);

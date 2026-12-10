@@ -6,7 +6,7 @@ import type { EvidenceGrade, TreatmentConduct } from '../inference/domain/treatm
 import { ACTIVE_CONDUCT_CAP, LATER_COLUMN_WAIT, conductAnchorId, conductDependencyArrow, cynefinLine, cynefinPracticeLine, evidenceGradeReading, learningModeReading, projectTreatmentMatrix } from '../inference/domain/treatment-contract.js';
 import type { PulseCatalogItem } from '../catalog/item-catalog.js';
 import type { FichaAction, FichaClose, FichaLine, FichaRelations, HowItIs, NodeDefinition, PreservePublication, ReportedReadings, StageReading } from '../inference/domain/ficha-node.js';
-import { mapCopy, type EngineeringDomains, type MapLegend, type MapOverview, type MapRadarPanel, type MapRadars, type PerspectiveMatrix, type StructureMatrix } from '../inference/domain/map-matrix.js';
+import { mapCopy, structureHeatBand, type EngineeringDomains, type MapLegend, type MapOverview, type MapRadarPanel, type MapRadars, type PerspectiveMatrix, type StructureMatrix } from '../inference/domain/map-matrix.js';
 import { projectSystemTiles, type FichaCrumb, type OrganizationalAreaMap, type OrganizationalAreaNode } from '../inference/domain/organizational-areas.js';
 import { bottleneckStatus, type ReadinessAssessment } from '../inference/domain/advanced-readiness.js';
 import { namedKeyBehavior, projectFrontierLadder, type FrontierBrief, type FrontierLadderPlace } from '../inference/domain/learning-frontier.js';
@@ -418,7 +418,7 @@ function renderStructureCut(matrix: StructureMatrix | undefined): string {
   if (!matrix?.rows.length) return '<p class="report-gap">Nenhuma unidade com leitura publicada.</p>';
   const headers = matrix.columns.map((column) => `<th scope="col">${escapeHtml(column.label)}</th>`).join('');
   const rows = matrix.rows.map((row) => `<tr><th scope="row">${escapeHtml(row.label)} (${row.completed})</th>${renderCells(row.cells)}</tr>`).join('');
-  return `<section class="report-matrix-block"><div class="report-matrix-legend"><p>${escapeHtml(mapCopy.structureLead)}</p><p><span class="covered-swatch" aria-hidden="true"></span>${escapeHtml(mapCopy.unpublished)}</p><p><span class="coverage-swatch" aria-hidden="true"></span>${escapeHtml(mapCopy.uncovered)}</p></div><table class="report-matrix"><thead><tr><th></th>${headers}</tr></thead><tbody>${rows}</tbody></table></section>`;
+  return `<section class="report-matrix-block"><div class="report-matrix-legend"><p>${escapeHtml(mapCopy.structureLead)}</p><p class="structure-heat-scale">${escapeHtml(mapCopy.heatScale)}</p><p><span class="structure-heat-swatch structure-heat--0-20" aria-hidden="true"></span>0–20</p><p><span class="structure-heat-swatch structure-heat--20-40" aria-hidden="true"></span>20–40</p><p><span class="structure-heat-swatch structure-heat--40-60" aria-hidden="true"></span>40–60</p><p><span class="structure-heat-swatch structure-heat--60-plus" aria-hidden="true"></span>60% ou mais</p><p><span class="covered-swatch" aria-hidden="true"></span>${escapeHtml(mapCopy.unpublished)}</p><p><span class="coverage-swatch" aria-hidden="true"></span>${escapeHtml(mapCopy.uncovered)}</p></div><table class="report-matrix"><thead><tr><th></th>${headers}</tr></thead><tbody>${rows}</tbody></table></section>`;
 }
 
 function renderPerspectiveCut(matrix: PerspectiveMatrix | undefined): string {
@@ -467,7 +467,7 @@ function renderCells(cells: Array<{
       const attrs = details
         ? ` title="${escapeHtml(details)}" aria-label="${escapeHtml(label)}"`
         : ` aria-label="${escapeHtml(label)}"`;
-      return `<td class="coverage-cell estimate-cell"${attrs}>${cell.index}%</td>`;
+      return `<td class="coverage-cell estimate-cell structure-heat structure-heat--${structureHeatBand(cell.index)}"${attrs}>${cell.index}%</td>`;
     }
     if (cell.kind === 'unpublished') return `<td class="coverage-cell index-gap">${escapeHtml(mapCopy.unpublished)}</td>`;
     return `<td class="coverage-gap">${escapeHtml(mapCopy.uncovered)}</td>`;

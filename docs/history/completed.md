@@ -1,5 +1,11 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-09 — Mapa por estrutura colore o índice e mantém a hachura
+
+- Célula com índice entra numa faixa de 0–20, 20–40, 40–60 ou 60% ou mais.
+  Sem cobertura continua hachurada, com o texto “sem cobertura”. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-08 — Ficha mostra os quatro cantos de sofisticação × apropriação
 
 - A figura nomeia os quatro cantos e marca o quadrante publicado. Sem fase

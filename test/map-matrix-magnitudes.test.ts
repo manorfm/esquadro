@@ -23,6 +23,7 @@ import {
   type PerspectiveMatrix,
   type StructureMatrix,
 } from '../src/modules/inference/domain/map-matrix.js';
+import * as mapMatrix from '../src/modules/inference/domain/map-matrix.js';
 import { OrganizationalAreaProjector } from '../src/modules/inference/domain/organizational-areas.js';
 import { renderMapPage } from '../src/modules/projects/diagnostic-report-view.js';
 import { layout } from '../src/shared/html.js';
@@ -395,6 +396,41 @@ test('divergência sem magnitudes permanece textual sem distancePoints', () => {
 test('mapCopy.structureLead menciona hover e faixa', () => {
   assert.match(mapCopy.structureLead, /mouse|hover|passe/i);
   assert.match(mapCopy.structureLead, /faixa/i);
+});
+
+test('índice da estrutura vira calor de 0% a 60% ou mais; sem cobertura continua hachura', () => {
+  const heatOf = (mapMatrix as { structureHeatBand?: (index: number) => string }).structureHeatBand;
+  assert.equal(typeof heatOf, 'function');
+  assert.equal(heatOf!(0), '0-20');
+  assert.equal(heatOf!(19), '0-20');
+  assert.equal(heatOf!(20), '20-40');
+  assert.equal(heatOf!(41), '40-60');
+  assert.equal(heatOf!(59), '40-60');
+  assert.equal(heatOf!(60), '60-plus');
+
+  const html = renderMapPage({
+    map,
+    cut: 'est',
+    areaBase: '/areas',
+    capabilityBase: '/capabilities',
+    overview: gapOverview,
+    engineeringDomains: gapDomains,
+    mapRadars: gapRadars,
+    structure: structureWithEstimateFixture() as StructureMatrix,
+  });
+  const delta = html.slice(html.indexOf('Delta'));
+  assert.match(delta, /structure-heat--40-60/);
+  assert.match(delta, /title="faixa 30.50% · cobertura 1"|aria-label="[^"]*faixa 30.50% · cobertura 1"/);
+  const gama = html.slice(html.indexOf('Gama'), html.indexOf('Delta'));
+  assert.match(gama, /coverage-gap/);
+  assert.match(gama, /sem cobertura/);
+  assert.doesNotMatch(gama, /structure-heat/);
+  assert.match(html, /0% a 60% ou mais/);
+  const gap = cssRuleBody(layout('Mapa', ''), /\.coverage-gap\s*\{([^}]+)\}/);
+  assert.match(gap, /repeating-linear-gradient/);
+  const hottest = cssRuleBody(layout('Mapa', ''), /\.structure-heat--60-plus\s*\{([^}]+)\}/);
+  assert.match(hottest, /var\(--accent\)/);
+  assert.doesNotMatch(html, /Orbital|\b13%\b|\b24%/);
 });
 
 test('renderCells estimate mostra index% e title/aria com faixa e cobertura', () => {

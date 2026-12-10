@@ -200,9 +200,20 @@ export function projectMapRadars(input: {
   };
 }
 
+export type StructureHeatBand = '0-20' | '20-40' | '40-60' | '60-plus';
+
+/** Calor da célula estrutural. 60% ou mais é o teto visível da escala. */
+export function structureHeatBand(index: number): StructureHeatBand {
+  if (!Number.isFinite(index) || index < 20) return '0-20';
+  if (index < 40) return '20-40';
+  if (index < 60) return '40-60';
+  return '60-plus';
+}
+
 export const mapCopy = {
   uncovered: 'sem cobertura',
   unpublished: 'índice não publicado',
+  heatScale: 'Calor de 0% a 60% ou mais.',
   structureLead: 'Times × capacidades, na ordem da estrutura, não por resultado. Passe o mouse para ver faixa e cobertura.',
   estimateGap: 'Estimativa, faixa e alvo só entram quando o modelo publicar a célula.',
   perspectiveLead: 'Perspectivas × capacidades. A célula com os dois relatos marca divergência. Não mostra quem está certo.',
