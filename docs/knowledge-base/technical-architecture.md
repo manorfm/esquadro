@@ -252,7 +252,12 @@ publicado”; disciplina coberta com `index` opcional na entrada vira
 `estimate` (`{index}%`, faixa/cobertura no title/aria quando vierem).
 A rota do mapa só repassa `index`/`band` se o report já os publicar —
 não inventa a partir de `level`. A perspectiva abaixo do limiar não
-ganha linha. Divergência traz os dois relatos e não declara quem está
+ganha linha nem radar. Cada perspectiva com linha própria ganha um
+radar na mesma ordem de eixos da matriz, com a primeira capacidade no
+topo. Eixo sem índice publicado fica pontilhado, diz “sem cobertura” e
+não entra no polígono. Os dois perfis com a maior distância publicada
+em pontos se sobrepõem, com a quantidade de pessoas de cada um. Média
+sem índice não vira ponto. Divergência traz os dois relatos e não declara quem está
 certo; `distancePoints` e interpretação sistêmica entram só quando
 ambos os lados publicam magnitude opcional. Nenhuma célula publica 0. Sistema observado abre as disciplinas; sistema não atravessado
 diz “entrevista não atravessou” e não lista disciplinas. A legenda

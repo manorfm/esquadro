@@ -6,7 +6,7 @@ import type { EvidenceGrade, TreatmentConduct } from '../inference/domain/treatm
 import { ACTIVE_CONDUCT_CAP, LATER_COLUMN_WAIT, conductAnchorId, conductDependencyArrow, cynefinLine, cynefinPracticeLine, evidenceGradeReading, learningModeReading, projectTreatmentMatrix } from '../inference/domain/treatment-contract.js';
 import type { PulseCatalogItem } from '../catalog/item-catalog.js';
 import type { FichaAction, FichaClose, FichaLine, FichaRelations, HowItIs, NodeDefinition, PreservePublication, ReportedReadings, StageReading } from '../inference/domain/ficha-node.js';
-import { mapCopy, structureHeatBand, type EngineeringDomains, type MapLegend, type MapOverview, type MapRadarPanel, type MapRadars, type PerspectiveMatrix, type StructureMatrix } from '../inference/domain/map-matrix.js';
+import { mapCopy, structureHeatBand, type EngineeringDomains, type MapLegend, type MapOverview, type MapRadarPanel, type MapRadars, type PerspectiveMatrix, type PerspectiveOverlay, type PerspectiveRadar, type PerspectiveRadarAxis, type StructureMatrix } from '../inference/domain/map-matrix.js';
 import { projectSystemTiles, type FichaCrumb, type OrganizationalAreaMap, type OrganizationalAreaNode } from '../inference/domain/organizational-areas.js';
 import { bottleneckStatus, type ReadinessAssessment } from '../inference/domain/advanced-readiness.js';
 import { namedKeyBehavior, projectFrontierLadder, type FrontierBrief, type FrontierLadderPlace } from '../inference/domain/learning-frontier.js';
@@ -431,7 +431,97 @@ function renderPerspectiveCut(matrix: PerspectiveMatrix | undefined): string {
   const table = matrix.rows.length
     ? `<p>${escapeHtml(matrix.notice)}</p><table class="report-matrix"><thead><tr><th></th>${headers}</tr></thead><tbody>${rows}</tbody></table>`
     : '';
-  return `<section class="report-matrix-block">${table}${withheld}</section>`;
+  const matrixBlock = table || withheld
+    ? `<section class="report-matrix-block">${table}${withheld}</section>`
+    : '';
+  return `${renderPerspectiveRadars(matrix.radars ?? [])}${renderPerspectiveOverlay(matrix)}${matrixBlock}`;
+}
+
+function peopleLabel(count: number): string {
+  return count === 1 ? '1 pessoa' : `${count} pessoas`;
+}
+
+function renderPerspectiveRadars(radars: PerspectiveRadar[]): string {
+  if (!radars.length) return '';
+  const cards = radars.map((radar) => `<article class="perspective-radar"><h3>${escapeHtml(radar.label)}</h3><p>${peopleLabel(radar.completed)}</p>${renderPerspectiveRadarSvg(radar)}</article>`).join('');
+  return `<section class="perspective-radars" aria-label="Radares por perspectiva"><p>Mesma escala e a mesma ordem de eixos da matriz. A primeira capacidade fica no topo. Eixo sem cobertura fica pontilhado e não vale zero.</p>${cards}</section>`;
+}
+
+function renderPerspectiveOverlay(matrix: PerspectiveMatrix): string {
+  const overlay = matrix.overlay;
+  const radars = matrix.radars ?? [];
+  if (!overlay) return '';
+  const higher = radars.find((radar) => radar.label === overlay.higher.label);
+  const lower = radars.find((radar) => radar.label === overlay.lower.label);
+  if (!higher || !lower) return '';
+  const sentence = `${overlay.higher.label} (${peopleLabel(overlay.higher.completed)}) e ${overlay.lower.label} (${peopleLabel(overlay.lower.completed)}) divergem ${overlay.distancePoints} pontos em ${overlay.columnLabel}.`;
+  return `<section class="perspective-overlay" aria-label="Perfis que mais divergem"><h3>Perfis que mais divergem</h3><p>${escapeHtml(sentence)}</p>${renderOverlaySvg(higher, lower, overlay)}</section>`;
+}
+
+function radarCoordinate(count: number, index: number, scale: number): [string, string] {
+  const center = 210;
+  const radius = 130;
+  const angle = -Math.PI / 2 + (Math.PI * 2 * index) / Math.max(count, 1);
+  return [
+    (center + Math.cos(angle) * radius * scale).toFixed(1),
+    (center + Math.sin(angle) * radius * scale).toFixed(1),
+  ];
+}
+
+function radarRings(count: number): string {
+  return [1, 2, 3, 4].map((level) => (
+    `<polygon points="${Array.from({ length: count }, (_, index) => radarCoordinate(count, index, level / 4).join(','))}" />`
+  )).join('');
+}
+
+function publishedRadarPoints(axes: PerspectiveRadarAxis[]): string {
+  return axes.flatMap((axis, index) => (
+    axis.state === 'published' && axis.index !== undefined
+      ? [radarCoordinate(axes.length, index, axis.index / 100).join(',')]
+      : []
+  )).join(' ');
+}
+
+function renderPerspectiveRadarSvg(radar: PerspectiveRadar): string {
+  const axes = radar.axes;
+  const spokes = axes.map((axis, index) => {
+    const [x, y] = radarCoordinate(axes.length, index, 1);
+    const dotted = axis.state === 'published' ? '' : ' radar-spoke-dotted';
+    return `<line class="radar-spoke${dotted}" x1="210" y1="210" x2="${x}" y2="${y}" />`;
+  }).join('');
+  const points = publishedRadarPoints(axes);
+  const polygon = points.split(' ').filter(Boolean).length >= 3
+    ? `<polygon class="radar-result" points="${points}" />`
+    : '';
+  const labels = axes.map((axis, index) => {
+    const [x, y] = radarCoordinate(axes.length, index, 1.18);
+    if (axis.state !== 'published' || axis.index === undefined) {
+      return `<text class="radar-axis-label radar-axis-dotted" x="${x}" y="${y}">${escapeHtml(axis.label)}<tspan x="${x}" dy="12">sem cobertura</tspan></text>`;
+    }
+    return `<text class="radar-axis-label" x="${x}" y="${y}">${escapeHtml(axis.label)}<tspan x="${x}" dy="12">${axis.index}%</tspan></text>`;
+  }).join('');
+  return `<svg class="radar perspective-radar-svg" viewBox="0 0 420 420" role="img" aria-label="${escapeHtml(radar.label)}"><g class="radar-grid">${radarRings(axes.length)}${spokes}</g>${polygon}<g class="radar-labels">${labels}</g></svg>`;
+}
+
+function renderOverlaySvg(higher: PerspectiveRadar, lower: PerspectiveRadar, overlay: PerspectiveOverlay): string {
+  const axes = higher.axes;
+  const spokes = axes.map((_, index) => {
+    const [x, y] = radarCoordinate(axes.length, index, 1);
+    return `<line class="radar-spoke" x1="210" y1="210" x2="${x}" y2="${y}" />`;
+  }).join('');
+  const higherPoints = publishedRadarPoints(axes);
+  const lowerPoints = publishedRadarPoints(lower.axes);
+  const higherPolygon = higherPoints.split(' ').filter(Boolean).length >= 3
+    ? `<polygon class="radar-result-higher" points="${higherPoints}" />`
+    : '';
+  const lowerPolygon = lowerPoints.split(' ').filter(Boolean).length >= 3
+    ? `<polygon class="radar-result-lower" points="${lowerPoints}" />`
+    : '';
+  const labels = axes.map((axis, index) => {
+    const [x, y] = radarCoordinate(axes.length, index, 1.18);
+    return `<text class="radar-axis-label" x="${x}" y="${y}">${escapeHtml(axis.label)}</text>`;
+  }).join('');
+  return `<svg class="radar perspective-overlay-svg" viewBox="0 0 420 420" role="img" aria-label="${escapeHtml(overlay.higher.label)} e ${escapeHtml(overlay.lower.label)}"><g class="radar-grid">${radarRings(axes.length)}${spokes}</g>${higherPolygon}${lowerPolygon}<g class="radar-labels">${labels}</g></svg>`;
 }
 
 function renderCells(cells: Array<{

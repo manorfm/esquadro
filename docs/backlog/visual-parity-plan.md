@@ -36,7 +36,7 @@ responsivo único, não duas artes.
 | # | Tela | Componentes (Graph) | Classificação vigente |
 | --- | --- | --- | --- |
 | 1 | Laudo (+ variante tema escuro) | 15 | Casca + condicionado (Ondas 3–4) |
-| 2 | Mapa navegável | 52 | **6a–6d feitos** (dual radar perspectiva fora) |
+| 2 | Mapa navegável | 52 | **6a–6d feitos**; radar por perspectiva e sobreposição dos dois perfis |
 | 3 | Ficha do nó | 35 | **Déficit estrutural** (não “só CSS”) |
 | 4 | Prontidão para práticas avançadas | 15 | **Déficit estrutural** |
 | 5 | Fronteira de aprendizado | 20 | **Escada F0–F5 feita** (listas = fallback) |
@@ -96,8 +96,10 @@ Feito: lead causal, Tecnologia, 4 sistemas, method/notice,
 domínio (`publishDomainSlices` / `projectEngineeringDomains`); radars
 6c (`publishPillarSlices` / `projectMapRadars`, índice 0–100); matrizes
 6d com `estimate` / distancePoints / interpretação só quando o report
-publica magnitudes (sem inventar de `level`). Dual radar por
-perspectiva permanece fora.
+publica magnitudes (sem inventar de `level`). O corte por perspectiva
+desenha um radar por perfil com linha própria e sobrepõe os dois com a
+maior distância em pontos. O cartão do par com correção de escala
+permanece fora.
 
 ### Ficha — déficit estrutural
 
@@ -207,7 +209,7 @@ Copiar a **função**, nunca o caso Orbital:
 | Tela | Já existe | Falta (protótipo) |
 | --- | --- | --- |
 | Laudo | Casca 3 + gauge/barra/prognóstico 4 | Polimento; prova transversal |
-| Mapa | 6a–6d (estimate + divergência tipada) | Dual radar por perspectiva (fora de 6d) |
+| Mapa | 6a–6d + radar por perspectiva e sobreposição dos dois perfis | Cartão do par com correção de escala |
 | Ficha | Trilha + seções textuais + stage bars | Trilho numerado; nuvem/3 colunas Como está; cartão Menor experimento (Cynefin·grau·forma); grades tipadas |
 | Prontidão | Cartão 30px/48px + grade pré-requisitos (barra/%/gargalo) | Polimento visual fino |
 | Fronteira | Escada F0–F5 + stacks + fallback listas | Polimento fino ChartMark6 |

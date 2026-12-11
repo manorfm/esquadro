@@ -16,12 +16,34 @@ export type StructureMatrix = {
   rows: Array<{ label: string; completed: number; cells: MapCell[] }>;
 };
 
+export type PerspectiveRadarAxis = {
+  id: string;
+  label: string;
+  state: 'published' | 'unevaluated';
+  index?: number;
+};
+
+export type PerspectiveRadar = {
+  label: string;
+  completed: number;
+  axes: PerspectiveRadarAxis[];
+};
+
+export type PerspectiveOverlay = {
+  higher: { label: string; completed: number };
+  lower: { label: string; completed: number };
+  distancePoints: number;
+  columnLabel: string;
+};
+
 export type PerspectiveMatrix = {
   columns: MapColumn[];
   rows: Array<{ label: string; completed: number; cells: MapCell[] }>;
   withoutOwnRow: Array<{ label: string; completed: number }>;
   withheld: string | null;
   notice: string;
+  radars?: PerspectiveRadar[];
+  overlay?: PerspectiveOverlay;
 };
 
 export type PerspectiveSample = {
@@ -279,6 +301,7 @@ export function projectPerspectiveMatrix(input: {
   const withoutOwnRow = input.samples
     .filter((sample) => sample.completed > 0 && sample.completed < input.minimum)
     .map((sample) => ({ label: sample.label, completed: sample.completed }));
+  const overlay = perspectiveOverlay(eligible, input.columns);
   return {
     columns: input.columns,
     rows: eligible.map((sample) => ({
@@ -289,7 +312,55 @@ export function projectPerspectiveMatrix(input: {
     withoutOwnRow,
     withheld: withheldNote(withoutOwnRow, input.minimum),
     notice: mapCopy.perspectiveLead,
+    radars: eligible.map((sample) => perspectiveRadar(sample, input.columns)),
+    ...(overlay ? { overlay } : {}),
   };
+}
+
+function publishedIndex(sample: PerspectiveSample, column: MapColumn): number | undefined {
+  const reading = readingOf(sample, column);
+  if (!reading || typeof reading.index !== 'number') return undefined;
+  return reading.index;
+}
+
+function perspectiveRadar(sample: PerspectiveSample, columns: MapColumn[]): PerspectiveRadar {
+  return {
+    label: sample.label,
+    completed: sample.completed,
+    axes: columns.map((column) => {
+      const index = publishedIndex(sample, column);
+      return index === undefined
+        ? { id: column.id, label: column.label, state: 'unevaluated' as const }
+        : { id: column.id, label: column.label, state: 'published' as const, index };
+    }),
+  };
+}
+
+function perspectiveOverlay(samples: PerspectiveSample[], columns: MapColumn[]): PerspectiveOverlay | undefined {
+  let best: PerspectiveOverlay | undefined;
+  for (let i = 0; i < samples.length; i += 1) {
+    for (let j = i + 1; j < samples.length; j += 1) {
+      const left = samples[i];
+      const right = samples[j];
+      if (!left || !right) continue;
+      for (const column of columns) {
+        const leftIndex = publishedIndex(left, column);
+        const rightIndex = publishedIndex(right, column);
+        if (leftIndex === undefined || rightIndex === undefined) continue;
+        const distancePoints = Math.round(Math.abs(leftIndex - rightIndex));
+        if (best && distancePoints <= best.distancePoints) continue;
+        const higher = leftIndex >= rightIndex ? left : right;
+        const lower = higher === left ? right : left;
+        best = {
+          higher: { label: higher.label, completed: higher.completed },
+          lower: { label: lower.label, completed: lower.completed },
+          distancePoints,
+          columnLabel: column.label,
+        };
+      }
+    }
+  }
+  return best;
 }
 
 function withheldNote(rows: Array<{ label: string }>, minimum: number): string | null {

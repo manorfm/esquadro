@@ -1,5 +1,12 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-10 — Mapa por perspectiva desenha um radar por perfil
+
+- Cada perspectiva com linha própria ganha um radar na ordem da matriz.
+  Eixo sem índice fica pontilhado e não vale zero. Os dois perfis com a
+  maior distância publicada se sobrepõem, com a quantidade de pessoas.
+  Ver [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-09 — Mapa por estrutura colore o índice e mantém a hachura
 
 - Célula com índice entra numa faixa de 0–20, 20–40, 40–60 ou 60% ou mais.

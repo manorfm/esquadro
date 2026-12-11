@@ -102,7 +102,7 @@ export const layout = (title: string, content: string): string => `<!doctype htm
     .map-radars-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px }
     .map-radar-panel h3 { margin:0 0 .35rem; font-size:1.05rem }
     .map-radar-panel p { margin:0 0 .75rem; color:var(--ink2); font-size:14px; max-width:46ch }
-    .map-radar-unassessed { fill:var(--na-ink) }
+    .map-radar-unassessed { fill:var(--na-ink) } .perspective-radars{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin:0 0 20px} .perspective-radars>p{grid-column:1 / -1;max-width:62ch} .perspective-radar h3,.perspective-overlay h3{margin:0 0 .35rem;font-size:1.05rem} .perspective-radar p,.perspective-overlay p{margin:0 0 .75rem;color:var(--ink2);font-size:14px;max-width:46ch} .perspective-overlay{margin:0 0 20px} .radar-spoke-dotted{stroke:var(--ink3);stroke-dasharray:3 4} .radar-axis-dotted{fill:var(--ink3)} .radar-result-higher{fill:color-mix(in srgb, var(--accent) 28%, transparent);stroke:var(--accent);stroke-width:3} .radar-result-lower{fill:transparent;stroke:var(--ochre);stroke-width:3;stroke-dasharray:5 3}
     .area-tile { background:var(--soft); border:1px solid var(--line); border-radius:14px; padding:20px }
     .area-tile.unobserved { color:var(--muted) }
     .area-tile.observed { border-color:var(--accent) }
