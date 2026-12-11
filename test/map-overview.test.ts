@@ -134,7 +134,7 @@ const gapOverview: MapOverview = {
 };
 
 const publishedOverview: MapOverview = {
-  lead: 'O problema aparece em Engenharia › Entrega. Abra qualquer bloco para descer até a capacidade.',
+  lead: 'O problema se concentra em Engenharia › Entrega. Abra um bloco para descer até a capacidade.',
   technology: { published: true, index: 62, band: [50, 75], coverage: 0.8, target: 60 },
   systems: [
     { id: 'product', label: 'Produto', status: 'entrevista não atravessou', gap: 'Sem índice publicado neste sistema.' },
@@ -145,6 +145,26 @@ const publishedOverview: MapOverview = {
   method: 'Sistemas na ordem do modelo, não por resultado.',
   notice: 'Este diagnóstico descreve o sistema de trabalho. Não use para avaliar pessoas.',
 };
+
+test('lead diz onde o problema se concentra e manda abrir um bloco', async () => {
+  const projectMapOverview = await loadProjectMapOverview();
+  const overview = projectMapOverview({
+    map,
+    findings: [{ path: 'Engenharia › Entrega › Fluxo de trabalho', title: 'Espera no fluxo' }],
+  });
+  assert.equal(
+    overview.lead,
+    'O problema se concentra em Engenharia › Entrega. Abra um bloco para descer até a capacidade.',
+  );
+  const systemOnly = projectMapOverview({
+    map,
+    findings: [{ path: 'Engenharia', title: 'Restrição no sistema' }],
+  });
+  assert.equal(
+    systemOnly.lead,
+    'O problema se concentra em Engenharia. Abra um bloco para descer até a capacidade.',
+  );
+});
 
 test('projectMapOverview lead causal nomeia sistema e domínio do path e convida a abrir', async () => {
   const projectMapOverview = await loadProjectMapOverview();
@@ -158,8 +178,8 @@ test('projectMapOverview lead causal nomeia sistema e domínio do path e convida
   });
   assert.match(overview.lead, /Engenharia/);
   assert.match(overview.lead, /Entrega/);
-  assert.match(overview.lead, /Abra/);
-  assert.equal(overview.lead.includes('Abra um bloco para descer até a capacidade'), false);
+  assert.match(overview.lead, /se concentra/);
+  assert.match(overview.lead, /Abra um bloco para descer até a capacidade/);
 
   const systemOnly = projectMapOverview({
     map,

@@ -1,5 +1,11 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-11 — Mapa diz onde o problema se concentra
+
+- O lead do mapa nomeia o sistema e o domínio do achado e pede para abrir
+  um bloco até a capacidade. Sem achado, a frase de lacuna permanece.
+  Ver [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-10 — Mapa por perspectiva desenha um radar por perfil
 
 - Cada perspectiva com linha própria ganha um radar na ordem da matriz.

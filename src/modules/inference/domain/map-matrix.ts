@@ -110,7 +110,7 @@ export function projectMapOverview(input: {
 function overviewLeadFromPath(path: string): string {
   const segments = path.split('›').map((part) => part.trim()).filter(Boolean);
   const place = segments.slice(0, 2).join(' › ');
-  return `O problema aparece em ${place}. Abra qualquer bloco para descer até a capacidade.`;
+  return `O problema se concentra em ${place}. Abra um bloco para descer até a capacidade.`;
 }
 
 function overviewTechnology(index?: IndexPublication): MapOverview['technology'] {
