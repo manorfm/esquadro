@@ -80,6 +80,7 @@ export type MapOverview = {
   }>;
   method: string;
   notice: string;
+  openSystem?: { id: string; label: string };
 };
 
 const SYSTEM_GAP = 'Sem índice publicado neste sistema.';
@@ -94,6 +95,7 @@ export function projectMapOverview(input: {
 }): MapOverview {
   const path = input.findings?.find((finding) => finding.path.trim())?.path.trim();
   const lead = path ? overviewLeadFromPath(path) : OVERVIEW_LEAD_GAP;
+  const openSystem = openSystemFromPath(input.map, path);
   const technology = overviewTechnology(input.index);
   const slices = input.index?.published && input.index.leaves
     ? publishSystemSlices(input.index.leaves, input.map)
@@ -104,7 +106,22 @@ export function projectMapOverview(input: {
       ? { id: tile.id, label: tile.label, status: tile.status, reading }
       : { id: tile.id, label: tile.label, status: tile.status, gap: SYSTEM_GAP };
   });
-  return { lead, technology, systems, method: OVERVIEW_METHOD, notice: OVERVIEW_NOTICE };
+  return {
+    lead,
+    technology,
+    systems,
+    method: OVERVIEW_METHOD,
+    notice: OVERVIEW_NOTICE,
+    ...(openSystem ? { openSystem } : {}),
+  };
+}
+
+function openSystemFromPath(map: OrganizationalAreaMap, path: string | undefined): { id: string; label: string } | undefined {
+  const first = path?.split('›').map((part) => part.trim()).filter(Boolean)[0];
+  if (!first) return undefined;
+  const system = map.systems.find((item) => item.label === first || item.id === first);
+  if (!system) return undefined;
+  return { id: system.id, label: system.label };
 }
 
 function overviewLeadFromPath(path: string): string {

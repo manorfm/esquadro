@@ -497,7 +497,7 @@ pts em `.divergence-distance` ≤12px; interpretação em title/aria ou
 estrutural mostra `covered-swatch` e `coverage-swatch` — sem inventar
 percentual. O lead estrutural convida a passar o mouse para
 ver faixa e cobertura. Acima das abas, o `projectMapOverview` publica
-lead causal (path do achado: “O problema se concentra em {sistema › domínio}. Abra um bloco para descer até a capacidade.”), índice Tecnologia quando o índice global
+lead causal (path do achado: “O problema se concentra em {sistema › domínio}. Abra um bloco para descer até a capacidade.”). A trilha mostra Tecnologia e, quando o primeiro trecho do path é um sistema, esse sistema fica aberto, com a marca “aberto”. Os outros sistemas não ganham a marca. Índice Tecnologia quando o índice global
 publica, e quatro cartões de sistema com `publishSystemSlices` (índice
 só se a faixa do sistema publicar); método e aviso de uso vêm no
 overview. Em seguida, `projectEngineeringDomains` lista os grupos de

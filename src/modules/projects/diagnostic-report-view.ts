@@ -307,8 +307,8 @@ export function renderMapPage(input: {
     ? renderStructureCut(input.structure)
     : input.cut === 'per'
       ? renderPerspectiveCut(input.perspectives)
-      : renderCapabilityCut(input.map, input.areaBase, input.capabilityBase);
-  return `<header class="report-hero"><p class="report-kicker">Mapa navegável</p><h1>Onde está cada parte do sistema</h1><p>${escapeHtml(input.overview.lead)}</p></header>
+      : renderCapabilityCut(input.map, input.areaBase, input.capabilityBase, input.overview.openSystem?.id);
+  return `<header class="report-hero"><p class="report-kicker">Mapa navegável</p><h1>Onde está cada parte do sistema</h1>${renderMapTrail(input.overview)}<p>${escapeHtml(input.overview.lead)}</p></header>
     ${renderMapOverview(input.overview)}
     ${renderEngineeringDomains(input.engineeringDomains)}
     ${renderMapRadars(input.mapRadars)}
@@ -389,6 +389,18 @@ function renderEngineeringDomains(domains: EngineeringDomains): string {
   </section>`;
 }
 
+function renderMapTrail(overview: MapOverview): string {
+  const open = overview.openSystem;
+  const place = open
+    ? `<span class="map-trail-separator" aria-hidden="true">›</span><span>${escapeHtml(open.label)}</span>`
+    : '';
+  return `<nav class="map-trail" aria-label="Trilha"><span>Tecnologia</span>${place}</nav>`;
+}
+
+function openSystemMark(open: boolean): string {
+  return open ? ' <span class="map-open-mark">aberto</span>' : '';
+}
+
 function renderMapOverview(overview: MapOverview): string {
   const technology = overview.technology.published
     ? `${renderGauge(overview.technology.index, overview.technology.band)}<p class="map-overview-index">${overview.technology.index}%</p><p>faixa ${overview.technology.band[0]}–${overview.technology.band[1]}% · cobertura ${Math.round(overview.technology.coverage * 100)}%</p>`
@@ -397,7 +409,8 @@ function renderMapOverview(overview: MapOverview): string {
     const reading = system.reading
       ? `<p>${system.reading.index}%</p>`
       : `<p class="report-gap">${escapeHtml(system.gap ?? system.status)}</p>`;
-    return `<article><h3>${escapeHtml(system.label)}</h3>${reading}</article>`;
+    const open = system.id === overview.openSystem?.id;
+    return `<article${open ? ' data-open="true"' : ''}><h3>${escapeHtml(system.label)}${openSystemMark(open)}</h3>${reading}</article>`;
   }).join('');
   return `<section class="map-overview" aria-label="Visão geral do mapa">
     <div><h2>Tecnologia</h2>${technology}</div>
@@ -413,10 +426,11 @@ function renderLegend(legend: MapLegend): string {
   return `<div class="report-matrix-legend" aria-label="Legenda do mapa">${marks}${gap}</div>`;
 }
 
-function renderCapabilityCut(map: OrganizationalAreaMap, areaBase: string, capabilityBase: string): string {
+function renderCapabilityCut(map: OrganizationalAreaMap, areaBase: string, capabilityBase: string, openSystemId?: string): string {
   const tiles = projectSystemTiles(map).map((tile) => {
     const chips = tile.disciplines.map((child) => `<a class="area-chip" href="${escapeHtml(childHref(child, areaBase, capabilityBase))}">${escapeHtml(child.label)}</a>`).join('');
-    return `<article class="area-tile${tile.observed ? ' observed' : ' unobserved'}" data-area="${escapeHtml(tile.id)}"><a href="${escapeHtml(`${areaBase}/${tile.id}`)}"><h3>${escapeHtml(tile.label)}</h3></a><p class="muted">${escapeHtml(tile.status)}</p>${chips ? `<p class="area-chips">${chips}</p>` : ''}</article>`;
+    const open = tile.id === openSystemId;
+    return `<article class="area-tile${tile.observed ? ' observed' : ' unobserved'}" data-area="${escapeHtml(tile.id)}"${open ? ' data-open="true"' : ''}><a href="${escapeHtml(`${areaBase}/${tile.id}`)}"><h3>${escapeHtml(tile.label)}${openSystemMark(open)}</h3></a><p class="muted">${escapeHtml(tile.status)}</p>${chips ? `<p class="area-chips">${chips}</p>` : ''}</article>`;
   }).join('');
   return `<section class="area-map" aria-label="Sistemas da organização"><h2>Sistemas da organização</h2><div class="area-map-systems">${tiles}</div></section>`;
 }

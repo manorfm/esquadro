@@ -1,5 +1,12 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-12 — Mapa marca o sistema aberto
+
+- A trilha do mapa mostra Tecnologia e o sistema do achado. Esse sistema
+  leva a marca “aberto”. Sem sistema no path, a trilha fica em Tecnologia
+  e nenhuma marca aparece. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-12 — Laudo nomeia técnica à frente da organização
 
 - Quando o índice técnico publicado passa o organizacional, o laudo diz
