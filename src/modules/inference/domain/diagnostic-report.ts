@@ -269,6 +269,17 @@ export function publishMaturitySlices(
 
 export const PROBABLE_SLICE_DIFFERENCE = 'As faixas quase não se tocam. A diferença entre técnica e organização é provável.';
 
+export const TOOL_AHEAD_PROFILE = 'Perfil: técnica à frente da organização. Investir só em ferramenta tende a aumentar a fila.';
+
+export function toolInvestmentProfile(
+  technical?: MaturitySlice,
+  organizational?: MaturitySlice,
+): string | undefined {
+  if (!technical || !organizational) return undefined;
+  if (technical.index <= organizational.index) return undefined;
+  return TOOL_AHEAD_PROFILE;
+}
+
 /** Separadas, ou encontrando-se só no extremo. Trecho em comum, ou o mesmo ponto, não conta. */
 export function probableSliceDifference(
   technical?: MaturitySlice,
@@ -391,6 +402,7 @@ function readingFrom(index: IndexPublication | undefined, map: OrganizationalAre
   }
   const slices = index.leaves ? publishMaturitySlices(index.leaves, map) : {};
   const sliceDifference = probableSliceDifference(slices.technical, slices.organizational);
+  const profile = toolInvestmentProfile(slices.technical, slices.organizational);
   return {
     index: index.index,
     band: index.band,
@@ -399,6 +411,7 @@ function readingFrom(index: IndexPublication | undefined, map: OrganizationalAre
     ...(slices.technical ? { technical: slices.technical } : {}),
     ...(slices.organizational ? { organizational: slices.organizational } : {}),
     ...(sliceDifference ? { sliceDifference } : {}),
+    ...(profile ? { profile } : {}),
     narrative: 'O índice resume a posterior do estágio. Não é meta de bônus.',
   };
 }

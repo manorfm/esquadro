@@ -172,7 +172,11 @@ A maturidade técnica, a maturidade organizacional e o alvo de contexto
 aparecem só com a faixa que a publicação do índice incluiu. Quando as
 duas faixas estão separadas, ou só se encontram no extremo, o laudo diz
 que a diferença é provável. Trecho em comum, ou o mesmo ponto, não ganha
-essa frase. Recorte ausente continua lacuna e não herda o índice geral. Porte, regulação e
+essa frase. Quando o índice técnico publicado é maior que o
+organizacional, o laudo nomeia o perfil «técnica à frente da organização»
+e diz que investir só em ferramenta tende a aumentar a fila. Índices
+iguais, técnica atrás, ou um recorte só, não ganham esse nome. Recorte
+ausente continua lacuna e não herda o índice geral. Porte, regulação e
 estágio não são campos vazios.
 No prognóstico publicado, faixas com trecho em comum, ou o mesmo ponto,
 dizem que a sobreposição é direção, não promessa. Faixas separadas, ou

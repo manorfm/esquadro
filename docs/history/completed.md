@@ -1,5 +1,12 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-12 — Laudo nomeia técnica à frente da organização
+
+- Quando o índice técnico publicado passa o organizacional, o laudo diz
+  que investir só em ferramenta tende a aumentar a fila. Sem os dois
+  recortes, ou com a técnica atrás ou empatada, o nome não aparece. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-12 — Prognóstico diz que a sobreposição é direção
 
 - Quando as faixas sem tratamento e com tratamento têm trecho em comum,

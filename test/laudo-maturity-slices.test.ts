@@ -122,7 +122,7 @@ test('laudo mostra maturidade técnica e organizacional só com a faixa que o í
   if ('gap' in reading) return;
   assert.equal(JSON.stringify(reading.technical), JSON.stringify({ index: technical.index, band: technical.band }));
   assert.equal(JSON.stringify(reading.organizational), JSON.stringify({ index: organizational.index, band: organizational.band }));
-  assert.equal(reading.profile, undefined);
+  assert.equal(reading.profile, 'Perfil: técnica à frente da organização. Investir só em ferramenta tende a aumentar a fila.');
   assert.ok(html.includes(`Maturidade técnica ${technical.index}% · faixa ${technical.band[0]}–${technical.band[1]}%`));
   assert.ok(html.includes(`Maturidade organizacional ${organizational.index}% · faixa ${organizational.band[0]}–${organizational.band[1]}%`));
   assert.equal(html.includes('ainda não publica a maturidade técnica'), false);

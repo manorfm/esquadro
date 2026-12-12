@@ -185,7 +185,10 @@ function renderReading(reading: DiagnosticLaudo['reading']): string {
   const difference = reading.sliceDifference
     ? `<p class="report-slice-difference">${escapeHtml(reading.sliceDifference)}</p>`
     : '';
-  return `${overall}<section class="report-slices" aria-labelledby="report-slices-title"><p class="report-kicker" id="report-slices-title">Técnica × organizacional</p><ul class="report-slice-list">${slices}</ul>${difference}</section>`;
+  const profile = reading.profile
+    ? `<p class="report-slice-profile">${escapeHtml(reading.profile)}</p>`
+    : '';
+  return `${overall}<section class="report-slices" aria-labelledby="report-slices-title"><p class="report-kicker" id="report-slices-title">Técnica × organizacional</p><ul class="report-slice-list">${slices}</ul>${difference}${profile}</section>`;
 }
 
 function renderMaturitySlice(label: string, slice: { index: number; band: [number, number] } | undefined, gap: string): string {
