@@ -169,8 +169,10 @@ sociotécnico publicado carregam `data-finding-pattern` para ancoragem
 estável no HTML (achados além dos três primeiros entram em “outros” com
 o mesmo gancho).
 A maturidade técnica, a maturidade organizacional e o alvo de contexto
-aparecem só com a faixa que a publicação do índice incluiu. Recorte
-ausente continua lacuna e não herda o índice geral. Porte, regulação e
+aparecem só com a faixa que a publicação do índice incluiu. Quando as
+duas faixas estão separadas, ou só se encontram no extremo, o laudo diz
+que a diferença é provável. Trecho em comum, ou o mesmo ponto, não ganha
+essa frase. Recorte ausente continua lacuna e não herda o índice geral. Porte, regulação e
 estágio não são campos vazios.
 Onde o modelo vigente (`m2` por padrão; `m1` só quando o instrumento o
 declara) não mede índice, faixa, alvo ou prognóstico, o bloco declara a

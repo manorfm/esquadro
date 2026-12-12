@@ -82,7 +82,7 @@ export type DiagnosticLaudo = {
   context: string;
   complaint: LaudoComplaint;
   mechanism: string | ReportGap;
-  reading: ReportGap | { index: number; band: [number, number]; coverage: number; target?: number; technical?: MaturitySlice; organizational?: MaturitySlice; profile?: string; narrative: string };
+  reading: ReportGap | { index: number; band: [number, number]; coverage: number; target?: number; technical?: MaturitySlice; organizational?: MaturitySlice; sliceDifference?: string; profile?: string; narrative: string };
   findings: LaudoFinding[];
   otherFindings: LaudoOtherFinding[];
   divergences: LaudoDivergence[] | ReportGap;
@@ -267,6 +267,21 @@ export function publishMaturitySlices(
   };
 }
 
+export const PROBABLE_SLICE_DIFFERENCE = 'As faixas quase não se tocam. A diferença entre técnica e organização é provável.';
+
+/** Separadas, ou encontrando-se só no extremo. Trecho em comum, ou o mesmo ponto, não conta. */
+export function probableSliceDifference(
+  technical?: MaturitySlice,
+  organizational?: MaturitySlice,
+): string | undefined {
+  if (!technical || !organizational) return undefined;
+  const left = technical.band[0] <= organizational.band[0] ? technical.band : organizational.band;
+  const right = left === technical.band ? organizational.band : technical.band;
+  const separated = left[1] < right[0];
+  const endpointOnly = left[1] === right[0] && left[0] < right[1];
+  return separated || endpointOnly ? PROBABLE_SLICE_DIFFERENCE : undefined;
+}
+
 const systemSliceIds = ['product', 'engineering', 'operations', 'organization'] as const;
 type SystemSliceId = (typeof systemSliceIds)[number];
 
@@ -361,6 +376,7 @@ function readingFrom(index: IndexPublication | undefined, map: OrganizationalAre
     return { gap: index?.published === false ? index.reason : 'Esta leitura ainda não publica índice com faixa, cobertura e alvo. O modelo em execução é m1.' };
   }
   const slices = index.leaves ? publishMaturitySlices(index.leaves, map) : {};
+  const sliceDifference = probableSliceDifference(slices.technical, slices.organizational);
   return {
     index: index.index,
     band: index.band,
@@ -368,6 +384,7 @@ function readingFrom(index: IndexPublication | undefined, map: OrganizationalAre
     ...(index.target !== undefined ? { target: index.target } : {}),
     ...(slices.technical ? { technical: slices.technical } : {}),
     ...(slices.organizational ? { organizational: slices.organizational } : {}),
+    ...(sliceDifference ? { sliceDifference } : {}),
     narrative: 'O índice resume a posterior do estágio. Não é meta de bônus.',
   };
 }

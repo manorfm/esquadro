@@ -182,7 +182,10 @@ function renderReading(reading: DiagnosticLaudo['reading']): string {
     renderMaturitySlice('Maturidade técnica', reading.technical, 'Esta leitura ainda não publica a maturidade técnica com faixa.'),
     renderMaturitySlice('Maturidade organizacional', reading.organizational, 'Esta leitura ainda não publica a maturidade organizacional com faixa.'),
   ].join('');
-  return `${overall}<section class="report-slices" aria-labelledby="report-slices-title"><p class="report-kicker" id="report-slices-title">Técnica × organizacional</p><ul class="report-slice-list">${slices}</ul></section>`;
+  const difference = reading.sliceDifference
+    ? `<p class="report-slice-difference">${escapeHtml(reading.sliceDifference)}</p>`
+    : '';
+  return `${overall}<section class="report-slices" aria-labelledby="report-slices-title"><p class="report-kicker" id="report-slices-title">Técnica × organizacional</p><ul class="report-slice-list">${slices}</ul>${difference}</section>`;
 }
 
 function renderMaturitySlice(label: string, slice: { index: number; band: [number, number] } | undefined, gap: string): string {

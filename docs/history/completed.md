@@ -1,5 +1,12 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-12 — Laudo diz quando a diferença técnica é provável
+
+- Se as faixas técnica e organizacional estão separadas, ou só se
+  encontram no extremo, o laudo diz que a diferença é provável. Faixas
+  com trecho em comum não ganham a frase. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-12 — Radar declara a escala comprimida
 
 - O anel externo dos radares é 60%. Acima disso o ponto fica no anel, e
