@@ -204,7 +204,10 @@ só entra quando há mais de uma anterior. Com o par, a página publica
 e desenha `.history-compare` com percentuais, faixas e trilho dual
 (`.history-compare-bands`) na escala 0–100; a linha de alvo
 (`.history-compare-target`) só entra quando as duas fotografias
-guardaram alvo. A grade `.history-change-grid` lista Melhorou e Piorou
+guardaram alvo. Quando a mesma capacidade tem posterior nas duas
+leituras, `.history-profile` sobrepõe os dois perfis na escala de 0 a 100:
+o radar mostra o formato e a tabela guarda valor, faixa e a marca da
+conta de estágio. Capacidade sem par fica de fora. A grade `.history-change-grid` lista Melhorou e Piorou
 a partir de `evolution.nodes` (advanced/regressed). Melhorou vazio diz
 “Nenhuma capacidade com avanço provável.” Piorou vazio diz “Todas
 avançaram.” só quando toda capacidade comparada avançou; sem essa

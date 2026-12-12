@@ -14,6 +14,7 @@ import { sophisticationCornerFigure } from '../inference/domain/sophistication-m
 import type { AreaWalkthrough, WalkthroughMilestone } from '../inference/domain/area-walkthrough.js';
 import { historyEmptyCopy, historyRestEmptyPhrase } from '../inference/domain/evolution-report.js';
 import type { EvolutionReport } from '../inference/domain/evolution-report.js';
+import type { HistoryProfile, HistoryProfileAxis } from '../inference/domain/reading-history.js';
 
 export type ReportPageId = 'laudo' | 'map' | 'node' | 'readiness' | 'frontier' | 'treatment' | 'walkthrough' | 'history' | 'audiences';
 
@@ -1030,6 +1031,7 @@ export function renderHistoryPage(input: {
   targetChip?: string;
   previousReading?: HistoryReadingView;
   currentReading?: HistoryReadingView;
+  profile?: HistoryProfile;
 } = {}): string {
   const {
     change,
@@ -1044,6 +1046,7 @@ export function renderHistoryPage(input: {
     targetChip,
     previousReading,
     currentReading,
+    profile,
   } = input;
   const options = input.options ?? [];
   const selector = options.length > 1
@@ -1070,7 +1073,40 @@ export function renderHistoryPage(input: {
   const hasPair = previousReading !== undefined && currentReading !== undefined;
   const compare = hasPair ? renderHistoryCompare(previousReading, currentReading) : '';
   const changeGrid = hasPair ? renderHistoryChangeGrid(evolution) : '';
-  return `<header class="report-hero"><p class="report-kicker">Histórico e reavaliação</p><h1>Compare duas leituras</h1><p>Cada avaliação fica guardada como uma leitura. Mudança só com P(melhora), P(piora) ou P(estável) ≥ ${threshold.toFixed(2)}.</p>${selector}</header>${body}${chip}${compare}${evolution ? renderEvolution(evolution) : ''}${changeGrid}${leaves}${note}`;
+  return `<header class="report-hero"><p class="report-kicker">Histórico e reavaliação</p><h1>Compare duas leituras</h1><p>Cada avaliação fica guardada como uma leitura. Mudança só com P(melhora), P(piora) ou P(estável) ≥ ${threshold.toFixed(2)}.</p>${selector}</header>${body}${chip}${compare}${renderHistoryProfile(profile)}${evolution ? renderEvolution(evolution) : ''}${changeGrid}${leaves}${note}`;
+}
+
+const historyProfileState = { advanced: 'Avançou', regressed: 'Regrediu', stable: 'Estável', uncertain: 'Incerto' } as const;
+
+function renderHistoryProfile(profile: HistoryProfile | undefined): string {
+  if (!profile) return '';
+  const rows = profile.axes.map((axis) => {
+    const cell = (point: HistoryProfileAxis['previous']) => `${point.index}% <span>faixa ${point.band[0]}–${point.band[1]}%</span>`;
+    return `<tr><th scope="row">${escapeHtml(axis.label)}</th><td>${cell(axis.previous)}</td><td>${cell(axis.current)}</td><td>${historyProfileState[axis.state]}</td></tr>`;
+  }).join('');
+  return `<section class="history-profile"><h2>Perfil das duas leituras</h2><p>${escapeHtml(profile.scale)}</p><p>Traço: leitura anterior. Preenchido: leitura posterior.</p>${renderHistoryProfileSvg(profile)}<table class="history-profile-table"><thead><tr><th>Capacidade</th><th>Anterior</th><th>Posterior</th><th>Marca</th></tr></thead><tbody>${rows}</tbody></table></section>`;
+}
+
+function renderHistoryProfileSvg(profile: HistoryProfile): string {
+  const axes = profile.axes;
+  const count = axes.length;
+  const rings = [1, 2, 3, 4].map((level) => (
+    `<polygon points="${Array.from({ length: count }, (_, index) => radarCoordinate(count, index, level / 4).join(','))}" />`
+  )).join('');
+  const spokes = axes.map((_, index) => {
+    const [x, y] = radarCoordinate(count, index, 1);
+    return `<line class="radar-spoke" x1="210" y1="210" x2="${x}" y2="${y}" />`;
+  }).join('');
+  const polygon = (side: 'previous' | 'current', className: string) => {
+    if (count < 3) return '';
+    const points = axes.map((axis, index) => radarCoordinate(count, index, axis[side].index / 100).join(',')).join(' ');
+    return `<polygon class="${className}" points="${points}" />`;
+  };
+  const labels = axes.map((axis, index) => {
+    const [x, y] = radarCoordinate(count, index, 1.18);
+    return `<text class="radar-axis-label" x="${x}" y="${y}">${escapeHtml(axis.label)}</text>`;
+  }).join('');
+  return `<svg class="radar history-profile-svg" viewBox="0 0 420 420" role="img" aria-label="Perfil das duas leituras"><g class="radar-grid">${rings}${spokes}</g>${polygon('previous', 'radar-result-previous')}${polygon('current', 'radar-result-current')}<g class="radar-labels">${labels}</g></svg>`;
 }
 
 function renderEvolution(report: EvolutionReport): string {

@@ -415,7 +415,7 @@ export const layout = (title: string, content: string): string => `<!doctype htm
     .history-compare-marker--previous { top:5px; background:var(--surface); border:2px solid var(--ink3) }
     .history-compare-marker--current { top:18px; width:12px; height:12px; background:var(--accent); border:0 }
     .history-compare-target { position:absolute; top:0; width:1px; height:34px; background:var(--ink); opacity:.4; transform:translateX(-50%) }
-    .history-change-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px; margin:20px 0; padding-top:24px; border-top:1px solid var(--rule) }
+    .history-change-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:40px; margin:20px 0; padding-top:24px; border-top:1px solid var(--rule) } .history-profile{margin:16px 0} .history-profile h2{margin:0 0 .35rem;font-size:1.05rem} .history-profile p{margin:0 0 .75rem;color:var(--ink2);font-size:14px;max-width:62ch} .history-profile-table{width:100%;border-collapse:collapse;font-size:14px} .history-profile-table th,.history-profile-table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule)} .radar-result-previous{fill:transparent;stroke:var(--ink3);stroke-width:2;stroke-dasharray:5 3} .radar-result-current{fill:color-mix(in srgb, var(--accent) 28%, transparent);stroke:var(--accent);stroke-width:3}
     .history-change-column h3 { margin:0 0 8px; font-size:12px; letter-spacing:.08em; text-transform:uppercase; font-weight:600; color:var(--ink3) }
     .history-change-column ul { list-style:none; margin:0; padding:0 }
     .history-change-column li { padding:10px 0; border-top:1px solid var(--rule); font-weight:600 }

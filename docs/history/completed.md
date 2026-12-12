@@ -1,5 +1,12 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-12 — Histórico sobrepõe o perfil das duas leituras
+
+- Capacidades com posterior nas duas leituras formam um radar na escala
+  de 0 a 100. O desenho mostra o formato; valor, faixa e marca ficam na
+  tabela. Eixo sem par não entra. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-12 — Histórico nomeia a lista vazia
 
 - Melhorou vazio diz que nenhuma capacidade teve avanço provável. Piorou

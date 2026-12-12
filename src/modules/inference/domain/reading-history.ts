@@ -4,8 +4,9 @@ import {
   type ChangeAssessment,
 } from '../../measurement/domain/change-detection.js';
 import type { StageDistribution } from '../../measurement/domain/measurement-params.js';
-import type { EvolutionReport, UnitCorrespondenceLink } from './evolution-report.js';
+import type { EvolutionNodeState, EvolutionReport, UnitCorrespondenceLink } from './evolution-report.js';
 import { projectEvolutionReport } from './evolution-report.js';
+import { projectStageReading } from './ficha-node.js';
 
 export type IndexReadingContext = {
   findingPatterns: string[];
@@ -91,6 +92,21 @@ export type PublishedHistoryReading = {
   target?: number;
 };
 
+export const HISTORY_PROFILE_SCALE = 'Escala de 0 a 100. O radar mostra o formato; valor e faixa ficam na tabela.';
+
+export type HistoryProfileAxis = {
+  id: string;
+  label: string;
+  previous: { index: number; band: [number, number] };
+  current: { index: number; band: [number, number] };
+  state: EvolutionNodeState;
+};
+
+export type HistoryProfile = {
+  scale: typeof HISTORY_PROFILE_SCALE;
+  axes: HistoryProfileAxis[];
+};
+
 export type HistoryPage = HistoryAssessment & {
   options: HistoryOption[];
   caution: string;
@@ -100,6 +116,8 @@ export type HistoryPage = HistoryAssessment & {
   /** Ausente sem par de leituras. */
   previousReading?: PublishedHistoryReading;
   currentReading?: PublishedHistoryReading;
+  /** Ausente quando nenhuma capacidade tem posterior nas duas leituras. */
+  profile?: HistoryProfile;
 };
 
 function publishReading(reading: IndexReading): PublishedHistoryReading {
@@ -136,12 +154,14 @@ export function projectHistoryComparison(input: {
   const history = projectHistoryAssessment({ previous: selected, current });
   const targetChip = storedTargetChip(selected, current);
   const publishedChip = targetChip !== undefined ? { targetChip } : {};
+  const profile = historyProfile(selected, current);
+  const publishedProfile = profile ? { profile } : {};
   const publishedPair = {
     previousReading: publishReading(selected),
     currentReading: publishReading(current),
   };
   if (!selected.distribution || !current.distribution) {
-    return { ...history, options, caution: historyCaution, ...publishedChip, ...publishedPair };
+    return { ...history, options, caution: historyCaution, ...publishedChip, ...publishedPair, ...publishedProfile };
   }
   const previousCapabilities = new Map((selected.context?.capabilities ?? []).map((item) => [item.id, item]));
   const leafNodes = (current.context?.capabilities ?? []).flatMap((item) => {
@@ -182,6 +202,28 @@ export function projectHistoryComparison(input: {
     caution: historyCaution,
     ...publishedChip,
     ...publishedPair,
+    ...publishedProfile,
     ...(leavesCompared ? {} : { capabilityGap: 'A posterior de cada capacidade ainda não é guardada entre leituras.' }),
   };
+}
+
+function historyProfile(previous: IndexReading, current: IndexReading): HistoryProfile | undefined {
+  const previousCapabilities = new Map((previous.context?.capabilities ?? []).map((item) => [item.id, item]));
+  const axes = (current.context?.capabilities ?? []).flatMap((item) => {
+    const prior = previousCapabilities.get(item.id);
+    if (!prior) return [];
+    const earlier = projectStageReading(prior.distribution);
+    const later = projectStageReading(item.distribution);
+    const change = assessStageChange(prior.distribution, item.distribution).change;
+    const state: EvolutionNodeState = change === 'improved' ? 'advanced' : change;
+    return [{
+      id: item.id,
+      label: item.label,
+      previous: { index: earlier.index, band: earlier.band },
+      current: { index: later.index, band: later.band },
+      state,
+    }];
+  });
+  if (!axes.length) return undefined;
+  return { scale: HISTORY_PROFILE_SCALE, axes };
 }
