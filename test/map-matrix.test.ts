@@ -19,11 +19,10 @@ test('célula de estrutura nasce da cobertura da disciplina, não de um texto ú
       { path: 'Org/Delta', completed: 9, capabilities: [{ id: 'work-management', coverage: 1 }] },
     ],
   });
-  const gama = matrix.rows.find((row) => row.label === 'Gama');
   const delta = matrix.rows.find((row) => row.label === 'Delta');
-  assert.ok(gama);
+  assert.equal(matrix.rows.some((row) => row.label === 'Gama'), false);
+  assert.deepEqual(matrix.rolledUp, [{ label: 'Gama', parent: 'Org', completed: 2 }]);
   assert.ok(delta);
-  assert.ok(gama.cells.every((cell) => cell.kind === 'uncovered'));
   const deltaEntrega = delta.cells[columns.findIndex((column) => column.id === 'delivery')];
   const deltaDirecao = delta.cells[columns.findIndex((column) => column.id === 'product-direction')];
   assert.equal(deltaEntrega?.kind, 'unpublished');

@@ -93,8 +93,9 @@ test('uncovered e swatch NA permanecem SCobertura', () => {
     mapRadars: gapRadars,
     structure,
   });
-  const gama = html.slice(html.indexOf('Gama'), html.indexOf('Delta'));
-  assert.match(gama, /coverage-gap/);
+  const delta = html.slice(html.indexOf('Delta'));
+  assert.match(delta, /coverage-gap/);
+  assert.match(html, /Gama, em Org/);
 
   const served = layout('Mapa', '');
   const gap = cssRuleBody(served, /\.coverage-gap\s*\{([^}]+)\}/);

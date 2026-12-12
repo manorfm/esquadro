@@ -209,7 +209,7 @@ Copiar a **função**, nunca o caso Orbital:
 | Tela | Já existe | Falta (protótipo) |
 | --- | --- | --- |
 | Laudo | Casca 3 + gauge/barra/prognóstico 4 | Polimento; prova transversal |
-| Mapa | 6a–6d + radar por perspectiva e sobreposição dos dois perfis | Cartão do par com correção de escala |
+| Mapa | 6a–6d + radar por perspectiva, sobreposição dos dois perfis e lista do que subiu de nível | Cartão do par com correção de escala |
 | Ficha | Trilha + seções textuais + stage bars | Trilho numerado; nuvem/3 colunas Como está; cartão Menor experimento (Cynefin·grau·forma); grades tipadas |
 | Prontidão | Cartão 30px/48px + grade pré-requisitos (barra/%/gargalo) | Polimento visual fino |
 | Fronteira | Escada F0–F5 + stacks + fallback listas | Polimento fino ChartMark6 |

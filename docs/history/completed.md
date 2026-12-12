@@ -1,5 +1,12 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-12 — Mapa lista o que subiu de nível
+
+- No corte por estrutura, unidade com respostas e abaixo de 5 não ganha
+  linha. A lista nomeia a unidade e o pai, e diz que as respostas entram
+  no índice da área. Sem respostas, ou sem pai, não há marca. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-12 — Mapa marca o sistema aberto
 
 - A trilha do mapa mostra Tecnologia e o sistema do achado. Esse sistema

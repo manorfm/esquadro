@@ -11,9 +11,16 @@ export type MapCell =
   | { kind: 'estimate'; index: number; band?: [number, number]; coverage?: number }
   | { kind: 'divergence'; left: string; right: string; distancePoints?: number; interpretation?: string };
 
+export type RolledUpUnit = { label: string; parent: string; completed: number };
+
+export const STRUCTURE_ROLLUP_HEADING = 'O que subiu de nível';
+export const STRUCTURE_ROLLUP_NOTICE = 'As respostas entram no índice da área e não ganham linha.';
+
 export type StructureMatrix = {
   columns: MapColumn[];
   rows: Array<{ label: string; completed: number; cells: MapCell[] }>;
+  rolledUp?: RolledUpUnit[];
+  withheld?: string | null;
 };
 
 export type PerspectiveRadarAxis = {
@@ -277,17 +284,37 @@ export function disciplineColumns(map: OrganizationalAreaMap): MapColumn[] {
   })));
 }
 
+function unitParts(path: string): { label: string; parent?: string } {
+  const parts = path.split('/').map((part) => part.trim()).filter(Boolean);
+  const label = parts.at(-1) ?? path;
+  const parent = parts.length >= 2 ? parts.at(-2) : undefined;
+  return parent ? { label, parent } : { label };
+}
+
 export function projectStructureMatrix(input: {
   minimum: number;
   columns: MapColumn[];
   units: Array<{ path: string; completed: number; capabilities: StructureCapability[] }>;
 }): StructureMatrix {
-  const rows = input.units.map((unit) => ({
-    label: unit.path.split('/').at(-1) ?? unit.path,
-    completed: unit.completed,
-    cells: input.columns.map((column) => structureCell(unit, column, input.minimum)),
-  }));
-  return { columns: input.columns, rows };
+  const rolledUp: RolledUpUnit[] = [];
+  const rows = input.units.flatMap((unit) => {
+    const { label, parent } = unitParts(unit.path);
+    if (unit.completed < input.minimum) {
+      if (parent && unit.completed > 0) rolledUp.push({ label, parent, completed: unit.completed });
+      return [];
+    }
+    return [{
+      label,
+      completed: unit.completed,
+      cells: input.columns.map((column) => structureCell(unit, column, input.minimum)),
+    }];
+  });
+  return {
+    columns: input.columns,
+    rows,
+    rolledUp,
+    withheld: rolledUp.length ? STRUCTURE_ROLLUP_NOTICE : null,
+  };
 }
 
 function structureCell(

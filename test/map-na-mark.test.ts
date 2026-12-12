@@ -79,10 +79,9 @@ test('mapa estrutural sem cobertura usa coverage-gap e não inventa exemplo', ()
     mapRadars: gapRadars,
     structure,
   });
-  const gama = html.slice(html.indexOf('Gama'), html.indexOf('Delta'));
-  assert.match(gama, /coverage-gap/);
-  assert.doesNotMatch(gama, /índice não publicado/);
-  const delta = html.slice(html.indexOf('Delta'));
+  assert.match(html, /Gama, em Org/);
+  assert.doesNotMatch(html, /Gama \(2\)/);
+  const delta = html.slice(html.indexOf('Delta (9)'));
   assert.match(delta, /index-gap/);
   assert.match(delta, /coverage-gap/);
   assert.doesNotMatch(html, /Orbital/);

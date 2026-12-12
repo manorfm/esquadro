@@ -496,7 +496,10 @@ pts em `.divergence-distance` ≤12px; interpretação em title/aria ou
 `.divergence-interpretation`, sem `<p>` empilhado), e a legenda
 estrutural mostra `covered-swatch` e `coverage-swatch` — sem inventar
 percentual. O lead estrutural convida a passar o mouse para
-ver faixa e cobertura. Acima das abas, o `projectMapOverview` publica
+ver faixa e cobertura. Unidade com respostas e abaixo de 5 não ganha
+linha: a lista “O que subiu de nível” nomeia a unidade e o pai imediato,
+e diz que as respostas entram no índice da área. Sem respostas, ou sem
+pai no caminho, a unidade não entra nessa lista. Acima das abas, o `projectMapOverview` publica
 lead causal (path do achado: “O problema se concentra em {sistema › domínio}. Abra um bloco para descer até a capacidade.”). A trilha mostra Tecnologia e, quando o primeiro trecho do path é um sistema, esse sistema fica aberto, com a marca “aberto”. Os outros sistemas não ganham a marca. Índice Tecnologia quando o índice global
 publica, e quatro cartões de sistema com `publishSystemSlices` (índice
 só se a faixa do sistema publicar); método e aviso de uso vêm no

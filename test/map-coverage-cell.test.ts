@@ -46,9 +46,8 @@ test('matriz de estrutura pinta a célula que o domínio publicou e não um zero
   assert.match(html, /0% a 60% ou mais/);
   assert.doesNotMatch(html, />0%</);
   assert.doesNotMatch(html, />0</);
-  const gama = html.slice(html.indexOf('Gama'), html.indexOf('Delta'));
-  assert.match(gama, /coverage-gap/);
-  assert.doesNotMatch(gama, /índice não publicado/);
+  assert.match(html, /Gama, em Org/);
+  assert.doesNotMatch(html, /Gama \(2\)/);
   const delta = html.slice(html.indexOf('Delta'));
   assert.match(delta, /index-gap/);
   assert.match(delta, /coverage-gap/);
@@ -79,7 +78,7 @@ test('matriz de perspectiva desenha os dois relatos e omite quem ficou abaixo do
   assert.match(html, /Engenharia descreve a restrição no mesmo recorte/);
   assert.match(html, /Sem linha própria/);
   assert.match(html, /Dados teve menos de 5 pessoas/);
-  assert.doesNotMatch(html, /0%/);
+  assert.doesNotMatch(html, />0%</);
   assert.doesNotMatch(html, /Dados \(3\)/);
 });
 

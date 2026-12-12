@@ -261,9 +261,9 @@ test('estrutura com index publicado vira estimate; coberta sem index fica unpubl
       },
     ],
   });
-  const gama = belowMinimum.rows.find((row) => row.label === 'Gama');
-  assert.ok(gama);
-  assert.equal(gama.cells[deliveryIndex]?.kind, 'uncovered');
+  assert.equal(belowMinimum.rows.find((row) => row.label === 'Gama'), undefined);
+  assert.deepEqual(belowMinimum.rolledUp, [{ label: 'Gama', parent: 'Org', completed: 2 }]);
+  assert.equal(JSON.stringify(belowMinimum.rows).includes('41'), false);
 });
 
 test('estimate nunca inventa index a partir de level ou coverage', () => {
@@ -540,11 +540,10 @@ test('anti-mock: HTML e fixtures sem Orbital, 13%, 24%, Pix, Conta Digital, Inte
 
 test('regressão: cortes uncovered/unpublished e divergência sem magnitude e withholding <N', () => {
   const structure = regressionStructureFixture();
-  const gama = structure.rows.find((row) => row.label === 'Gama');
   const delta = structure.rows.find((row) => row.label === 'Delta');
-  assert.ok(gama);
+  assert.equal(structure.rows.some((row) => row.label === 'Gama'), false);
+  assert.deepEqual(structure.rolledUp, [{ label: 'Gama', parent: 'Org', completed: 2 }]);
   assert.ok(delta);
-  assert.ok(gama.cells.every((cell) => cell.kind === 'uncovered'));
   assert.equal(delta.cells[deliveryIndex]?.kind, 'unpublished');
 
   const perspectives = perspectivesTextualFixture();
@@ -567,7 +566,8 @@ test('regressão: cortes uncovered/unpublished e divergência sem magnitude e wi
     mapRadars: gapRadars,
     structure,
   });
-  assert.match(htmlEst, /Gama/);
+  assert.match(htmlEst, /Gama, em Org/);
+  assert.doesNotMatch(htmlEst, /Gama \(2\)/);
   assert.match(htmlEst, /Delta/);
   assert.match(htmlEst, /coverage-gap/);
   assert.match(htmlEst, /coverage-cell/);

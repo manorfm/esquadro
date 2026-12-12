@@ -503,7 +503,7 @@ export const layout = (title: string, content: string): string => `<!doctype htm
     .report-tabs { display:flex; gap:4px; padding:4px; background:var(--sunk); border-radius:10px; width:max-content; margin:24px 0 }
     .report-tabs a { min-height:44px; padding:0 20px; border-radius:8px; display:inline-flex; align-items:center; text-decoration:none; color:var(--ink2) }
     .report-tabs a[aria-selected="true"] { background:var(--surface); color:var(--ink); font-weight:600 }
-    .report-matrix-block { display:flex; flex-direction:column; gap:14px }
+    .report-matrix-block { display:flex; flex-direction:column; gap:14px } .structure-rollup{margin:14px 0 0} .structure-rollup h3{margin:0 0 8px;font-size:16px} .structure-rollup ul{margin:0 0 8px;padding-left:18px} .structure-rollup p{margin:0;color:var(--ink2)}
     .report-matrix-legend { display:flex; flex-direction:column; gap:8px; max-width:64ch; color:var(--ink2); font-size:15px }
     .report-matrix-legend p { margin:0 }
     .coverage-swatch { display:inline-block; width:22px; height:12px; margin-right:6px; border-radius:4px; border:1px solid var(--na); background:repeating-linear-gradient(45deg, var(--na) 0 2px, transparent 2px 6px); vertical-align:-1px }

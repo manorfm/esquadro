@@ -6,7 +6,7 @@ import type { EvidenceGrade, TreatmentConduct } from '../inference/domain/treatm
 import { ACTIVE_CONDUCT_CAP, LATER_COLUMN_WAIT, conductAnchorId, conductDependencyArrow, cynefinLine, cynefinPracticeLine, evidenceGradeReading, learningModeReading, projectTreatmentMatrix } from '../inference/domain/treatment-contract.js';
 import type { PulseCatalogItem } from '../catalog/item-catalog.js';
 import type { FichaAction, FichaClose, FichaLine, FichaRelations, HowItIs, NodeDefinition, PreservePublication, ReportedReadings, StageReading } from '../inference/domain/ficha-node.js';
-import { mapCopy, structureHeatBand, type EngineeringDomains, type MapLegend, type MapOverview, type MapRadarPanel, type MapRadars, type PerspectiveMatrix, type PerspectiveOverlay, type PerspectiveRadar, type PerspectiveRadarAxis, type StructureMatrix } from '../inference/domain/map-matrix.js';
+import { mapCopy, STRUCTURE_ROLLUP_HEADING, structureHeatBand, type EngineeringDomains, type MapLegend, type MapOverview, type MapRadarPanel, type MapRadars, type PerspectiveMatrix, type PerspectiveOverlay, type PerspectiveRadar, type PerspectiveRadarAxis, type StructureMatrix } from '../inference/domain/map-matrix.js';
 import { RADAR_COMPRESSED_SCALE, radarDisplayScale } from '../inference/domain/radar-scale.js';
 import { projectSystemTiles, type FichaCrumb, type OrganizationalAreaMap, type OrganizationalAreaNode } from '../inference/domain/organizational-areas.js';
 import { bottleneckStatus, type ReadinessAssessment } from '../inference/domain/advanced-readiness.js';
@@ -440,11 +440,20 @@ function childHref(child: OrganizationalAreaNode, areaBase: string, capabilityBa
   return `${areaBase}/${child.id}`;
 }
 
+function renderStructureRollup(matrix: StructureMatrix): string {
+  const rolled = matrix.rolledUp ?? [];
+  if (!rolled.length) return '';
+  const items = rolled.map((unit) => `<li>${escapeHtml(`${unit.label}, em ${unit.parent}`)}</li>`).join('');
+  const notice = matrix.withheld ? `<p>${escapeHtml(matrix.withheld)}</p>` : '';
+  return `<section class="structure-rollup" aria-label="${escapeHtml(STRUCTURE_ROLLUP_HEADING)}"><h3>${escapeHtml(STRUCTURE_ROLLUP_HEADING)}</h3><ul>${items}</ul>${notice}</section>`;
+}
+
 function renderStructureCut(matrix: StructureMatrix | undefined): string {
-  if (!matrix?.rows.length) return '<p class="report-gap">Nenhuma unidade com leitura publicada.</p>';
+  const rollup = matrix ? renderStructureRollup(matrix) : '';
+  if (!matrix?.rows.length) return rollup || '<p class="report-gap">Nenhuma unidade com leitura publicada.</p>';
   const headers = matrix.columns.map((column) => `<th scope="col">${escapeHtml(column.label)}</th>`).join('');
   const rows = matrix.rows.map((row) => `<tr><th scope="row">${escapeHtml(row.label)} (${row.completed})</th>${renderCells(row.cells)}</tr>`).join('');
-  return `<section class="report-matrix-block"><div class="report-matrix-legend"><p>${escapeHtml(mapCopy.structureLead)}</p><p class="structure-heat-scale">${escapeHtml(mapCopy.heatScale)}</p><p><span class="structure-heat-swatch structure-heat--0-20" aria-hidden="true"></span>0–20</p><p><span class="structure-heat-swatch structure-heat--20-40" aria-hidden="true"></span>20–40</p><p><span class="structure-heat-swatch structure-heat--40-60" aria-hidden="true"></span>40–60</p><p><span class="structure-heat-swatch structure-heat--60-plus" aria-hidden="true"></span>60% ou mais</p><p><span class="covered-swatch" aria-hidden="true"></span>${escapeHtml(mapCopy.unpublished)}</p><p><span class="coverage-swatch" aria-hidden="true"></span>${escapeHtml(mapCopy.uncovered)}</p></div><table class="report-matrix"><thead><tr><th></th>${headers}</tr></thead><tbody>${rows}</tbody></table></section>`;
+  return `<section class="report-matrix-block"><div class="report-matrix-legend"><p>${escapeHtml(mapCopy.structureLead)}</p><p class="structure-heat-scale">${escapeHtml(mapCopy.heatScale)}</p><p><span class="structure-heat-swatch structure-heat--0-20" aria-hidden="true"></span>0–20</p><p><span class="structure-heat-swatch structure-heat--20-40" aria-hidden="true"></span>20–40</p><p><span class="structure-heat-swatch structure-heat--40-60" aria-hidden="true"></span>40–60</p><p><span class="structure-heat-swatch structure-heat--60-plus" aria-hidden="true"></span>60% ou mais</p><p><span class="covered-swatch" aria-hidden="true"></span>${escapeHtml(mapCopy.unpublished)}</p><p><span class="coverage-swatch" aria-hidden="true"></span>${escapeHtml(mapCopy.uncovered)}</p></div><table class="report-matrix"><thead><tr><th></th>${headers}</tr></thead><tbody>${rows}</tbody></table></section>${rollup}`;
 }
 
 function renderPerspectiveCut(matrix: PerspectiveMatrix | undefined): string {
