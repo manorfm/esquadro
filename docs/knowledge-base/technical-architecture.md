@@ -174,6 +174,9 @@ duas faixas estão separadas, ou só se encontram no extremo, o laudo diz
 que a diferença é provável. Trecho em comum, ou o mesmo ponto, não ganha
 essa frase. Recorte ausente continua lacuna e não herda o índice geral. Porte, regulação e
 estágio não são campos vazios.
+No prognóstico publicado, faixas com trecho em comum, ou o mesmo ponto,
+dizem que a sobreposição é direção, não promessa. Faixas separadas, ou
+que só se encontram no extremo, não ganham essa frase.
 Onde o modelo vigente (`m2` por padrão; `m1` só quando o instrumento o
 declara) não mede índice, faixa, alvo ou prognóstico, o bloco declara a
 lacuna com o rótulo correto do modelo. Não publica o exemplo numérico do

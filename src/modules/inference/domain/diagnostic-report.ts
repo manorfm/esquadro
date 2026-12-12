@@ -282,6 +282,20 @@ export function probableSliceDifference(
   return separated || endpointOnly ? PROBABLE_SLICE_DIFFERENCE : undefined;
 }
 
+export const PROGNOSIS_OVERLAP_DIRECTION = 'Faixas que se sobrepõem são direção, não promessa.';
+
+/** Trecho em comum, ou o mesmo ponto. Separadas, ou só no extremo, não contam. */
+export function prognosisOverlapDirection(
+  withoutTreatment: LaudoPublishedReading,
+  withTreatment: LaudoPublishedReading,
+): string | undefined {
+  const left = withoutTreatment.band[0] <= withTreatment.band[0] ? withoutTreatment.band : withTreatment.band;
+  const right = left === withoutTreatment.band ? withTreatment.band : withoutTreatment.band;
+  const separated = left[1] < right[0];
+  const endpointOnly = left[1] === right[0] && left[0] < right[1];
+  return separated || endpointOnly ? undefined : PROGNOSIS_OVERLAP_DIRECTION;
+}
+
 const systemSliceIds = ['product', 'engineering', 'operations', 'organization'] as const;
 type SystemSliceId = (typeof systemSliceIds)[number];
 

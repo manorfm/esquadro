@@ -1,5 +1,12 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-12 — Prognóstico diz que a sobreposição é direção
+
+- Quando as faixas sem tratamento e com tratamento têm trecho em comum,
+  ou são o mesmo ponto, o laudo diz que isso é direção, não promessa.
+  Faixas separadas não ganham a frase. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-12 — Laudo diz quando a diferença técnica é provável
 
 - Se as faixas técnica e organizacional estão separadas, ou só se

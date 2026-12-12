@@ -1,7 +1,7 @@
 import { escapeHtml } from '../../shared/html.js';
 import { CapabilityTaxonomy } from '../inference/domain/capability-taxonomy.js';
 import { uniqueFindingsByPattern, type OutcomeFinding } from '../inference/domain/report-outcome.js';
-import { instrumentChrome, type DiagnosticLaudo, type AudienceReading } from '../inference/domain/diagnostic-report.js';
+import { instrumentChrome, prognosisOverlapDirection, type DiagnosticLaudo, type AudienceReading } from '../inference/domain/diagnostic-report.js';
 import type { EvidenceGrade, TreatmentConduct } from '../inference/domain/treatment-contract.js';
 import { ACTIVE_CONDUCT_CAP, LATER_COLUMN_WAIT, conductAnchorId, conductDependencyArrow, cynefinLine, cynefinPracticeLine, evidenceGradeReading, learningModeReading, projectTreatmentMatrix } from '../inference/domain/treatment-contract.js';
 import type { PulseCatalogItem } from '../catalog/item-catalog.js';
@@ -234,7 +234,9 @@ function renderPrognosis(prognosis: DiagnosticLaudo['prognosis']): string {
     const gap = `<p class="report-gap">${escapeHtml(prognosis.gap)}</p>`;
     return `<div class="report-prognosis">${renderPrognosisSide('Sem tratamento', gap)}${renderPrognosisSide('Com tratamento', gap)}</div>`;
   }
-  return `<div class="report-prognosis">${renderPrognosisSide('Sem tratamento', renderPublishedPrognosisSide(prognosis.withoutTreatment))}${renderPrognosisSide('Com tratamento', renderPublishedPrognosisSide(prognosis.withTreatment))}</div>`;
+  const overlap = prognosisOverlapDirection(prognosis.withoutTreatment, prognosis.withTreatment);
+  const note = overlap ? `<p class="report-prognosis-overlap">${escapeHtml(overlap)}</p>` : '';
+  return `<div class="report-prognosis">${renderPrognosisSide('Sem tratamento', renderPublishedPrognosisSide(prognosis.withoutTreatment))}${renderPrognosisSide('Com tratamento', renderPublishedPrognosisSide(prognosis.withTreatment))}${note}</div>`;
 }
 
 function supportMarks(support: string): number {
