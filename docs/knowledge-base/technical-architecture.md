@@ -205,8 +205,13 @@ e desenha `.history-compare` com percentuais, faixas e trilho dual
 (`.history-compare-bands`) na escala 0–100; a linha de alvo
 (`.history-compare-target`) só entra quando as duas fotografias
 guardaram alvo. A grade `.history-change-grid` lista Melhorou e Piorou
-a partir de `evolution.nodes` (advanced/regressed); sem evolução, as
-colunas ficam com lacuna e não inventam folhas. Folha com posterior nas
+a partir de `evolution.nodes` (advanced/regressed). Melhorou vazio diz
+“Nenhuma capacidade com avanço provável.” Piorou vazio diz “Todas
+avançaram.” só quando toda capacidade comparada avançou; sem essa
+leitura, a coluna não afirma o avanço. Achado encerrado vazio diz
+“Nenhum achado encerrado.” Achado novo vazio diz “Nenhum achado novo
+continua aberto.” Sem evolução, as colunas ficam com lacuna e não
+inventam folhas. Folha com posterior nas
 duas fotografias publica avançou, regrediu, estável ou incerto; sem essa
 posterior, a página declara a lacuna. O chip de alvo aparece só quando
 as duas leituras guardadas incluem alvo; sem alvo numa delas, a página

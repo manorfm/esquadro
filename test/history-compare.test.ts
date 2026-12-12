@@ -4,6 +4,7 @@
  */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { projectEvolutionReport } from '../src/modules/inference/domain/evolution-report.js';
 import { projectHistoryComparison } from '../src/modules/inference/domain/reading-history.js';
 import type { HistoryPage, IndexReading } from '../src/modules/inference/domain/reading-history.js';
 import { renderHistoryPage } from '../src/modules/projects/diagnostic-report-view.js';
@@ -217,6 +218,45 @@ test('history-change-grid Melhorou e Piorou a partir de evolution.nodes', () => 
   assert.equal(improved.includes('Observabilidade'), false);
   assert.equal(regressed.includes('Observabilidade'), true);
   assert.equal(regressed.includes('Resposta a incidente'), false);
+});
+
+test('listas vazias do histórico usam a frase do desenho sem inventar avanço', () => {
+  const pair = {
+    previousReading: { label: 'Março', index: 20, band: [10, 30] as [number, number] },
+    currentReading: { label: 'Outubro', index: 70, band: [60, 80] as [number, number] },
+  };
+  const allAdvanced = projectEvolutionReport({
+    nodes: [{
+      leafId: 'work-management',
+      label: 'Gestão do trabalho',
+      previous: peaked(1),
+      current: peaked(3),
+    }],
+  });
+  const advancedHtml = renderHistoryPage({ ...pair, evolution: allAdvanced });
+  assert.match(changeColumn(advancedHtml, 'Melhorou'), /Gestão do trabalho/);
+  assert.match(changeColumn(advancedHtml, 'Piorou'), /Todas avançaram/);
+  assert.match(advancedHtml, /Nenhum achado encerrado\./);
+  assert.match(advancedHtml, /Nenhum achado novo continua aberto\./);
+  assert.doesNotMatch(advancedHtml, /Nenhum achado encerrado entre as leituras|Nenhum achado novo entre as leituras/);
+
+  const onlyRegressed = projectEvolutionReport({
+    nodes: [{
+      leafId: 'incident-management',
+      label: 'Gestão de incidente',
+      previous: peaked(3),
+      current: peaked(1),
+    }],
+  });
+  const regressedHtml = renderHistoryPage({ ...pair, evolution: onlyRegressed });
+  assert.match(changeColumn(regressedHtml, 'Melhorou'), /Nenhuma capacidade com avanço provável/);
+  assert.match(changeColumn(regressedHtml, 'Piorou'), /Gestão de incidente/);
+  assert.doesNotMatch(changeColumn(regressedHtml, 'Piorou'), /Todas avançaram/);
+
+  const noneHtml = renderHistoryPage(pair);
+  assert.match(changeColumn(noneHtml, 'Melhorou'), /Nenhuma capacidade com avanço provável/);
+  assert.doesNotMatch(changeColumn(noneHtml, 'Piorou'), /Todas avançaram/);
+  assert.doesNotMatch(noneHtml, /Orbital|\b13%\b|\b24%/);
 });
 
 test('sem evolution nao inventa listas de folhas no change-grid', () => {

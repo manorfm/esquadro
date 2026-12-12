@@ -12,6 +12,7 @@ import { bottleneckStatus, type ReadinessAssessment } from '../inference/domain/
 import { namedKeyBehavior, projectFrontierLadder, type FrontierBrief, type FrontierLadderPlace } from '../inference/domain/learning-frontier.js';
 import { sophisticationCornerFigure } from '../inference/domain/sophistication-matrix.js';
 import type { AreaWalkthrough, WalkthroughMilestone } from '../inference/domain/area-walkthrough.js';
+import { historyEmptyCopy, historyRestEmptyPhrase } from '../inference/domain/evolution-report.js';
 import type { EvolutionReport } from '../inference/domain/evolution-report.js';
 
 export type ReportPageId = 'laudo' | 'map' | 'node' | 'readiness' | 'frontier' | 'treatment' | 'walkthrough' | 'history' | 'audiences';
@@ -1003,15 +1004,16 @@ function renderHistoryCompare(previous: HistoryReadingView, current: HistoryRead
 }
 
 function renderHistoryChangeGrid(evolution?: EvolutionReport): string {
-  const advanced = evolution?.nodes.filter((node) => node.state === 'advanced') ?? [];
-  const regressed = evolution?.nodes.filter((node) => node.state === 'regressed') ?? [];
-  const column = (heading: string, nodes: Array<{ label: string }>) => {
-    const body = nodes.length
-      ? `<ul>${nodes.map((node) => `<li>${escapeHtml(node.label)}</li>`).join('')}</ul>`
-      : '<p class="report-gap">Nenhuma mudança publicada neste intervalo.</p>';
+  const nodes = evolution?.nodes ?? [];
+  const advanced = nodes.filter((node) => node.state === 'advanced');
+  const regressed = nodes.filter((node) => node.state === 'regressed');
+  const column = (heading: string, items: Array<{ label: string }>, empty: string) => {
+    const body = items.length
+      ? `<ul>${items.map((node) => `<li>${escapeHtml(node.label)}</li>`).join('')}</ul>`
+      : `<p class="report-gap">${escapeHtml(empty)}</p>`;
     return `<div class="history-change-column"><h3>${heading}</h3>${body}</div>`;
   };
-  return `<section class="history-change-grid">${column('Melhorou', advanced)}${column('Piorou', regressed)}</section>`;
+  return `<section class="history-change-grid">${column('Melhorou', advanced, historyEmptyCopy.noProbableAdvance)}${column('Piorou', regressed, historyRestEmptyPhrase(nodes))}</section>`;
 }
 
 export function renderHistoryPage(input: {
@@ -1078,10 +1080,10 @@ function renderEvolution(report: EvolutionReport): string {
     : '<p class="report-gap">Sem nós comparáveis entre as duas leituras.</p>';
   const closed = report.findings.closed.length
     ? `<p>Achados encerrados: ${report.findings.closed.map(escapeHtml).join(', ')}.</p>`
-    : '<p>Nenhum achado encerrado entre as leituras.</p>';
+    : `<p class="report-gap">${historyEmptyCopy.noClosedFinding}</p>`;
   const opened = report.findings.opened.length
     ? `<p>Achados novos: ${report.findings.opened.map(escapeHtml).join(', ')}.</p>`
-    : '<p>Nenhum achado novo entre as leituras.</p>';
+    : `<p class="report-gap">${historyEmptyCopy.noNewFindingStillOpen}</p>`;
   const kindLabel = {
     same: 'mesma',
     renamed: 'renomeada',

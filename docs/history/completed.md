@@ -1,5 +1,12 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-12 — Histórico nomeia a lista vazia
+
+- Melhorou vazio diz que nenhuma capacidade teve avanço provável. Piorou
+  vazio diz que todas avançaram só quando a comparação mostra isso.
+  Achado encerrado e achado novo vazios usam a frase do desenho. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-11 — Mapa diz onde o problema se concentra
 
 - O lead do mapa nomeia o sistema e o domínio do achado e pede para abrir

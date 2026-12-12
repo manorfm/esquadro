@@ -72,6 +72,19 @@ const stateFromChange = (change: StageChange): EvolutionNodeState => {
   return 'uncertain';
 };
 
+export const historyEmptyCopy = {
+  noProbableAdvance: 'Nenhuma capacidade com avanço provável.',
+  allAdvanced: 'Todas avançaram.',
+  noClosedFinding: 'Nenhum achado encerrado.',
+  noNewFindingStillOpen: 'Nenhum achado novo continua aberto.',
+  noPublishedChange: 'Nenhuma mudança publicada neste intervalo.',
+} as const;
+
+export function historyRestEmptyPhrase(nodes: ReadonlyArray<{ state: EvolutionNodeState }>): string {
+  if (nodes.length > 0 && nodes.every((node) => node.state === 'advanced')) return historyEmptyCopy.allAdvanced;
+  return historyEmptyCopy.noPublishedChange;
+}
+
 const stateReading: Record<EvolutionNodeState, string> = {
   advanced: 'Avançou',
   regressed: 'Regrediu',
