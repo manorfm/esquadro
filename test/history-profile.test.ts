@@ -57,7 +57,7 @@ test('perfil sobreposto usa o índice da posterior compartilhada e omite eixo se
   assert.equal(page.profile?.axes[0]?.state, 'advanced');
   assert.equal(page.profile?.axes[1]?.state, 'stable');
   assert.equal(page.profile?.axes[2]?.state, 'regressed');
-  assert.match(page.profile?.scale ?? '', /0 a 100/);
+  assert.match(page.profile?.scale ?? '', /anel externo é 60%/);
   assert.equal(page.profile?.axes.some((axis) => axis.id === 'learn'), false);
 });
 
@@ -65,7 +65,7 @@ test('radar do histórico mostra o formato e deixa valor e faixa na tabela', () 
   const page = projectHistoryComparison({ readings: [previous, current] });
   const html = renderHistoryPage(page);
   const profile = html.match(/class="history-profile"[\s\S]*?<\/section>/)?.[0] ?? '';
-  assert.match(profile, /Escala de 0 a 100/);
+  assert.match(profile, /anel externo é 60%/);
   assert.match(profile, /O radar mostra o formato/);
   const svg = profile.match(/<svg[\s\S]*?<\/svg>/)?.[0] ?? '';
   assert.match(svg, /radar-result-previous/);

@@ -162,8 +162,8 @@ bandas comparativas + linha de alvo**; chips de perfil; “Cada
 capacidade”; grade Melhorou \| Piorou; Achados; Note Atenção. Produto:
 `previousReading`/`currentReading`, `.history-compare` (bands 0–100,
 alvo só com os dois guardados), `.history-change-grid` Melhorou\|Piorou
-a partir de `evolution.nodes`, mais P(·), evolução e Atenção. Escala do
-produto é 0–100 (não o “0 a 60%” do mock).
+a partir de `evolution.nodes`, mais P(·), evolução e Atenção. O radar
+declara a escala comprimida: o anel externo é 60%.
 
 ### Visão por público — composição
 

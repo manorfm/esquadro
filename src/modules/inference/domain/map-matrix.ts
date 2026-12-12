@@ -183,6 +183,8 @@ export type MapRadars = {
 };
 
 const RADARS_NOTICE = 'Eixo não avaliado fica fora do polígono e não vale zero.';
+
+export { RADAR_COMPRESSED_SCALE, RADAR_DISPLAY_CEILING, radarDisplayScale } from './radar-scale.js';
 const DOMAINS_RADAR_TITLE = 'Engenharia: perfil dos domínios';
 const CAPABILITIES_RADAR_TITLE = 'Tecnologia: perfil das capacidades';
 

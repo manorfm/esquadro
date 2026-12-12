@@ -205,7 +205,8 @@ e desenha `.history-compare` com percentuais, faixas e trilho dual
 (`.history-compare-bands`) na escala 0–100; a linha de alvo
 (`.history-compare-target`) só entra quando as duas fotografias
 guardaram alvo. Quando a mesma capacidade tem posterior nas duas
-leituras, `.history-profile` sobrepõe os dois perfis na escala de 0 a 100:
+leituras, `.history-profile` sobrepõe os dois perfis na mesma escala
+comprimida (anel externo em 60%):
 o radar mostra o formato e a tabela guarda valor, faixa e a marca da
 conta de estágio. Capacidade sem par fica de fora. A grade `.history-change-grid` lista Melhorou e Piorou
 a partir de `evolution.nodes` (advanced/regressed). Melhorou vazio diz
@@ -495,8 +496,10 @@ Engenharia na ordem do modelo com `publishDomainSlices` — índice/faixa
 só se o domínio publicar; senão “Não avaliado” (não zero). Em seguida,
 `projectMapRadars` monta dois radars (5 domínios de Engenharia e 8
 pilares via `publishPillarSlices`), com polígono só para eixos
-publicados (≥3) na escala de índice 0–100; eixo não avaliado fica fora
-do polígono e não vale zero. O radar de recorte de unidade
+publicados (≥3). O anel externo é 60%: o raio é `min(1, índice/60)` e
+a página declara a escala comprimida. Acima de 60% fica no anel. O
+rótulo continua o índice publicado. Eixo não avaliado fica fora do
+polígono e não vale zero. O radar de recorte de unidade
 (`renderCapabilityRadar`) permanece em estágio 0–4.
 
 `capability-reference.ts` mantém o catálogo comparativo imutável

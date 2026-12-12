@@ -7,6 +7,7 @@ import { ACTIVE_CONDUCT_CAP, LATER_COLUMN_WAIT, conductAnchorId, conductDependen
 import type { PulseCatalogItem } from '../catalog/item-catalog.js';
 import type { FichaAction, FichaClose, FichaLine, FichaRelations, HowItIs, NodeDefinition, PreservePublication, ReportedReadings, StageReading } from '../inference/domain/ficha-node.js';
 import { mapCopy, structureHeatBand, type EngineeringDomains, type MapLegend, type MapOverview, type MapRadarPanel, type MapRadars, type PerspectiveMatrix, type PerspectiveOverlay, type PerspectiveRadar, type PerspectiveRadarAxis, type StructureMatrix } from '../inference/domain/map-matrix.js';
+import { RADAR_COMPRESSED_SCALE, radarDisplayScale } from '../inference/domain/radar-scale.js';
 import { projectSystemTiles, type FichaCrumb, type OrganizationalAreaMap, type OrganizationalAreaNode } from '../inference/domain/organizational-areas.js';
 import { bottleneckStatus, type ReadinessAssessment } from '../inference/domain/advanced-readiness.js';
 import { namedKeyBehavior, projectFrontierLadder, type FrontierBrief, type FrontierLadderPlace } from '../inference/domain/learning-frontier.js';
@@ -310,6 +311,7 @@ export function renderMapPage(input: {
 
 function renderMapRadars(radars: MapRadars): string {
   return `<section class="map-radars" aria-label="Radars do mapa">
+    <p>${escapeHtml(RADAR_COMPRESSED_SCALE)}</p>
     <div class="map-radars-grid">
       ${renderMapRadarPanel(radars.domains)}
       ${renderMapRadarPanel(radars.capabilities)}
@@ -344,7 +346,7 @@ function renderMapRadarSvg(panel: MapRadarPanel): string {
     axis.state === 'published' && axis.reading ? [{ index, reading: axis.reading }] : []
   ));
   const polygon = published.length >= 3
-    ? `<polygon class="radar-result" points="${published.map(({ index, reading }) => point(index, reading.index / 100)).join(' ')}" />`
+    ? `<polygon class="radar-result" points="${published.map(({ index, reading }) => point(index, radarDisplayScale(reading.index))).join(' ')}" />`
     : '';
   const labels = axes.map((axis, index) => {
     const [x, y] = point(index, 1.18).split(',');
@@ -358,7 +360,7 @@ function renderMapRadarSvg(panel: MapRadarPanel): string {
       const [x, y] = point(index, 1.18).split(',');
       return `<g class="radar-marker map-radar-unassessed" role="img" aria-label="${escapeHtml(axis.label)}: Não avaliado"><circle cx="${x}" cy="${y}" r="6"/></g>`;
     }
-    const [x, y] = point(index, axis.reading.index / 100).split(',');
+    const [x, y] = point(index, radarDisplayScale(axis.reading.index)).split(',');
     return `<g class="radar-point" role="img" aria-label="${escapeHtml(axis.label)}: ${axis.reading.index}%"><circle cx="${x}" cy="${y}" r="7"/></g>`;
   }).join('');
   return `<svg class="radar map-radar" viewBox="0 0 420 420" role="img" aria-label="${escapeHtml(panel.title)}"><g class="radar-grid">${rings}${spokes}</g>${polygon}<g class="radar-labels">${labels}</g><g class="radar-markers">${markers}</g></svg>`;
@@ -446,7 +448,7 @@ function peopleLabel(count: number): string {
 function renderPerspectiveRadars(radars: PerspectiveRadar[]): string {
   if (!radars.length) return '';
   const cards = radars.map((radar) => `<article class="perspective-radar"><h3>${escapeHtml(radar.label)}</h3><p>${peopleLabel(radar.completed)}</p>${renderPerspectiveRadarSvg(radar)}</article>`).join('');
-  return `<section class="perspective-radars" aria-label="Radares por perspectiva"><p>Mesma escala e a mesma ordem de eixos da matriz. A primeira capacidade fica no topo. Eixo sem cobertura fica pontilhado e não vale zero.</p>${cards}</section>`;
+  return `<section class="perspective-radars" aria-label="Radares por perspectiva"><p>${escapeHtml(RADAR_COMPRESSED_SCALE)} Mesma ordem de eixos da matriz, com a primeira capacidade no topo. Eixo sem cobertura fica pontilhado e não vale zero.</p>${cards}</section>`;
 }
 
 function renderPerspectiveOverlay(matrix: PerspectiveMatrix): string {
@@ -479,7 +481,7 @@ function radarRings(count: number): string {
 function publishedRadarPoints(axes: PerspectiveRadarAxis[]): string {
   return axes.flatMap((axis, index) => (
     axis.state === 'published' && axis.index !== undefined
-      ? [radarCoordinate(axes.length, index, axis.index / 100).join(',')]
+      ? [radarCoordinate(axes.length, index, radarDisplayScale(axis.index)).join(',')]
       : []
   )).join(' ');
 }
@@ -1099,7 +1101,7 @@ function renderHistoryProfileSvg(profile: HistoryProfile): string {
   }).join('');
   const polygon = (side: 'previous' | 'current', className: string) => {
     if (count < 3) return '';
-    const points = axes.map((axis, index) => radarCoordinate(count, index, axis[side].index / 100).join(',')).join(' ');
+    const points = axes.map((axis, index) => radarCoordinate(count, index, radarDisplayScale(axis[side].index)).join(',')).join(' ');
     return `<polygon class="${className}" points="${points}" />`;
   };
   const labels = axes.map((axis, index) => {

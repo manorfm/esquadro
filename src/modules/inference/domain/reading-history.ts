@@ -7,6 +7,7 @@ import type { StageDistribution } from '../../measurement/domain/measurement-par
 import type { EvolutionNodeState, EvolutionReport, UnitCorrespondenceLink } from './evolution-report.js';
 import { projectEvolutionReport } from './evolution-report.js';
 import { projectStageReading } from './ficha-node.js';
+import { RADAR_COMPRESSED_SCALE } from './radar-scale.js';
 
 export type IndexReadingContext = {
   findingPatterns: string[];
@@ -92,7 +93,7 @@ export type PublishedHistoryReading = {
   target?: number;
 };
 
-export const HISTORY_PROFILE_SCALE = 'Escala de 0 a 100. O radar mostra o formato; valor e faixa ficam na tabela.';
+export const HISTORY_PROFILE_SCALE = `${RADAR_COMPRESSED_SCALE} Valor e faixa ficam na tabela.`;
 
 export type HistoryProfileAxis = {
   id: string;

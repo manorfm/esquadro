@@ -1,10 +1,16 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-12 — Radar declara a escala comprimida
+
+- O anel externo dos radares é 60%. Acima disso o ponto fica no anel, e
+  a página diz a escala. O rótulo continua o índice publicado. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-12 — Histórico sobrepõe o perfil das duas leituras
 
-- Capacidades com posterior nas duas leituras formam um radar na escala
-  de 0 a 100. O desenho mostra o formato; valor, faixa e marca ficam na
-  tabela. Eixo sem par não entra. Ver
+- Capacidades com posterior nas duas leituras formam um radar. O
+  desenho mostra o formato; valor, faixa e marca ficam na tabela. Eixo
+  sem par não entra. Ver
   [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
 
 ## 2026-12-12 — Histórico nomeia a lista vazia
