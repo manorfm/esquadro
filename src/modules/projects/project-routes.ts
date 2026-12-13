@@ -10,7 +10,7 @@ import { ProjectService } from './project-service.js';
 import type { Database } from '../../shared/database.js';
 import type { DiagnosticPosterior } from '../inference/domain/bayesian-inference-engine.js';
 import { CapabilityTaxonomy, organizationalCapabilityIds } from '../inference/domain/capability-taxonomy.js';
-import { findAreaPath, projectFichaTrail, projectSystemTiles, type OrganizationalAreaMap, type OrganizationalAreaNode } from '../inference/domain/organizational-areas.js';
+import { findAreaPath, projectFichaArea, projectFichaTrail, projectSystemTiles, type OrganizationalAreaMap, type OrganizationalAreaNode } from '../inference/domain/organizational-areas.js';
 import { decideReportOutcome, distinctiveScopes, findingScopeOccurrences, uniqueConfirmedCauses, uniqueFindingsByPattern, type ConfirmedCause, type FindingScopeOccurrence, type OutcomeFinding, type ReportOutcome } from '../inference/domain/report-outcome.js';
 import { guidanceFor, type SolutionGuidance } from '../inference/domain/solution-guidance.js';
 import type { PilotReport } from '../inference/domain/pilot-evaluation.js';
@@ -416,8 +416,10 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
           : `${coverage}<p class="notice">Esta capacidade ainda não possui variedade temática suficiente para publicar uma nota.${breadth} Ela não foi calculada como zero.</p>`;
         return `<div class="report-home">${discipline}<details class="methodology consistency-detail"><summary>Consistência do comportamento neste recorte</summary>${status}</details>${measure}</div>`;
       })();
+    const area = projectFichaArea({ map: report.organizationalAreas, capabilityId: selected.id });
     const card = renderNodeCard({
       title: selected.label,
+      ...(area ? { area } : {}),
       trail: projectFichaTrail({
         map: report.organizationalAreas,
         capabilityId: selected.id,

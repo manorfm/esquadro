@@ -1,5 +1,11 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-12 — Ficha marca a área com um chip
+
+- O chip nomeia o sistema que contém o nó. O domínio dentro do sistema
+  não vira chip. Nó fora do mapa não ganha chip. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-12 — Mapa abre o cartão do par marcado
 
 - Cada coluna com os dois lados da divergência vira um cartão, com a

@@ -187,6 +187,16 @@ export function projectFichaTrail(input: {
   ];
 }
 
+/** Sistema que contém o nó. O domínio dentro do sistema não é a área. */
+export function projectFichaArea(input: {
+  map: OrganizationalAreaMap;
+  capabilityId: string;
+}): { id: string; label: string } | undefined {
+  const system = findAreaPath(input.map, input.capabilityId)?.find((node) => node.kind === 'system');
+  if (!system) return undefined;
+  return { id: system.id, label: system.label };
+}
+
 export function findAreaPath(map: OrganizationalAreaMap, id: string): OrganizationalAreaNode[] | undefined {
   const search = (nodes: OrganizationalAreaNode[], ancestors: OrganizationalAreaNode[] = []): OrganizationalAreaNode[] | undefined => {
     for (const node of nodes) {
