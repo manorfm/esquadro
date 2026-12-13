@@ -1,5 +1,13 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-12 — Mapa abre o cartão do par marcado
+
+- Cada coluna com os dois lados da divergência vira um cartão, com a
+  ficha da capacidade compartilhada. Índice, faixa e a frase só entram
+  quando a leitura os publica. Tamanho diferente não alega correção de
+  escala. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-12 — Mapa lista o que subiu de nível
 
 - No corte por estrutura, unidade com respostas e abaixo de 5 não ganha

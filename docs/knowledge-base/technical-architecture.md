@@ -274,7 +274,12 @@ ganha linha nem radar. Cada perspectiva com linha própria ganha um
 radar na mesma ordem de eixos da matriz, com a primeira capacidade no
 topo. Eixo sem índice publicado fica pontilhado, diz “sem cobertura” e
 não entra no polígono. Os dois perfis com a maior distância publicada
-em pontos se sobrepõem, com a quantidade de pessoas de cada um. Média
+em pontos se sobrepõem, com a quantidade de pessoas de cada um. Cada
+coluna com os dois lados vira um cartão: os dois relatos, a frase só
+quando os índices publicam, o índice e a faixa só quando aquela leitura
+os publica, e o link da ficha só quando os dois lados leem a mesma
+capacidade. Tamanho diferente de grupo não escreve correção de escala:
+o motor não corrige a leitura. Média
 sem índice não vira ponto. Divergência traz os dois relatos e não declara quem está
 certo; `distancePoints` e interpretação sistêmica entram só quando
 ambos os lados publicam magnitude opcional. Nenhuma célula publica 0. Sistema observado abre as disciplinas; sistema não atravessado

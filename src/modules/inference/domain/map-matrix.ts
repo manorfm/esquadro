@@ -43,6 +43,24 @@ export type PerspectiveOverlay = {
   columnLabel: string;
 };
 
+export type PerspectivePairSide = {
+  label: string;
+  completed: number;
+  index?: number;
+  band?: [number, number];
+};
+
+export type PerspectivePairCard = {
+  columnId: string;
+  columnLabel: string;
+  capabilityId?: string;
+  left: string;
+  right: string;
+  phrase?: string;
+  looser: PerspectivePairSide[];
+  tighter: PerspectivePairSide[];
+};
+
 export type PerspectiveMatrix = {
   columns: MapColumn[];
   rows: Array<{ label: string; completed: number; cells: MapCell[] }>;
@@ -51,12 +69,13 @@ export type PerspectiveMatrix = {
   notice: string;
   radars?: PerspectiveRadar[];
   overlay?: PerspectiveOverlay;
+  pairs?: PerspectivePairCard[];
 };
 
 export type PerspectiveSample = {
   label: string;
   completed: number;
-  readings: Array<{ capabilityId: string; signals: number; mean: number; index?: number }>;
+  readings: Array<{ capabilityId: string; signals: number; mean: number; index?: number; band?: [number, number] }>;
 };
 
 export type MapLegendMark = { id: 'estimate' | 'band' | 'target'; label: string; value: string };
@@ -348,6 +367,7 @@ export function projectPerspectiveMatrix(input: {
     .filter((sample) => sample.completed > 0 && sample.completed < input.minimum)
     .map((sample) => ({ label: sample.label, completed: sample.completed }));
   const overlay = perspectiveOverlay(eligible, input.columns);
+  const pairs = perspectivePairs(eligible, input.columns);
   return {
     columns: input.columns,
     rows: eligible.map((sample) => ({
@@ -360,6 +380,7 @@ export function projectPerspectiveMatrix(input: {
     notice: mapCopy.perspectiveLead,
     radars: eligible.map((sample) => perspectiveRadar(sample, input.columns)),
     ...(overlay ? { overlay } : {}),
+    ...(pairs.length ? { pairs } : {}),
   };
 }
 
@@ -426,6 +447,54 @@ function readingOf(sample: PerspectiveSample, column: MapColumn) {
   return sample.readings.find((reading) => column.leafIds.includes(reading.capabilityId) && reading.signals > 0);
 }
 
+function divergenceCopy(looser: string[], tighter: string[]): { left: string; right: string; phrase: string } {
+  return {
+    left: `${looser.join(', ')} descreve um sistema mais folgado.`,
+    right: `${tighter.join(', ')} descreve a restrição no mesmo recorte.`,
+    phrase: `${looser.join(', ')} vê mais folga; ${tighter.join(', ')} vê a restrição no mesmo recorte.`,
+  };
+}
+
+function pairSide(sample: PerspectiveSample, reading: PerspectiveSample['readings'][number]): PerspectivePairSide {
+  return {
+    label: sample.label,
+    completed: sample.completed,
+    ...(typeof reading.index === 'number' ? { index: reading.index } : {}),
+    ...(reading.band ? { band: reading.band } : {}),
+  };
+}
+
+function perspectivePairs(samples: PerspectiveSample[], columns: MapColumn[]): PerspectivePairCard[] {
+  return columns.flatMap((column) => {
+    const placed = samples.flatMap((sample) => {
+      const reading = readingOf(sample, column);
+      if (!reading) return [];
+      const which = side(reading.mean);
+      if (which === 'none') return [];
+      return [{ sample, reading, which }];
+    });
+    const looser = placed.filter((item) => item.which === 'looser');
+    const tighter = placed.filter((item) => item.which === 'tighter');
+    if (!looser.length || !tighter.length) return [];
+    const capabilityIds = [...new Set(placed.map((item) => item.reading.capabilityId))];
+    const copy = divergenceCopy(
+      looser.map((item) => item.sample.label),
+      tighter.map((item) => item.sample.label),
+    );
+    const bothPublished = placed.every((item) => typeof item.reading.index === 'number');
+    return [{
+      columnId: column.id,
+      columnLabel: column.label,
+      ...(capabilityIds.length === 1 && capabilityIds[0] ? { capabilityId: capabilityIds[0] } : {}),
+      left: copy.left,
+      right: copy.right,
+      ...(bothPublished ? { phrase: copy.phrase } : {}),
+      looser: looser.map((item) => pairSide(item.sample, item.reading)),
+      tighter: tighter.map((item) => pairSide(item.sample, item.reading)),
+    }];
+  });
+}
+
 function perspectiveCell(sample: PerspectiveSample, column: MapColumn, eligible: PerspectiveSample[]): MapCell {
   const own = readingOf(sample, column);
   if (!own) return { kind: 'uncovered' };
@@ -437,10 +506,11 @@ function perspectiveCell(sample: PerspectiveSample, column: MapColumn, eligible:
   const left = leftSamples.map((candidate) => candidate.label);
   const right = rightSamples.map((candidate) => candidate.label);
   if (ownSide === 'none' || !left.length || !right.length) return { kind: 'unpublished' };
+  const copy = divergenceCopy(left, right);
   const cell: MapCell = {
     kind: 'divergence',
-    left: `${left.join(', ')} descreve um sistema mais folgado.`,
-    right: `${right.join(', ')} descreve a restrição no mesmo recorte.`,
+    left: copy.left,
+    right: copy.right,
   };
   const leftIndexes = leftSamples.map((candidate) => readingOf(candidate, column)?.index);
   const rightIndexes = rightSamples.map((candidate) => readingOf(candidate, column)?.index);
@@ -454,6 +524,6 @@ function perspectiveCell(sample: PerspectiveSample, column: MapColumn, eligible:
   return {
     ...cell,
     distancePoints: Math.round(Math.abs(leftIndex - rightIndex)),
-    interpretation: `${left.join(', ')} vê mais folga; ${right.join(', ')} vê a restrição no mesmo recorte.`,
+    interpretation: copy.phrase,
   };
 }

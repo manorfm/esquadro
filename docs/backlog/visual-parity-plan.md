@@ -98,8 +98,9 @@ domínio (`publishDomainSlices` / `projectEngineeringDomains`); radars
 6d com `estimate` / distancePoints / interpretação só quando o report
 publica magnitudes (sem inventar de `level`). O corte por perspectiva
 desenha um radar por perfil com linha própria e sobrepõe os dois com a
-maior distância em pontos. O cartão do par com correção de escala
-permanece fora.
+maior distância em pontos. Cada par marcado vira um cartão com os dois
+lados e a ficha da capacidade compartilhada. A correção de escala
+permanece fora: o motor não corrige a leitura.
 
 ### Ficha — déficit estrutural
 
@@ -209,7 +210,7 @@ Copiar a **função**, nunca o caso Orbital:
 | Tela | Já existe | Falta (protótipo) |
 | --- | --- | --- |
 | Laudo | Casca 3 + gauge/barra/prognóstico 4 | Polimento; prova transversal |
-| Mapa | 6a–6d + radar por perspectiva, sobreposição dos dois perfis e lista do que subiu de nível | Cartão do par com correção de escala |
+| Mapa | 6a–6d + radar por perspectiva, sobreposição dos dois perfis, lista do que subiu de nível e cartão do par marcado | Correção de escala no cartão: o motor não corrige a leitura |
 | Ficha | Trilha + seções textuais + stage bars | Trilho numerado; nuvem/3 colunas Como está; cartão Menor experimento (Cynefin·grau·forma); grades tipadas |
 | Prontidão | Cartão 30px/48px + grade pré-requisitos (barra/%/gargalo) | Polimento visual fino |
 | Fronteira | Escada F0–F5 + stacks + fallback listas | Polimento fino ChartMark6 |

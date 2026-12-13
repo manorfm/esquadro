@@ -306,7 +306,7 @@ export function renderMapPage(input: {
   const body = input.cut === 'est'
     ? renderStructureCut(input.structure)
     : input.cut === 'per'
-      ? renderPerspectiveCut(input.perspectives)
+      ? renderPerspectiveCut(input.perspectives, input.capabilityBase)
       : renderCapabilityCut(input.map, input.areaBase, input.capabilityBase, input.overview.openSystem?.id);
   return `<header class="report-hero"><p class="report-kicker">Mapa navegável</p><h1>Onde está cada parte do sistema</h1>${renderMapTrail(input.overview)}<p>${escapeHtml(input.overview.lead)}</p></header>
     ${renderMapOverview(input.overview)}
@@ -456,7 +456,7 @@ function renderStructureCut(matrix: StructureMatrix | undefined): string {
   return `<section class="report-matrix-block"><div class="report-matrix-legend"><p>${escapeHtml(mapCopy.structureLead)}</p><p class="structure-heat-scale">${escapeHtml(mapCopy.heatScale)}</p><p><span class="structure-heat-swatch structure-heat--0-20" aria-hidden="true"></span>0–20</p><p><span class="structure-heat-swatch structure-heat--20-40" aria-hidden="true"></span>20–40</p><p><span class="structure-heat-swatch structure-heat--40-60" aria-hidden="true"></span>40–60</p><p><span class="structure-heat-swatch structure-heat--60-plus" aria-hidden="true"></span>60% ou mais</p><p><span class="covered-swatch" aria-hidden="true"></span>${escapeHtml(mapCopy.unpublished)}</p><p><span class="coverage-swatch" aria-hidden="true"></span>${escapeHtml(mapCopy.uncovered)}</p></div><table class="report-matrix"><thead><tr><th></th>${headers}</tr></thead><tbody>${rows}</tbody></table></section>${rollup}`;
 }
 
-function renderPerspectiveCut(matrix: PerspectiveMatrix | undefined): string {
+function renderPerspectiveCut(matrix: PerspectiveMatrix | undefined, capabilityBase: string): string {
   if (!matrix?.rows.length && !matrix?.withoutOwnRow.length) return `<p class="report-gap">${escapeHtml(mapCopy.noDivergence)}</p>`;
   const headers = matrix.columns.map((column) => `<th scope="col">${escapeHtml(column.label)}</th>`).join('');
   const rows = matrix.rows.map((row) => `<tr><th scope="row">${escapeHtml(row.label)} (${row.completed})</th>${renderCells(row.cells)}</tr>`).join('');
@@ -469,7 +469,27 @@ function renderPerspectiveCut(matrix: PerspectiveMatrix | undefined): string {
   const matrixBlock = table || withheld
     ? `<section class="report-matrix-block">${table}${withheld}</section>`
     : '';
-  return `${renderPerspectiveRadars(matrix.radars ?? [])}${renderPerspectiveOverlay(matrix)}${matrixBlock}`;
+  return `${renderPerspectiveRadars(matrix.radars ?? [])}${renderPerspectiveOverlay(matrix)}${renderPerspectivePairs(matrix, capabilityBase)}${matrixBlock}`;
+}
+
+function pairSideLine(side: { label: string; completed: number; index?: number; band?: [number, number] }): string {
+  const index = typeof side.index === 'number' ? ` · ${side.index}%` : '';
+  const band = side.band ? ` · faixa ${side.band[0]}–${side.band[1]}%` : '';
+  return `${side.label}, ${peopleLabel(side.completed)}${index}${band}`;
+}
+
+function renderPerspectivePairs(matrix: PerspectiveMatrix, capabilityBase: string): string {
+  const pairs = matrix.pairs ?? [];
+  if (!pairs.length) return '';
+  const cards = pairs.map((card) => {
+    const phrase = card.phrase ? `<p class="perspective-pair-phrase">${escapeHtml(card.phrase)}</p>` : '';
+    const lines = [...card.looser, ...card.tighter].map((side) => `<li>${escapeHtml(pairSideLine(side))}</li>`).join('');
+    const link = card.capabilityId
+      ? `<a href="${escapeHtml(`${capabilityBase}/${card.capabilityId}`)}">Ver ficha →</a>`
+      : '';
+    return `<article class="perspective-pair" data-column="${escapeHtml(card.columnId)}"><h3>${escapeHtml(card.columnLabel)}</h3><p>${escapeHtml(card.left)}</p><p>${escapeHtml(card.right)}</p>${phrase}<ul>${lines}</ul>${link}</article>`;
+  }).join('');
+  return `<section class="perspective-pairs" aria-label="Pares marcados">${cards}</section>`;
 }
 
 function peopleLabel(count: number): string {
