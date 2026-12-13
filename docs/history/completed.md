@@ -1,5 +1,12 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-13 — Ficha diz quando é a primeira medição
+
+- Sem leitura guardada da capacidade, a tendência diz que é a primeira
+  medição. Leitura de outra capacidade não conta. Com a capacidade já
+  guardada, a frase some e a ficha não inventa tendência. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-12 — Menu da ficha nomeia o nó e a área
 
 - O item leva o nome do nó e o sistema que o contém. Sem sistema no

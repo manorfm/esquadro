@@ -621,7 +621,7 @@ function renderCells(cells: Array<{
   }).join('');
 }
 
-export function renderNodeCard(input: { title: string; trail: FichaCrumb[]; area?: { id: string; label: string }; definition: NodeDefinition; how: HowItIs; reported: ReportedReadings; detail?: string; preserve: PreservePublication; close: FichaClose }): string {
+export function renderNodeCard(input: { title: string; trail: FichaCrumb[]; area?: { id: string; label: string }; trend?: string; definition: NodeDefinition; how: HowItIs; reported: ReportedReadings; detail?: string; preserve: PreservePublication; close: FichaClose }): string {
   const block = (order: number, heading: string, body: string) =>
     `<section class="report-block">${reportSectionTitle(order, heading)}${body}</section>`;
   const trail = input.trail.map((crumb, index) => {
@@ -632,7 +632,8 @@ export function renderNodeCard(input: { title: string; trail: FichaCrumb[]; area
     return `${separator}${item}`;
   }).join('');
   const area = input.area ? `<p class="ficha-area-chip">${escapeHtml(input.area.label)}</p>` : '';
-  return `<header class="report-hero"><nav class="ficha-trail" aria-label="Caminho">${trail}</nav>${area}<p class="report-kicker">Ficha do nó</p><h1>${escapeHtml(input.title)}</h1></header>
+  const trend = input.trend ? `<p class="ficha-trend">${escapeHtml(input.trend)}</p>` : '';
+  return `<header class="report-hero"><nav class="ficha-trail" aria-label="Caminho">${trail}</nav>${area}<p class="report-kicker">Ficha do nó</p><h1>${escapeHtml(input.title)}</h1>${trend}</header>
     ${block(1, 'O que é e por que importa', `<p>${escapeHtml(input.definition.what)}</p><p>${escapeHtml(input.definition.why)}</p>`)}
     ${block(2, 'Como está', renderHowItIs(input.how))}
     ${block(3, 'O que as pessoas relataram', `${renderReported(input.reported)}${input.detail ?? ''}`)}

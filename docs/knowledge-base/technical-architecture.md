@@ -292,7 +292,9 @@ que contém o nó (`projectFichaArea`); o domínio dentro do sistema não
 vira chip. Nó fora do mapa não ganha chip. O item de menu da ficha leva
 o nome do nó e, quando o mapa publica o sistema, o nome desse sistema
 (`Integração contínua · Engenharia`). Sem sistema, o item fica só com o
-nó. O corpo da ficha sai de
+nó. Sem leitura guardada desta capacidade, a tendência diz «É a primeira
+medição.» Uma leitura de outra capacidade não conta. Com a capacidade
+já guardada, a ficha não publica essa frase nem inventa a tendência. O corpo da ficha sai de
 `ficha-node` e `renderNodeCard` numera as seções 1–11 com
 `report-section-num` (mesmo trilho do laudo): o que a capacidade abrange
 e o que ela trata, sem nome de ferramenta; a seção “Como está” publica a

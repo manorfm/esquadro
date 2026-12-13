@@ -138,6 +138,19 @@ function storedTargetChip(previous: IndexReading, current: IndexReading): string
 
 export const historyCaution = 'Melhora depois da conduta não prova que a conduta causou a melhora. Outras mudanças no período também explicam o resultado.';
 
+export const FIRST_MEASUREMENT = 'É a primeira medição.';
+
+/** Sem leitura guardada desta capacidade, não há série anterior. */
+export function fichaTrend(input: {
+  capabilityId: string;
+  readings: Array<{ context?: { capabilities?: Array<{ id: string }> } }>;
+}): string | undefined {
+  const prior = input.readings.some((reading) =>
+    reading.context?.capabilities?.some((capability) => capability.id === input.capabilityId),
+  );
+  return prior ? undefined : FIRST_MEASUREMENT;
+}
+
 /** Leituras da mais antiga para a mais recente. A atual é a última; o seletor só aparece com duas anteriores ou mais. */
 export function projectHistoryComparison(input: {
   readings: IndexReading[];

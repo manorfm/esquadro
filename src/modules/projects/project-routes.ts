@@ -1,6 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import { escapeHtml, layout } from '../../shared/html.js';
 import { profiles, graph } from '../catalog/assessment-graph.js';
+import { fichaTrend } from '../inference/domain/reading-history.js';
 import { InferenceService } from '../inference/inference-service.js';
 import { PilotService } from '../inference/pilot-service.js';
 import { INITIAL_COGNITIVE_PILOT_SIZE, PILOT_THRESHOLDS } from '../inference/domain/pilot-policy.js';
@@ -417,9 +418,14 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
         return `<div class="report-home">${discipline}<details class="methodology consistency-detail"><summary>Consistência do comportamento neste recorte</summary>${status}</details>${measure}</div>`;
       })();
     const area = projectFichaArea({ map: report.organizationalAreas, capabilityId: selected.id });
+    const trend = fichaTrend({
+      capabilityId: selected.id,
+      readings: inference.listIndexReadings(String(auth.project.id), 12),
+    });
     const card = renderNodeCard({
       title: selected.label,
       ...(area ? { area } : {}),
+      ...(trend ? { trend } : {}),
       trail: projectFichaTrail({
         map: report.organizationalAreas,
         capabilityId: selected.id,
