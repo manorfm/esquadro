@@ -8,7 +8,7 @@ import type { PulseCatalogItem } from '../catalog/item-catalog.js';
 import type { FichaAction, FichaClose, FichaLine, FichaRelations, HowItIs, NodeDefinition, PreservePublication, ReportedReadings, StageReading } from '../inference/domain/ficha-node.js';
 import { mapCopy, STRUCTURE_ROLLUP_HEADING, structureHeatBand, type EngineeringDomains, type MapLegend, type MapOverview, type MapRadarPanel, type MapRadars, type PerspectiveMatrix, type PerspectiveOverlay, type PerspectiveRadar, type PerspectiveRadarAxis, type StructureMatrix } from '../inference/domain/map-matrix.js';
 import { RADAR_COMPRESSED_SCALE, radarDisplayScale } from '../inference/domain/radar-scale.js';
-import { projectSystemTiles, type FichaCrumb, type OrganizationalAreaMap, type OrganizationalAreaNode } from '../inference/domain/organizational-areas.js';
+import { projectFichaArea, projectSystemTiles, type FichaCrumb, type OrganizationalAreaMap, type OrganizationalAreaNode } from '../inference/domain/organizational-areas.js';
 import { bottleneckStatus, type ReadinessAssessment } from '../inference/domain/advanced-readiness.js';
 import { namedKeyBehavior, projectFrontierLadder, type FrontierBrief, type FrontierLadderPlace } from '../inference/domain/learning-frontier.js';
 import { sophisticationCornerFigure } from '../inference/domain/sophistication-matrix.js';
@@ -32,11 +32,13 @@ const NAV: Array<{ id: ReportPageId; label: string; href: (base: string) => stri
   { id: 'audiences', label: 'Visão por público', href: (base) => `${base}/audiences` },
 ];
 
-export function reportMenuFicha(findings: OutcomeFinding[], capabilityBase: string): ReportFicha | undefined {
+export function reportMenuFicha(findings: OutcomeFinding[], capabilityBase: string, map?: OrganizationalAreaMap): ReportFicha | undefined {
   const published = uniqueFindingsByPattern(findings).find((finding) => finding.confidence >= 0.5 && finding.detailCapability);
-  if (!published) return undefined;
+  if (!published?.detailCapability) return undefined;
+  const node = CapabilityTaxonomy.labelFor(published.detailCapability);
+  const area = map ? projectFichaArea({ map, capabilityId: published.detailCapability }) : undefined;
   return {
-    label: CapabilityTaxonomy.labelFor(published.detailCapability),
+    label: area ? `${node} · ${area.label}` : node,
     href: `${capabilityBase}/${published.detailCapability}`,
   };
 }

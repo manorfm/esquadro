@@ -493,7 +493,7 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
     const base = `/projects/${params.publicId}/manage/${params.adminSecret}/report`;
     const capabilityBase = `/projects/${params.publicId}/manage/${params.adminSecret}/capabilities`;
     const report = inference.report(String(auth.project.id), Number(auth.project.minimum_group_size));
-    const ficha = options?.ficha ?? reportMenuFicha(report.findings, capabilityBase);
+    const ficha = options?.ficha ?? reportMenuFicha(report.findings, capabilityBase, report.organizationalAreas);
     return layout(String(auth.project.name), renderReportShell({
       page,
       base,
@@ -918,7 +918,7 @@ export function renderFirstScreen(input: {
         : {}),
     ...(input.complaint ? { complaint: input.complaint } : {}),
   });
-  const ficha = reportMenuFicha(input.findings, input.capabilityBase);
+  const ficha = reportMenuFicha(input.findings, input.capabilityBase, input.organizationalAreas);
   return renderReportShell({
     page: 'laudo',
     base: reportBase,

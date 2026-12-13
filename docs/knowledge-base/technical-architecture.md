@@ -289,7 +289,10 @@ quando o modelo inclui o alvo. A ficha abre com a trilha do mapa
 (`projectFichaTrail`): Tecnologia e os ancestrais da área são links; o
 nome da capacidade aberta não é link. O chip da ficha nomeia o sistema
 que contém o nó (`projectFichaArea`); o domínio dentro do sistema não
-vira chip. Nó fora do mapa não ganha chip. O corpo da ficha sai de
+vira chip. Nó fora do mapa não ganha chip. O item de menu da ficha leva
+o nome do nó e, quando o mapa publica o sistema, o nome desse sistema
+(`Integração contínua · Engenharia`). Sem sistema, o item fica só com o
+nó. O corpo da ficha sai de
 `ficha-node` e `renderNodeCard` numera as seções 1–11 com
 `report-section-num` (mesmo trilho do laudo): o que a capacidade abrange
 e o que ela trata, sem nome de ferramenta; a seção “Como está” publica a

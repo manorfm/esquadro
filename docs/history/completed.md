@@ -1,5 +1,12 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-12 — Menu da ficha nomeia o nó e a área
+
+- O item leva o nome do nó e o sistema que o contém. Sem sistema no
+  mapa, o item fica só com o nó. O domínio não entra no lugar do
+  sistema. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-12 — Ficha marca a área com um chip
 
 - O chip nomeia o sistema que contém o nó. O domínio dentro do sistema

@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { renderReportShell, reportMenuFicha } from '../src/modules/projects/diagnostic-report-view.js';
+import { OrganizationalAreaProjector } from '../src/modules/inference/domain/organizational-areas.js';
 import type { OutcomeFinding } from '../src/modules/inference/domain/report-outcome.js';
+import { renderReportShell, reportMenuFicha } from '../src/modules/projects/diagnostic-report-view.js';
 
 const base = '/projects/orbital/manage/secret/report';
 
@@ -65,4 +66,33 @@ test('ficha do menu aponta para a capacidade do primeiro achado publicado', () =
     href: '/capabilities/portfolio-management',
   });
   assert.equal(reportMenuFicha([{ ...finding, confidence: 0.2 }], '/capabilities'), undefined);
+});
+
+test('o item da ficha nomeia o nó e o sistema, e sem sistema fica só o nó', () => {
+  const map = OrganizationalAreaProjector.empty();
+  const finding = {
+    pattern: 'espera',
+    detailCapability: 'continuous-integration',
+    confidence: 0.9,
+    priority: 0.8,
+  } as OutcomeFinding;
+  const ficha = reportMenuFicha([finding], '/capabilities', map);
+  assert.deepEqual(ficha, {
+    label: 'Integração contínua · Engenharia',
+    href: '/capabilities/continuous-integration',
+  });
+  assert.deepEqual(reportMenuFicha([{ ...finding, detailCapability: 'fora-do-mapa' }], '/capabilities', map), {
+    label: 'fora-do-mapa',
+    href: '/capabilities/fora-do-mapa',
+  });
+  assert.ok(ficha);
+  const html = renderReportShell({
+    page: 'laudo',
+    base,
+    projectName: 'Orbital Pagamentos',
+    ficha,
+    body: '<p>laudo</p>',
+  });
+  assert.match(html, /Ficha: Integração contínua · Engenharia/);
+  assert.doesNotMatch(html, /Área: Engenharia|Integração contínua · Entrega/);
 });
