@@ -1,5 +1,12 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-13 — Ficha lista o comportamento maduro publicado
+
+- A lista usa o estágio adaptativo da referência: comportamento, efeito e
+  sob pressão. Fica antes de “Como está”. Prática compatível não entra.
+  Sem referência, a lista não aparece. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-13 — Ficha diz quando é a primeira medição
 
 - Sem leitura guardada da capacidade, a tendência diz que é a primeira

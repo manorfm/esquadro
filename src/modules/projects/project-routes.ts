@@ -1,6 +1,7 @@
 import type { FastifyInstance } from 'fastify';
 import { escapeHtml, layout } from '../../shared/html.js';
 import { profiles, graph } from '../catalog/assessment-graph.js';
+import { matureBehaviors } from '../inference/domain/capability-reference.js';
 import { fichaTrend } from '../inference/domain/reading-history.js';
 import { InferenceService } from '../inference/inference-service.js';
 import { PilotService } from '../inference/pilot-service.js';
@@ -422,10 +423,12 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
       capabilityId: selected.id,
       readings: inference.listIndexReadings(String(auth.project.id), 12),
     });
+    const mature = matureBehaviors(selected.id);
     const card = renderNodeCard({
       title: selected.label,
       ...(area ? { area } : {}),
       ...(trend ? { trend } : {}),
+      ...(mature ? { mature } : {}),
       trail: projectFichaTrail({
         map: report.organizationalAreas,
         capabilityId: selected.id,

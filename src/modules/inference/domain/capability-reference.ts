@@ -493,6 +493,16 @@ const definitions: CapabilityReferenceInput[] = [
   },
 ];
 
+export const MATURE_BEHAVIOR_HEADING = 'Como uma organização madura se comporta aqui';
+
+/** Estágio adaptativo publicado: comportamento, efeito e sob pressão. Sem referência, sem lista. */
+export function matureBehaviors(capabilityId: string): readonly string[] | undefined {
+  const reference = capabilityReferenceCatalog[capabilityId];
+  if (!reference) return undefined;
+  const adaptive = reference.stage(4);
+  return [adaptive.behavior, adaptive.effect, adaptive.underPressure];
+}
+
 export const capabilityReferenceCatalog: Readonly<Record<string, CapabilityReference>> = Object.freeze(Object.fromEntries(
   definitions.map((definition) => {
     const reference = CapabilityReference.create(definition);

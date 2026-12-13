@@ -294,7 +294,11 @@ o nome do nó e, quando o mapa publica o sistema, o nome desse sistema
 (`Integração contínua · Engenharia`). Sem sistema, o item fica só com o
 nó. Sem leitura guardada desta capacidade, a tendência diz «É a primeira
 medição.» Uma leitura de outra capacidade não conta. Com a capacidade
-já guardada, a ficha não publica essa frase nem inventa a tendência. O corpo da ficha sai de
+já guardada, a ficha não publica essa frase nem inventa a tendência. Quando a
+referência da capacidade publica o estágio adaptativo, a ficha lista essas
+três frases — comportamento, efeito e sob pressão — antes de “Como está”.
+Prática compatível e ferramenta não entram. Sem referência, a lista não
+aparece. O corpo da ficha sai de
 `ficha-node` e `renderNodeCard` numera as seções 1–11 com
 `report-section-num` (mesmo trilho do laudo): o que a capacidade abrange
 e o que ela trata, sem nome de ferramenta; a seção “Como está” publica a

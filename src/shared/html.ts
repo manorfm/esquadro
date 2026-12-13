@@ -529,7 +529,7 @@ export const layout = (title: string, content: string): string => `<!doctype htm
     .legend-target { width:2px; height:14px; background:var(--ink) }
     .ficha-trail { display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:14px; color:var(--ink3); margin:0 0 12px }
     .ficha-trail a { color:var(--ink2); text-decoration:none }
-    .ficha-trail span:last-child { color:var(--ink); font-weight:500 } .ficha-area-chip{display:inline-block;margin:0 0 10px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:13px;font-weight:700} .ficha-trend{margin:8px 0 0;color:var(--ink2)}
+    .ficha-trail span:last-child { color:var(--ink); font-weight:500 } .ficha-area-chip{display:inline-block;margin:0 0 10px;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:13px;font-weight:700} .ficha-trend{margin:8px 0 0;color:var(--ink2)} .ficha-mature{margin:0 0 28px} .ficha-mature h2{margin:0 0 8px;font-size:1.35rem} .ficha-mature ul{margin:0;padding-left:18px} .ficha-mature li{margin:0 0 8px}
     .readiness { padding:4px 12px; border-radius:999px; font-weight:700; font-size:13px }
     .readiness.ready { color:var(--accent-ink); background:var(--accent-soft); border:1.5px solid var(--accent) }
     .readiness.near { color:var(--ink); background:#F5E6D0; border:1.5px solid var(--ochre) }

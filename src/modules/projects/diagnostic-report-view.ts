@@ -11,6 +11,7 @@ import { RADAR_COMPRESSED_SCALE, radarDisplayScale } from '../inference/domain/r
 import { projectFichaArea, projectSystemTiles, type FichaCrumb, type OrganizationalAreaMap, type OrganizationalAreaNode } from '../inference/domain/organizational-areas.js';
 import { bottleneckStatus, type ReadinessAssessment } from '../inference/domain/advanced-readiness.js';
 import { namedKeyBehavior, projectFrontierLadder, type FrontierBrief, type FrontierLadderPlace } from '../inference/domain/learning-frontier.js';
+import { MATURE_BEHAVIOR_HEADING } from '../inference/domain/capability-reference.js';
 import { sophisticationCornerFigure } from '../inference/domain/sophistication-matrix.js';
 import type { AreaWalkthrough, WalkthroughMilestone } from '../inference/domain/area-walkthrough.js';
 import { historyEmptyCopy, historyRestEmptyPhrase } from '../inference/domain/evolution-report.js';
@@ -621,7 +622,7 @@ function renderCells(cells: Array<{
   }).join('');
 }
 
-export function renderNodeCard(input: { title: string; trail: FichaCrumb[]; area?: { id: string; label: string }; trend?: string; definition: NodeDefinition; how: HowItIs; reported: ReportedReadings; detail?: string; preserve: PreservePublication; close: FichaClose }): string {
+export function renderNodeCard(input: { title: string; trail: FichaCrumb[]; area?: { id: string; label: string }; trend?: string; mature?: readonly string[]; definition: NodeDefinition; how: HowItIs; reported: ReportedReadings; detail?: string; preserve: PreservePublication; close: FichaClose }): string {
   const block = (order: number, heading: string, body: string) =>
     `<section class="report-block">${reportSectionTitle(order, heading)}${body}</section>`;
   const trail = input.trail.map((crumb, index) => {
@@ -633,8 +634,12 @@ export function renderNodeCard(input: { title: string; trail: FichaCrumb[]; area
   }).join('');
   const area = input.area ? `<p class="ficha-area-chip">${escapeHtml(input.area.label)}</p>` : '';
   const trend = input.trend ? `<p class="ficha-trend">${escapeHtml(input.trend)}</p>` : '';
+  const mature = input.mature?.length
+    ? `<section class="ficha-mature" aria-label="${escapeHtml(MATURE_BEHAVIOR_HEADING)}"><h2>${escapeHtml(MATURE_BEHAVIOR_HEADING)}</h2><ul>${input.mature.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul></section>`
+    : '';
   return `<header class="report-hero"><nav class="ficha-trail" aria-label="Caminho">${trail}</nav>${area}<p class="report-kicker">Ficha do nó</p><h1>${escapeHtml(input.title)}</h1>${trend}</header>
     ${block(1, 'O que é e por que importa', `<p>${escapeHtml(input.definition.what)}</p><p>${escapeHtml(input.definition.why)}</p>`)}
+    ${mature}
     ${block(2, 'Como está', renderHowItIs(input.how))}
     ${block(3, 'O que as pessoas relataram', `${renderReported(input.reported)}${input.detail ?? ''}`)}
     ${block(4, 'Por que provavelmente acontece', renderFichaLine(input.close.cause))}
