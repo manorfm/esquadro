@@ -90,11 +90,14 @@ export function projectPreserve(kind?: ReportOutcomeKind, body?: string): Preser
 
 export type ReportedAccount = { label: string; body: string };
 
+export type ReportedFact = { reports: number; applicable: number; group: string; event: string };
+
 export type ReportedReadings = {
   perspectives: ReportedAccount[];
   units: ReportedAccount[];
   withheld: string[];
   gap: string | null;
+  facts?: ReportedFact[];
 };
 
 export function projectReportedReadings(input: {

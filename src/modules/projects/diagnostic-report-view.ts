@@ -678,7 +678,12 @@ function renderRelations(relations: FichaRelations): string {
 }
 
 function renderReported(readings: ReportedReadings): string {
-  if (readings.gap) return `<p class="report-gap">${escapeHtml(readings.gap)}</p>`;
+  const facts = (readings.facts ?? []).map((fact) => (
+    `<li><p>${escapeHtml(`${fact.reports} de ${fact.applicable} relatos`)}</p>`
+    + `<p class="ficha-reported-source">${escapeHtml(`${fact.group}, no evento ${fact.event}`)}</p></li>`
+  )).join('');
+  const factList = facts ? `<ul class="ficha-reported-facts">${facts}</ul>` : '';
+  if (readings.gap && !factList) return `<p class="report-gap">${escapeHtml(readings.gap)}</p>`;
   const grid = (title: string, kind: 'perspective' | 'unit', accounts: ReportedReadings['perspectives']) => {
     if (accounts.length === 0) return '';
     const rows = accounts.map((account) => (
@@ -690,7 +695,7 @@ function renderReported(readings: ReportedReadings): string {
     return `<p class="report-kicker">${escapeHtml(title)}</p><div class="ficha-reported-grid">${rows}</div>`;
   };
   const withheld = readings.withheld.map((line) => `<p class="report-gap">${escapeHtml(line)}</p>`).join('');
-  return `${grid('Por perspectiva', 'perspective', readings.perspectives)}${grid('Por time', 'unit', readings.units)}${withheld}`;
+  return `${factList}${grid('Por perspectiva', 'perspective', readings.perspectives)}${grid('Por time', 'unit', readings.units)}${withheld}`;
 }
 
 const howItIsLegend =

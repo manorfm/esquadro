@@ -1,5 +1,11 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-15 — Ficha publica o fato como k de n relatos
+
+- O fato só entra quando o achado publica os relatos, um grupo conhecido e
+  o evento. A fonte nomeia os dois. Sem esses dados, a linha não aparece.
+  Ver [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-13 — Ficha lista o comportamento maduro publicado
 
 - A lista usa o estágio adaptativo da referência: comportamento, efeito e

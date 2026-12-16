@@ -319,8 +319,11 @@ só entra quando a leitura do laudo é de preservação. O relato da ficha
 acima do limiar, sem índice percentual, em grade tipada
 `.ficha-reported-grid` / `.ficha-reported-row` (`data-kind`,
 `.ficha-reported-label`, `.ficha-reported-body`) com kickers
-`report-kicker` «Por perspectiva» / «Por time» — sem «N de M», % nem
-marks inventados. Quem ficou abaixo do limiar não ganha linha própria:
+`report-kicker` «Por perspectiva» / «Por time» — sem % nem marks
+inventados. Quando o achado publica apoio, população, um perfil conhecido
+e um título, `projectReportedFacts` acrescenta «k de n relatos» e a fonte
+«grupo, no evento …» em `.ficha-reported-facts`. Sem esses três, a linha
+não aparece. A conta não sai da amostra da perspectiva nem do time. Quem ficou abaixo do limiar não ganha linha própria:
 as respostas entram só no total (`report-gap`). Causa, lugar,
 ação, critério, lacuna e referência saem de `projectFichaClose`
 via `composeFichaClose` na rota da capacidade: texto publicado vira

@@ -21,7 +21,7 @@ import { diagnosticSystemFor, groupFindingsByDiagnosticSystem } from '../inferen
 import { classifyPortfolioLevel, type DiagnosticPortfolioLevel } from '../inference/domain/diagnostic-portfolio.js';
 import { TransformationPortfolioPlanner, type TransformationPhase } from '../inference/domain/transformation-portfolio.js';
 import { AudienceReportProjector, audienceAsk, type AudienceReports, type UnitManagementReport } from '../inference/domain/audience-report.js';
-import { compactMechanismBody, projectFindingNarrative, type FindingNarrativeSection } from '../inference/domain/finding-narrative.js';
+import { compactMechanismBody, projectFindingNarrative, projectReportedFacts, type FindingNarrativeSection } from '../inference/domain/finding-narrative.js';
 import { policyBriefingFor } from '../inference/domain/multi-front-inventory.js';
 import { crossingsForCapability, type DisciplineCrossing } from '../inference/domain/discipline-crossing.js';
 import { WAVE_SIX_SHOWCASE_CASES, type HumanShowcaseValidationReport } from '../inference/domain/showcase-validation.js';
@@ -441,16 +441,19 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
         ...(stageDistribution ? { stageDistribution } : {}),
         ...(selected.assessed && sophistication ? { phase: sophistication.phase, appropriation: selected.level } : {}),
       }),
-      reported: projectReportedReadings({
-        capabilityIds: [...relevantIds],
-        minimum: Number(auth.project.minimum_group_size),
-        samples: report.perspectiveSamples,
-        units: report.scopes.filter((scope) => scope.path.split('/').length > 1).map((scope) => ({
-          label: scope.path.split('/').at(-1) ?? scope.path,
-          completed: scope.completed,
-          observed: scope.capabilities.some((capability) => relevantIds.has(capability.id) && (capability.coverage ?? 0) >= 1),
-        })),
-      }),
+      reported: {
+        ...projectReportedReadings({
+          capabilityIds: [...relevantIds],
+          minimum: Number(auth.project.minimum_group_size),
+          samples: report.perspectiveSamples,
+          units: report.scopes.filter((scope) => scope.path.split('/').length > 1).map((scope) => ({
+            label: scope.path.split('/').at(-1) ?? scope.path,
+            completed: scope.completed,
+            observed: scope.capabilities.some((capability) => relevantIds.has(capability.id) && (capability.coverage ?? 0) >= 1),
+          })),
+        }),
+        facts: projectReportedFacts(relevant),
+      },
       detail,
       preserve: projectPreserve(report.outcome.kind, report.outcome.kind === 'preserve' ? primary?.intervention : undefined),
       close: composeFichaClose({

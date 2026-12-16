@@ -1,3 +1,4 @@
+import type { ReportedFact } from './ficha-node.js';
 import type { OutcomeFinding } from './report-outcome.js';
 
 export type FindingNarrativeSectionId = 'decision' | 'observation' | 'importance' | 'capability' | 'evidence' | 'mechanism' | 'containment' | 'existing-strength' | 'experiment' | 'investigation' | 'technical-options' | 'methodology';
@@ -25,6 +26,21 @@ export function authorityRole(authority?: string): string {
   return authorityLabels[authority ?? 'undetermined'] ?? 'ainda não determinada';
 }
 const profileLabels: Record<string, string> = { management: 'Gestão', product: 'Produto', quality: 'Qualidade / QA', engineering: 'Engenharia', platform: 'Plataforma / Operações', architecture: 'Arquitetura', security: 'Segurança', data: 'Dados', design: 'Design / Experiência' };
+
+/** k e n são os relatos publicados do achado. Sem grupo conhecido ou sem evento, o fato não entra. */
+export function projectReportedFacts(findings: Array<Pick<OutcomeFinding, 'title' | 'recommendationEvidence'>>): ReportedFact[] {
+  return findings.flatMap((finding) => {
+    const evidence = finding.recommendationEvidence;
+    const event = finding.title?.trim();
+    if (!evidence || !event) return [];
+    const reports = evidence.supportingParticipants;
+    const applicable = evidence.applicablePopulation;
+    if (!Number.isInteger(reports) || !Number.isInteger(applicable) || reports < 0 || applicable <= 0 || reports > applicable) return [];
+    const groups = evidence.profiles.flatMap((profile) => profileLabels[profile] ? [profileLabels[profile]] : []);
+    if (!groups.length) return [];
+    return [{ reports, applicable, group: groups.join(' · '), event }];
+  });
+}
 
 export function projectFindingNarrative(finding: OutcomeFinding): FindingNarrative {
   const ready = finding.prescription?.status === 'ready' || (!finding.prescription && Boolean(finding.experiment || finding.technicalDirection));
