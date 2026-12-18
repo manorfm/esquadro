@@ -94,12 +94,60 @@ export type DiagnosticLaudo = {
   footer: { sample: string; instrument: string; calibration: string };
 };
 
-const supportLabel = (confidence: number): string => {
+export const CAUSE_AGAINST_GAP = 'Nenhuma evidência contrária específica atingiu o limiar neste recorte.';
+
+export type FichaCauseSupport = 'Sustentação forte' | 'Sustentação moderada' | 'Hipótese a verificar';
+
+export type FichaCause = {
+  cause: string;
+  support: FichaCauseSupport;
+  favor: string[];
+  against: string[];
+};
+
+/** Escala verbal do laudo: ≥0,90 forte, ≥0,70 moderada, ≥0,50 hipótese a verificar. Abaixo disso a causa não entra. */
+export function causeSupportLabel(confidence: number): FichaCauseSupport | 'Não publicada como causa' {
   if (confidence >= 0.9) return 'Sustentação forte';
   if (confidence >= 0.7) return 'Sustentação moderada';
   if (confidence >= 0.5) return 'Hipótese a verificar';
   return 'Não publicada como causa';
-};
+}
+
+const CAUSE_CAP = 3;
+
+function publishedCauseSide(items: string[] | undefined): string[] {
+  return (items ?? []).map((item) => item.trim()).filter((item) => item.length > 0 && !/^[a-z0-9-]+$/.test(item));
+}
+
+/** Até três causas do recorte, da confiança mais alta à mais baixa. O a favor e o contra saem do achado. Alternativa sem lados não vira causa. */
+export function projectFichaCauses(findings: Array<{
+  pattern?: string;
+  cause?: string;
+  confidence: number;
+  causalAnalysis?: { evidenceFor?: string[]; evidenceAgainst?: string[] };
+}>): FichaCause[] {
+  const ranked = findings
+    .map((finding, index) => ({ finding, index }))
+    .filter(({ finding }) => causeSupportLabel(finding.confidence) !== 'Não publicada como causa' && Boolean(finding.cause?.trim()))
+    .sort((left, right) => right.finding.confidence - left.finding.confidence || left.index - right.index);
+  const seen = new Set<string>();
+  const causes: FichaCause[] = [];
+  for (const { finding, index } of ranked) {
+    if (causes.length >= CAUSE_CAP) break;
+    const key = finding.pattern ?? `${index}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const support = causeSupportLabel(finding.confidence);
+    if (support === 'Não publicada como causa') continue;
+    causes.push({
+      cause: finding.cause!.trim(),
+      support,
+      favor: publishedCauseSide(finding.causalAnalysis?.evidenceFor),
+      against: publishedCauseSide(finding.causalAnalysis?.evidenceAgainst),
+    });
+  }
+  return causes;
+}
 
 const authorityOwner = (authority?: string): TreatmentConduct['authority'] => {
   if (authority === 'portfolio-leadership' || authority === 'organizational-governance' || authority === 'cross-team') return 'direction';
@@ -142,7 +190,7 @@ export function projectDiagnosticLaudo(input: {
       title: finding.title,
       reading: guidanceFor(finding.pattern, finding.foundation, finding.title).plainExplanation,
       path: areaPath(input.organizationalAreas, finding.detailCapability),
-      support: supportLabel(finding.confidence),
+      support: causeSupportLabel(finding.confidence),
       nodeId: finding.detailCapability,
       destination: 'capability' as const,
       areas: Math.max(1, finding.affectedCapabilities?.length ?? 1),

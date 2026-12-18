@@ -324,10 +324,17 @@ inventados. Quando o achado publica apoio, população, um perfil conhecido
 e um título, `projectReportedFacts` acrescenta «k de n relatos» e a fonte
 «grupo, no evento …» em `.ficha-reported-facts`. Sem esses três, a linha
 não aparece. A conta não sai da amostra da perspectiva nem do time. Quem ficou abaixo do limiar não ganha linha própria:
-as respostas entram só no total (`report-gap`). Causa, lugar,
-ação, critério, lacuna e referência saem de `projectFichaClose`
+as respostas entram só no total (`report-gap`). Lugar, ação, critério, lacuna e referência saem de `projectFichaClose`
 via `composeFichaClose` na rota da capacidade: texto publicado vira
 cartão; campo vazio vira a lacuna, sem o caso de exemplo do protótipo.
+A seção “Por que provavelmente acontece” usa `projectFichaCauses` nos
+achados do recorte: até três causas, da confiança mais alta à mais baixa,
+com a escala já publicada (sustentação forte, sustentação moderada,
+hipótese a verificar). Abaixo de 0,50 a causa não entra. O a favor e o
+contra são as listas do achado; identificador cru não entra, e alternativa
+sem esses lados não vira causa. Sem contra publicado, a frase é a mesma
+do detalhe: nenhuma evidência contrária específica atingiu o limiar.
+Sem causa no limiar, permanece “Ainda não há causa publicada neste nó.”
 A ação publicada vira `ficha-experiment` com kicker “Menor experimento”;
 Cynefin, grau A–D e forma de aprendizado vêm da conduta correspondente
 em `projectTreatmentPlan` (mesmas labels do plano/walkthrough) e só

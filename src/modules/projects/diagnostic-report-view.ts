@@ -1,7 +1,7 @@
 import { escapeHtml } from '../../shared/html.js';
 import { CapabilityTaxonomy } from '../inference/domain/capability-taxonomy.js';
 import { uniqueFindingsByPattern, type OutcomeFinding } from '../inference/domain/report-outcome.js';
-import { instrumentChrome, prognosisOverlapDirection, type DiagnosticLaudo, type AudienceReading } from '../inference/domain/diagnostic-report.js';
+import { CAUSE_AGAINST_GAP, instrumentChrome, prognosisOverlapDirection, type DiagnosticLaudo, type AudienceReading, type FichaCause } from '../inference/domain/diagnostic-report.js';
 import type { EvidenceGrade, TreatmentConduct } from '../inference/domain/treatment-contract.js';
 import { ACTIVE_CONDUCT_CAP, LATER_COLUMN_WAIT, conductAnchorId, conductDependencyArrow, cynefinLine, cynefinPracticeLine, evidenceGradeReading, learningModeReading, projectTreatmentMatrix } from '../inference/domain/treatment-contract.js';
 import type { PulseCatalogItem } from '../catalog/item-catalog.js';
@@ -622,7 +622,7 @@ function renderCells(cells: Array<{
   }).join('');
 }
 
-export function renderNodeCard(input: { title: string; trail: FichaCrumb[]; area?: { id: string; label: string }; trend?: string; mature?: readonly string[]; definition: NodeDefinition; how: HowItIs; reported: ReportedReadings; detail?: string; preserve: PreservePublication; close: FichaClose }): string {
+export function renderNodeCard(input: { title: string; trail: FichaCrumb[]; area?: { id: string; label: string }; trend?: string; mature?: readonly string[]; definition: NodeDefinition; how: HowItIs; reported: ReportedReadings; detail?: string; preserve: PreservePublication; close: FichaClose; causes?: readonly FichaCause[] }): string {
   const block = (order: number, heading: string, body: string) =>
     `<section class="report-block">${reportSectionTitle(order, heading)}${body}</section>`;
   const trail = input.trail.map((crumb, index) => {
@@ -642,7 +642,7 @@ export function renderNodeCard(input: { title: string; trail: FichaCrumb[]; area
     ${mature}
     ${block(2, 'Como está', renderHowItIs(input.how))}
     ${block(3, 'O que as pessoas relataram', `${renderReported(input.reported)}${input.detail ?? ''}`)}
-    ${block(4, 'Por que provavelmente acontece', renderFichaLine(input.close.cause))}
+    ${block(4, 'Por que provavelmente acontece', renderCauses(input.close.cause, input.causes))}
     ${block(5, 'Onde se resolve', renderFichaLine(input.close.place))}
     ${block(6, 'O que fazer', renderFichaAction(input.close.action))}
     ${block(7, 'Como saber se funcionou', renderFichaLine(input.close.check))}
@@ -655,6 +655,27 @@ export function renderNodeCard(input: { title: string; trail: FichaCrumb[]; area
 function renderFichaLine(line: FichaLine): string {
   const tone = line.published ? 'ficha-card' : 'ficha-card report-gap';
   return `<article class="${tone}"><p>${escapeHtml(line.body)}</p></article>`;
+}
+
+function renderCauseSide(label: string, items: readonly string[], empty?: string): string {
+  if (!items.length && !empty) return '';
+  const body = items.length
+    ? `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
+    : `<p class="report-gap">${escapeHtml(empty ?? '')}</p>`;
+  return `<p class="ficha-cause-side">${escapeHtml(label)}</p>${body}`;
+}
+
+function renderCauses(cause: FichaLine, causes?: readonly FichaCause[]): string {
+  if (!causes) return renderFichaLine(cause);
+  if (!causes.length) return renderFichaLine({ published: false, body: 'Ainda não há causa publicada neste nó.' });
+  const items = causes.map((item) => (
+    `<li class="ficha-cause"><p class="ficha-cause-statement">${escapeHtml(item.cause)}</p>`
+    + `<p class="ficha-cause-support">${escapeHtml(item.support)}</p>`
+    + renderCauseSide('A favor', item.favor)
+    + renderCauseSide('Contra', item.against, CAUSE_AGAINST_GAP)
+    + `</li>`
+  )).join('');
+  return `<ol class="ficha-causes">${items}</ol>`;
 }
 
 function renderFichaAction(action: FichaAction): string {

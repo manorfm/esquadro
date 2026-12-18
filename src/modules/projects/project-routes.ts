@@ -31,7 +31,7 @@ import { problemsForNode, projectProblemTree, type HierarchicalBranch, type Hier
 import { type InterviewProblem, type InterviewSolution } from '../inference/domain/interview-report.js';
 import { projectAreaChapter } from '../inference/domain/area-chapter.js';
 import { projectAreaWalkthrough } from '../inference/domain/area-walkthrough.js';
-import { evidenceGradeGap, instrumentChrome, leavesForReadinessPage, projectAudienceReadings, projectCatalogReadiness, projectDiagnosticLaudo, projectReadinessSteps, projectTreatmentPlan } from '../inference/domain/diagnostic-report.js';
+import { CAUSE_AGAINST_GAP, evidenceGradeGap, instrumentChrome, leavesForReadinessPage, projectAudienceReadings, projectCatalogReadiness, projectDiagnosticLaudo, projectFichaCauses, projectReadinessSteps, projectTreatmentPlan } from '../inference/domain/diagnostic-report.js';
 import { enablementCatalog, evaluateEnablementEdges, frontierLeaves, projectFrontierBrief } from '../inference/domain/learning-frontier.js';
 import { disciplineColumns, projectEngineeringDomains, projectMapLegend, projectMapOverview, projectMapRadars, projectPerspectiveMatrix, projectStructureMatrix } from '../inference/domain/map-matrix.js';
 import type { LeafEvidence } from '../inference/domain/advanced-readiness.js';
@@ -461,6 +461,7 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
         findings,
         ...(primary ? { primary } : {}),
       }),
+      causes: projectFichaCauses(relevant),
     });
     return reply.type('text/html').send(layout(selected.label, renderReportShell({
       page: 'node',
@@ -1159,7 +1160,7 @@ function renderCausalAnalysis(causal?: OutcomeFinding['causalAnalysis']): string
     : '<p>Nenhuma hipótese concorrente foi materializada para este padrão.</p>';
   const contrary = causal.evidenceAgainst.length
     ? `<ul>${causal.evidenceAgainst.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
-    : '<p>Nenhuma evidência contrária específica atingiu o limiar neste recorte.</p>';
+    : `<p>${escapeHtml(CAUSE_AGAINST_GAP)}</p>`;
   const loop = causal.sociotechnicalPattern ? renderSociotechnicalPattern(causal.sociotechnicalPattern) : '';
   return `<details class="methodology causal-analysis"><summary>Hipóteses e limites do diagnóstico</summary><p><strong>Hipótese mais sustentada:</strong> ${escapeHtml(causal.hypothesis)}</p>${alternatives}<h4>Evidência a favor</h4><ul>${causal.evidenceFor.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul><h4>Evidência que contraria</h4>${contrary}${loop}<p><strong>O que ainda falta:</strong> ${escapeHtml(causal.missingEvidence)}</p><p><strong>Limite desta orientação:</strong> ${escapeHtml(causal.limitations)}</p><p class="muted">Versão do conhecimento: ${escapeHtml(causal.knowledgeVersion)}.</p></details>`;
 }

@@ -306,7 +306,7 @@ export const layout = (title: string, content: string): string => `<!doctype htm
     .report-conduct-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px 16px; margin:0 0 16px; align-items:start }
     .report-conduct-grid > p:nth-child(-n+3) { margin:0; font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink3) }
     .report-unknowns-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; align-items:start }
-    .ficha-card { background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:22px }
+    .ficha-card { background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:22px } .ficha-causes { margin:0; padding:0; list-style:none; display:grid; gap:12px } .ficha-cause { background:var(--surface); border:1px solid var(--rule); border-radius:10px; padding:22px } .ficha-cause p { margin:0 0 8px } .ficha-cause-statement { font-family:Newsreader, Georgia, serif; font-size:21px; font-weight:500; line-height:1.35 } .ficha-cause-support { color:var(--ink2); font-size:14px } .ficha-cause-side { margin-top:12px; font-size:13px; letter-spacing:.04em; text-transform:uppercase } .ficha-cause ul { margin:0; padding-left:18px } .ficha-cause li { margin:0 0 6px }
     .ficha-card p { margin:0; font-family:Newsreader, Georgia, serif; font-size:21px; font-weight:500; line-height:1.35 }
     .ficha-card.report-gap p { font-family:inherit; font-size:14px; font-weight:400 }
     .ficha-experiment { background:var(--surface); border:1.5px solid var(--accent); border-radius:10px; padding:22px; display:grid; gap:12px }

@@ -1,5 +1,11 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-17 — Ficha lista até três causas com a favor e contra
+
+- A lista usa a escala já publicada e para em três, da confiança mais alta
+  à mais baixa. O a favor e o contra saem do achado. Abaixo de 0,50 a causa
+  não entra. Ver [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-15 — Ficha publica o fato como k de n relatos
 
 - O fato só entra quando o achado publica os relatos, um grupo conhecido e
