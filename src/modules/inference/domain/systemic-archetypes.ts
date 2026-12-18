@@ -99,3 +99,20 @@ export function matchArchetypes(observedPatterns: readonly string[]): ArchetypeM
 export function primaryArchetypeFor(patterns: readonly string[]): ArchetypeMatch | undefined {
   return matchArchetypes(patterns)[0];
 }
+
+export type FichaArchetype = {
+  label: string;
+  structure: string;
+  prognosisWithoutTreatment: string;
+};
+
+/** Nome, estrutura e prognóstico já publicados. Sem dois elos, sem arquétipo. A biblioteca não separa ciclo curto de ciclo atrasado. */
+export function projectFichaArchetype(patterns: readonly string[]): FichaArchetype | undefined {
+  const match = primaryArchetypeFor(patterns);
+  if (!match) return undefined;
+  return {
+    label: match.label,
+    structure: match.structure,
+    prognosisWithoutTreatment: match.prognosisWithoutTreatment,
+  };
+}

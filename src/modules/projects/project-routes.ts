@@ -27,6 +27,7 @@ import { crossingsForCapability, type DisciplineCrossing } from '../inference/do
 import { WAVE_SIX_SHOWCASE_CASES, type HumanShowcaseValidationReport } from '../inference/domain/showcase-validation.js';
 import { disciplineScope } from '../inference/domain/discipline-brief.js';
 import { leafStageDistribution, projectFichaClose, projectHowItIs, projectNodeDefinition, projectPreserve, projectReportedReadings } from '../inference/domain/ficha-node.js';
+import { projectFichaArchetype } from '../inference/domain/systemic-archetypes.js';
 import { problemsForNode, projectProblemTree, type HierarchicalBranch, type HierarchicalFinding, type HierarchicalProblem } from '../inference/domain/hierarchical-problems.js';
 import { type InterviewProblem, type InterviewSolution } from '../inference/domain/interview-report.js';
 import { projectAreaChapter } from '../inference/domain/area-chapter.js';
@@ -424,6 +425,7 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
       readings: inference.listIndexReadings(String(auth.project.id), 12),
     });
     const mature = matureBehaviors(selected.id);
+    const archetype = projectFichaArchetype(relevant.map((finding) => finding.pattern));
     const card = renderNodeCard({
       title: selected.label,
       ...(area ? { area } : {}),
@@ -462,6 +464,7 @@ export function registerProjectRoutes(app: FastifyInstance, db: Database): void 
         ...(primary ? { primary } : {}),
       }),
       causes: projectFichaCauses(relevant),
+      ...(archetype ? { archetype } : {}),
     });
     return reply.type('text/html').send(layout(selected.label, renderReportShell({
       page: 'node',

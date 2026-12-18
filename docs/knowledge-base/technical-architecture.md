@@ -335,6 +335,12 @@ contra são as listas do achado; identificador cru não entra, e alternativa
 sem esses lados não vira causa. Sem contra publicado, a frase é a mesma
 do detalhe: nenhuma evidência contrária específica atingiu o limiar.
 Sem causa no limiar, permanece “Ainda não há causa publicada neste nó.”
+Na mesma seção, `projectFichaArchetype` mostra o arquétipo quando dois elos
+da biblioteca estão nos padrões do recorte: o nome com “Arquétipo (padrão
+provável)”, a estrutura publicada e “Sem tratamento” com o prognóstico.
+A ordem é a da biblioteca, a mesma de `primaryArchetypeFor`. Sem dois elos,
+o bloco não aparece. A biblioteca não publica o ciclo que alivia separado
+do ciclo que piora, então a ficha não desenha esses dois ciclos.
 A ação publicada vira `ficha-experiment` com kicker “Menor experimento”;
 Cynefin, grau A–D e forma de aprendizado vêm da conduta correspondente
 em `projectTreatmentPlan` (mesmas labels do plano/walkthrough) e só

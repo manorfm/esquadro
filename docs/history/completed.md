@@ -1,5 +1,12 @@
 # Histórico de evoluções concluídas
 
+## 2026-12-18 — Ficha mostra o arquétipo publicado
+
+- Com dois elos, a ficha traz o nome, a estrutura e o prognóstico da
+  biblioteca. Sem dois elos, o bloco não aparece. Os dois ciclos não são
+  publicados em separado e não foram desenhados. Ver
+  [`technical-architecture.md`](../knowledge-base/technical-architecture.md).
+
 ## 2026-12-17 — Ficha lista até três causas com a favor e contra
 
 - A lista usa a escala já publicada e para em três, da confiança mais alta

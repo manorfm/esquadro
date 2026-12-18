@@ -12,6 +12,7 @@ import { projectFichaArea, projectSystemTiles, type FichaCrumb, type Organizatio
 import { bottleneckStatus, type ReadinessAssessment } from '../inference/domain/advanced-readiness.js';
 import { namedKeyBehavior, projectFrontierLadder, type FrontierBrief, type FrontierLadderPlace } from '../inference/domain/learning-frontier.js';
 import { MATURE_BEHAVIOR_HEADING } from '../inference/domain/capability-reference.js';
+import type { FichaArchetype } from '../inference/domain/systemic-archetypes.js';
 import { sophisticationCornerFigure } from '../inference/domain/sophistication-matrix.js';
 import type { AreaWalkthrough, WalkthroughMilestone } from '../inference/domain/area-walkthrough.js';
 import { historyEmptyCopy, historyRestEmptyPhrase } from '../inference/domain/evolution-report.js';
@@ -622,7 +623,7 @@ function renderCells(cells: Array<{
   }).join('');
 }
 
-export function renderNodeCard(input: { title: string; trail: FichaCrumb[]; area?: { id: string; label: string }; trend?: string; mature?: readonly string[]; definition: NodeDefinition; how: HowItIs; reported: ReportedReadings; detail?: string; preserve: PreservePublication; close: FichaClose; causes?: readonly FichaCause[] }): string {
+export function renderNodeCard(input: { title: string; trail: FichaCrumb[]; area?: { id: string; label: string }; trend?: string; mature?: readonly string[]; definition: NodeDefinition; how: HowItIs; reported: ReportedReadings; detail?: string; preserve: PreservePublication; close: FichaClose; causes?: readonly FichaCause[]; archetype?: FichaArchetype }): string {
   const block = (order: number, heading: string, body: string) =>
     `<section class="report-block">${reportSectionTitle(order, heading)}${body}</section>`;
   const trail = input.trail.map((crumb, index) => {
@@ -642,7 +643,7 @@ export function renderNodeCard(input: { title: string; trail: FichaCrumb[]; area
     ${mature}
     ${block(2, 'Como está', renderHowItIs(input.how))}
     ${block(3, 'O que as pessoas relataram', `${renderReported(input.reported)}${input.detail ?? ''}`)}
-    ${block(4, 'Por que provavelmente acontece', renderCauses(input.close.cause, input.causes))}
+    ${block(4, 'Por que provavelmente acontece', `${renderCauses(input.close.cause, input.causes)}${renderArchetype(input.archetype)}`)}
     ${block(5, 'Onde se resolve', renderFichaLine(input.close.place))}
     ${block(6, 'O que fazer', renderFichaAction(input.close.action))}
     ${block(7, 'Como saber se funcionou', renderFichaLine(input.close.check))}
@@ -663,6 +664,11 @@ function renderCauseSide(label: string, items: readonly string[], empty?: string
     ? `<ul>${items.map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>`
     : `<p class="report-gap">${escapeHtml(empty ?? '')}</p>`;
   return `<p class="ficha-cause-side">${escapeHtml(label)}</p>${body}`;
+}
+
+function renderArchetype(archetype?: FichaArchetype): string {
+  if (!archetype) return '';
+  return `<article class="ficha-archetype"><p class="ficha-archetype-name">Arquétipo (padrão provável): ${escapeHtml(archetype.label)}.</p><p>${escapeHtml(archetype.structure)}</p><p>Sem tratamento: ${escapeHtml(archetype.prognosisWithoutTreatment)}</p></article>`;
 }
 
 function renderCauses(cause: FichaLine, causes?: readonly FichaCause[]): string {
